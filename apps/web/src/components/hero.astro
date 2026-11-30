@@ -1,22 +1,47 @@
 ---
 import { Image } from "astro:assets";
-import shelves from "../assets/hero-background.jpg";
+import launchAuthor from "../assets/hero/launch-author.jpg";
+import launchGroup from "../assets/hero/launch-group.jpg";
+import launchKeynote from "../assets/hero/launch-keynote.jpg";
+import launchReading from "../assets/hero/launch-reading.jpg";
+import launchSpeaker from "../assets/hero/launch-speaker.jpg";
+
+interface HeroSlide {
+	focal: string;
+	src: ImageMetadata;
+}
+
+const heroSlides: HeroSlide[] = [
+	{ focal: "48% 35%", src: launchGroup },
+	{ focal: "39% 28%", src: launchKeynote },
+	{ focal: "35% 28%", src: launchAuthor },
+	{ focal: "48% 22%", src: launchSpeaker },
+	{ focal: "50% 22%", src: launchReading },
+];
 ---
 
 <section aria-labelledby="hero-heading" class="hero" data-hero>
 	<div
-		class="hero-media before:pointer-events-none before:absolute before:inset-0 before:-z-1 before:bg-slate-900/15"
+		aria-hidden="true"
+		class="hero-media before:pointer-events-none before:absolute before:inset-0 before:z-10 before:bg-slate-900/15"
 		data-hero-media
 	>
-		<Image
-			alt=""
-			class="hero-image"
-			format="webp"
-			priority
-			sizes="96vw"
-			src={shelves}
-			widths={[480, 768, 1280, 1920]}
-		/>
+		{heroSlides.map((slide, index) => (
+			<Image
+				alt=""
+				class="hero-image"
+				data-hero-slide
+				decoding={index === 0 ? "sync" : "async"}
+				fetchpriority={index === 0 ? "high" : "low"}
+				format="webp"
+				loading="eager"
+				priority={index === 0}
+				sizes="96vw"
+				src={slide.src}
+				style={`object-position: ${slide.focal};`}
+				widths={[640, 1024, 1619]}
+			/>
+		))}
 	</div>
 	<div class="hero-copy shadow-2xl shadow-slate-900/25" data-hero-copy>
 		<h1 class="hero-heading" id="hero-heading">
@@ -104,7 +129,9 @@ import shelves from "../assets/hero-background.jpg";
 </script>
 
 <script>
+	import { initHeroReel } from "../scripts/hero-reel";
 	import { initHeroReveal } from "../scripts/hero-reveal";
 
 	initHeroReveal();
+	initHeroReel();
 </script>
