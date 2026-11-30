@@ -5,86 +5,33 @@ gsap.registerPlugin(CustomEase);
 
 const DISSOLVE_CURVE = "0.45, 0, 0.2, 1";
 const FOCUS_PULL_CURVE = "0.22, 1, 0.36, 1";
-const INITIAL_HOLD_S = 4.1;
-const SLIDE_HOLD_S = 3.2;
+const INITIAL_HOLD_S = 3;
+const SLIDE_HOLD_S = 2.8;
 const TRANSITION_S = 1.55;
-const DRIFT_BUFFER_S = 0.5;
 const RETRY_LOAD_DELAY_S = 0.4;
+const CLEAR_TRANSITION_PROPS =
+	"filter,maskImage,maskPosition,maskSize,maskRepeat,transform";
 
-interface CameraMove {
-	fromScale: number;
-	fromX: number;
-	fromY: number;
-	toScale: number;
-	toX: number;
-	toY: number;
+interface SweepPattern {
+	fromPos: number;
+	gradient: string;
+	toPos: number;
 }
 
-const CAMERA_MOVES: readonly CameraMove[] = [
+const SWEEP_PATTERNS: readonly [SweepPattern, SweepPattern] = [
 	{
-		fromScale: 1.06,
-		fromX: 0.45,
-		fromY: 0.25,
-		toScale: 1.105,
-		toX: -0.6,
-		toY: -0.3,
+		fromPos: 100,
+		gradient:
+			"linear-gradient(98deg, #000 0%, #000 34%, transparent 66%, transparent 100%)",
+		toPos: 0,
 	},
 	{
-		fromScale: 1.105,
-		fromX: -0.6,
-		fromY: -0.25,
-		toScale: 1.055,
-		toX: 0.55,
-		toY: 0.3,
-	},
-	{
-		fromScale: 1.055,
-		fromX: 0.6,
-		fromY: 0.3,
-		toScale: 1.105,
-		toX: -0.5,
-		toY: -0.25,
-	},
-	{
-		fromScale: 1.1,
-		fromX: -0.5,
-		fromY: 0.2,
-		toScale: 1.055,
-		toX: 0.6,
-		toY: -0.35,
-	},
-	{
-		fromScale: 1.058,
-		fromX: 0.5,
-		fromY: -0.3,
-		toScale: 1.105,
-		toX: -0.6,
-		toY: 0.25,
+		fromPos: 0,
+		gradient:
+			"linear-gradient(82deg, transparent 0%, transparent 34%, #000 66%, #000 100%)",
+		toPos: 100,
 	},
 ];
-
-function startCameraDrift(
-	slide: HTMLImageElement,
-	move: CameraMove,
-	durationS: number
-): gsap.core.Tween {
-	return gsap.fromTo(
-		slide,
-		{
-			scale: move.fromScale,
-			transformOrigin: "50% 50%",
-			xPercent: move.fromX,
-			yPercent: move.fromY,
-		},
-		{
-			duration: durationS,
-			ease: "none",
-			scale: move.toScale,
-			xPercent: move.toX,
-			yPercent: move.toY,
-		}
-	);
-}
 
 function applyFilter(
 	slide: HTMLImageElement,
@@ -94,11 +41,15 @@ function applyFilter(
 	slide.style.filter = `blur(${blurPx.toFixed(2)}px) brightness(${brightness.toFixed(3)})`;
 }
 
+function applyMaskPosition(slide: HTMLImageElement, posPercent: number): void {
+	slide.style.maskPosition = `${posPercent.toFixed(2)}% 0%`;
+}
+
 function isSlideReady(slide: HTMLImageElement): boolean {
 	return slide.complete && slide.naturalWidth > 0;
 }
 
-function resetInactiveSlides(
+function resetSlides(
 	slides: readonly HTMLImageElement[],
 	activeIndex: number
 ): void {
@@ -110,15 +61,13 @@ function resetInactiveSlides(
 		if (i === activeIndex) {
 			gsap.set(slide, {
 				autoAlpha: 1,
-				clearProps: "filter,xPercent,yPercent",
-				scale: 1.06,
+				clearProps: CLEAR_TRANSITION_PROPS,
 				zIndex: 2,
 			});
 		} else {
 			gsap.set(slide, {
 				autoAlpha: 0,
-				clearProps: "filter,xPercent,yPercent",
-				scale: 1.06,
+				clearProps: CLEAR_TRANSITION_PROPS,
 				zIndex: 1,
 			});
 		}
@@ -145,34 +94,17 @@ export function initHeroReel(): void {
 		(context) => {
 			const { reduceMotion } = context.conditions ?? {};
 			if (reduceMotion) {
-				resetInactiveSlides(slides, 0);
+				resetSlides(slides, 0);
 				return;
 			}
 
 			let activeIndex = 0;
+			let transitionCount = 0;
 			let disposed = false;
-			let activeDrift: gsap.core.Tween | null = null;
-			let incomingDrift: gsap.core.Tween | null = null;
 			let transitionTl: gsap.core.Timeline | null = null;
 			let nextCall: gsap.core.Tween | null = null;
 
-			resetInactiveSlides(slides, 0);
-
-			const firstSlide = slides[0];
-			const firstMove = CAMERA_MOVES[0];
-			if (!(firstSlide && firstMove)) {
-				return;
-			}
-
-			activeDrift = startCameraDrift(
-				firstSlide,
-				{
-					...firstMove,
-					fromX: 0,
-					fromY: 0,
-				},
-				INITIAL_HOLD_S + TRANSITION_S + DRIFT_BUFFER_S
-			);
+			resetSlides(slides, 0);
 
 			const scheduleNext = (delayS: number) => {
 				nextCall?.kill();
@@ -192,9 +124,9 @@ export function initHeroReel(): void {
 				const nextIndex = (activeIndex + 1) % slides.length;
 				const currentSlide = slides[activeIndex];
 				const nextSlide = slides[nextIndex];
-				const move = CAMERA_MOVES[nextIndex % CAMERA_MOVES.length];
+				const sweep = SWEEP_PATTERNS[transitionCount % SWEEP_PATTERNS.length];
 
-				if (!(currentSlide && nextSlide && move)) {
+				if (!(currentSlide && nextSlide && sweep)) {
 					return;
 				}
 
@@ -213,38 +145,35 @@ export function initHeroReel(): void {
 					}
 				}
 
-				const outgoingDrift = activeDrift;
-				const incomingDuration =
-					TRANSITION_S * 2 + SLIDE_HOLD_S + DRIFT_BUFFER_S;
 				const outgoingFilter = { blur: 0, brightness: 1 };
-				const incomingFilter = { blur: 4, brightness: 1.05 };
+				const incomingFilter = { blur: 3, brightness: 1.04 };
+				const maskState = { pos: sweep.fromPos };
 
 				gsap.set(currentSlide, { zIndex: 2 });
 				gsap.set(nextSlide, {
 					autoAlpha: 0,
+					maskImage: sweep.gradient,
+					maskRepeat: "no-repeat",
+					maskSize: "360% 100%",
 					zIndex: 3,
 				});
+				applyMaskPosition(nextSlide, maskState.pos);
 				applyFilter(currentSlide, outgoingFilter.blur, outgoingFilter.brightness);
 				applyFilter(nextSlide, incomingFilter.blur, incomingFilter.brightness);
 
-				incomingDrift = startCameraDrift(nextSlide, move, incomingDuration);
-
 				transitionTl = gsap.timeline({
 					onComplete: () => {
-						outgoingDrift?.kill();
 						gsap.set(currentSlide, {
 							autoAlpha: 0,
-							clearProps: "filter,xPercent,yPercent",
-							scale: 1.06,
+							clearProps: CLEAR_TRANSITION_PROPS,
 							zIndex: 1,
 						});
 						gsap.set(nextSlide, {
-							clearProps: "filter",
+							clearProps: CLEAR_TRANSITION_PROPS,
 							zIndex: 2,
 						});
 						activeIndex = nextIndex;
-						activeDrift = incomingDrift;
-						incomingDrift = null;
+						transitionCount += 1;
 						transitionTl = null;
 						scheduleNext(SLIDE_HOLD_S);
 					},
@@ -253,7 +182,7 @@ export function initHeroReel(): void {
 				transitionTl.to(
 					outgoingFilter,
 					{
-						blur: 2.8,
+						blur: 2.5,
 						brightness: 0.97,
 						duration: TRANSITION_S,
 						ease: dissolveEase,
@@ -272,8 +201,21 @@ export function initHeroReel(): void {
 					nextSlide,
 					{
 						autoAlpha: 1,
+						duration: TRANSITION_S * 0.88,
+						ease: dissolveEase,
+					},
+					0
+				);
+
+				transitionTl.to(
+					maskState,
+					{
 						duration: TRANSITION_S,
 						ease: dissolveEase,
+						onUpdate: () => {
+							applyMaskPosition(nextSlide, maskState.pos);
+						},
+						pos: sweep.toPos,
 					},
 					0
 				);
@@ -300,13 +242,9 @@ export function initHeroReel(): void {
 			const handleVisibilityChange = () => {
 				if (document.hidden) {
 					nextCall?.pause();
-					activeDrift?.pause();
-					incomingDrift?.pause();
 					transitionTl?.pause();
 					return;
 				}
-				activeDrift?.resume();
-				incomingDrift?.resume();
 				transitionTl?.resume();
 				if (transitionTl) {
 					return;
@@ -329,9 +267,7 @@ export function initHeroReel(): void {
 				);
 				nextCall?.kill();
 				transitionTl?.kill();
-				activeDrift?.kill();
-				incomingDrift?.kill();
-				resetInactiveSlides(slides, 0);
+				resetSlides(slides, 0);
 			};
 
 			window.addEventListener("pagehide", cleanup, { once: true });

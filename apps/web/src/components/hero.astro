@@ -20,11 +20,10 @@ const heroSlides: HeroSlide[] = [
 ];
 ---
 
-<section aria-labelledby="hero-heading" class="hero" data-hero>
+<section aria-labelledby="hero-heading" class="hero">
 	<div
 		aria-hidden="true"
 		class="hero-media before:pointer-events-none before:absolute before:inset-0 before:z-10 before:bg-slate-900/15"
-		data-hero-media
 	>
 		{heroSlides.map((slide, index) => (
 			<Image
@@ -43,7 +42,7 @@ const heroSlides: HeroSlide[] = [
 			/>
 		))}
 	</div>
-	<div class="hero-copy shadow-2xl shadow-slate-900/25" data-hero-copy>
+	<div class="hero-copy shadow-2xl shadow-slate-900/25">
 		<h1 class="hero-heading" id="hero-heading">
 			<span>Your Work,</span>
 			<span>Our Priority</span>
@@ -63,75 +62,8 @@ const heroSlides: HeroSlide[] = [
 	</div>
 </section>
 
-<script is:inline>
-	(() => {
-		const root = document.documentElement;
-		if (root.dataset.heroReveal !== "pending") {
-			return;
-		}
-		if (window.scrollY > 12) {
-			delete root.dataset.heroReveal;
-			return;
-		}
-
-		const hero = document.querySelector("[data-hero]");
-		const media = document.querySelector("[data-hero-media]");
-		const copy = document.querySelector("[data-hero-copy]");
-		if (
-			!(
-				hero instanceof HTMLElement &&
-				media instanceof HTMLElement &&
-				copy instanceof HTMLElement
-			)
-		) {
-			delete root.dataset.heroReveal;
-			return;
-		}
-
-		const rect = hero.getBoundingClientRect();
-		if (rect.width <= 0 || rect.height <= 0) {
-			delete root.dataset.heroReveal;
-			return;
-		}
-
-		const vw = root.clientWidth;
-		const vh = window.innerHeight;
-		const scale = Math.max(vw / rect.width, vh / rect.height, 1.06);
-		const dx = vw / 2 - (rect.left + rect.width / 2);
-		const dy = vh / 2 - (rect.top + rect.height / 2);
-		const insetX = Math.max(0, (rect.width - vw / scale) / 2);
-		const insetY = Math.max(0, (rect.height - vh / scale) / 2);
-		const heroStyles = getComputedStyle(hero);
-		const isCentered = heroStyles.justifyContent === "center";
-		const copyDx = isCentered ? Math.min(rect.left * 0.45, 16) : 0;
-		const copyDy = isCentered ? dy : vh - rect.bottom;
-		const radiusPx = Number.parseFloat(heroStyles.borderTopLeftRadius) || 32;
-		const clipFrom = `inset(${insetY.toFixed(2)}px ${insetX.toFixed(2)}px ${insetY.toFixed(2)}px ${insetX.toFixed(2)}px round 0px)`;
-
-		media.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0px) scale(${scale.toFixed(6)})`;
-		media.style.clipPath = clipFrom;
-		copy.style.transform = `translate3d(${copyDx.toFixed(2)}px, ${copyDy.toFixed(2)}px, 0px)`;
-
-		hero.dataset.heroRevealMetrics = JSON.stringify({
-			copyDx,
-			copyDy,
-			dx,
-			dy,
-			insetX,
-			insetY,
-			radiusPx,
-			scale,
-			vh,
-			vw,
-		});
-		root.dataset.heroReveal = "active";
-	})();
-</script>
-
 <script>
 	import { initHeroReel } from "../scripts/hero-reel";
-	import { initHeroReveal } from "../scripts/hero-reveal";
 
-	initHeroReveal();
 	initHeroReel();
 </script>

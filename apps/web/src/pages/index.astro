@@ -9,33 +9,6 @@ import Layout from "../layouts/Layout.astro";
 	skipTo="main-content"
 	title="Book Publishing and Printing in Kenya | Neno Publishers"
 >
-	<script slot="head" is:inline>
-		(() => {
-			if (
-				window.location.hash ||
-				window.scrollY > 10 ||
-				window.matchMedia("(prefers-reduced-motion: reduce)").matches
-			) {
-				return;
-			}
-			const root = document.documentElement;
-			root.dataset.heroReveal = "pending";
-			window.setTimeout(() => {
-				const state = root.dataset.heroReveal;
-				if (state !== "pending" && state !== "active") {
-					return;
-				}
-				delete root.dataset.heroReveal;
-				for (const selector of ["[data-hero-media]", "[data-hero-copy]"]) {
-					const element = document.querySelector(selector);
-					if (element instanceof HTMLElement) {
-						element.style.removeProperty("transform");
-						element.style.removeProperty("clip-path");
-					}
-				}
-			}, 2000);
-		})();
-	</script>
 	<main id="main-content">
 		<Hero />
 		<HomeSections />
