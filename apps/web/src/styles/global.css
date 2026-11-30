@@ -263,6 +263,16 @@
 	isolation: isolate;
 }
 
+.hero-media {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	background: var(--color-image-scrim);
+	border-radius: inherit;
+	isolation: isolate;
+}
+
 .hero-image {
 	position: absolute;
 	inset: 0;
@@ -275,10 +285,51 @@
 }
 
 .hero-copy {
+	position: relative;
+	z-index: 1;
 	inline-size: min(100%, 33rem);
 	padding: clamp(1.25rem, 3vw, 2.75rem);
 	background: var(--color-brand-primary-dark);
 	border-radius: var(--radius-floating-nav);
+}
+
+html[data-hero-reveal="pending"],
+html[data-hero-reveal="active"],
+html[data-hero-reveal="running"],
+html[data-hero-reveal="pending"] body,
+html[data-hero-reveal="active"] body,
+html[data-hero-reveal="running"] body {
+	overflow-x: clip;
+}
+
+html[data-hero-reveal="pending"] .site-header,
+html[data-hero-reveal="active"] .site-header {
+	visibility: hidden;
+	pointer-events: none;
+	opacity: 0;
+	transform: translateY(-0.625rem);
+}
+
+html[data-hero-reveal="pending"] .hero {
+	visibility: hidden;
+}
+
+html[data-hero-reveal="active"] .hero,
+html[data-hero-reveal="running"] .hero {
+	z-index: 10;
+	overflow: visible;
+	background: transparent;
+}
+
+html[data-hero-reveal="active"] .hero-media,
+html[data-hero-reveal="running"] .hero-media {
+	border-radius: 0;
+	will-change: transform, clip-path;
+}
+
+html[data-hero-reveal="active"] .hero-copy,
+html[data-hero-reveal="running"] .hero-copy {
+	will-change: transform;
 }
 
 .hero-heading {
