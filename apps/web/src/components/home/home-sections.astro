@@ -137,6 +137,10 @@ const clients = [
 		text-wrap: balance;
 	}
 
+	#home-services-title {
+		color: var(--color-brand-primary-dark);
+	}
+
 	.service-mosaic {
 		overflow: hidden;
 		border-radius: var(--radius-floating-nav);
@@ -185,11 +189,11 @@ const clients = [
 
 	.service-split--publishing .service-copy {
 		color: var(--color-on-image);
-		background: color-mix(in srgb, var(--color-brand-primary-dark) 68%, var(--color-image-scrim));
+		background: var(--color-brand-primary-dark);
 	}
 
 	.service-split--printing .service-media {
-		background: var(--color-surface-alt);
+		background: color-mix(in srgb, var(--color-brand-secondary) 12%, var(--color-surface));
 	}
 
 	.service-split--printing .service-media > img {
@@ -198,12 +202,13 @@ const clients = [
 	}
 
 	.service-split--printing .service-copy {
-		background: color-mix(in srgb, var(--color-brand-secondary) 15%, var(--color-surface));
+		color: var(--color-on-image);
+		background: color-mix(in srgb, var(--color-brand-secondary) 80%, var(--color-image-scrim));
 	}
 
 	.service-split--advisory .service-copy {
-		color: var(--color-on-image);
-		background: var(--color-image-scrim);
+		color: var(--color-brand-primary-dark);
+		background: var(--color-brand-primary-soft);
 	}
 
 	.service-copy h3 {
