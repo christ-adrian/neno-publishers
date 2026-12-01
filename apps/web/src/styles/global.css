@@ -6,6 +6,11 @@
 	--color-brand-primary-dark: #0e74a6;
 	--color-brand-primary-soft: #eef8fd;
 	--color-brand-secondary: #e55551;
+	--color-brand-secondary-dark: color-mix(
+		in srgb,
+		var(--color-brand-secondary) 80%,
+		var(--color-image-scrim)
+	);
 
 	--color-page: #f6f8fa;
 	--color-surface: #ffffff;

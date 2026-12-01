@@ -333,19 +333,12 @@ const portraits = new Map([
 	}
 
 	.about-values-list li:nth-child(even) {
-		background: color-mix(
-			in srgb,
-			var(--color-brand-secondary) 12%,
-			var(--color-surface)
-		);
+		color: var(--color-on-image);
+		background: var(--color-brand-secondary-dark);
 	}
 
-	.about-values-list li:nth-child(even) h3 {
-		color: color-mix(
-			in srgb,
-			var(--color-brand-secondary) 72%,
-			var(--color-image-scrim)
-		);
+	.about-values-list li:nth-child(even) p {
+		color: inherit;
 	}
 
 	.about-values-list p,
