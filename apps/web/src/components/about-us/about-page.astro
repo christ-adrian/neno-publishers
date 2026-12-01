@@ -79,43 +79,45 @@ const portraits = new Map([
 		</ul>
 	</section>
 
-	<section aria-labelledby="reasons-title" class="about-wrap about-reasons">
-		<div class="about-reasons-inner">
-			<h2 id="reasons-title">Why publish with Neno?</h2>
-			<ul class="about-reasons-list">
-				{reasons.map(({ title, description }) => (
-					<li>
-						<h3>{title}</h3>
-						<p>{description}</p>
-					</li>
-				))}
-			</ul>
-		</div>
-	</section>
+	<div class="about-publishing">
+		<section aria-labelledby="reasons-title" class="about-wrap">
+			<div class="about-reasons-inner">
+				<h2 id="reasons-title">Why publish with Neno?</h2>
+				<ul class="about-reasons-list">
+					{reasons.map(({ title, description }) => (
+						<li>
+							<h3>{title}</h3>
+							<p>{description}</p>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
 
-	<section aria-labelledby="team-title" class="about-wrap about-team">
-		<h2 id="team-title">Our leadership</h2>
-		<ul class="about-team-list">
-			{team.map(({ name, role }) => {
-				const portrait = portraits.get(name);
-				return (
-					<PersonCard heading="h3" name={name} subtitle={role}>
-						{portrait && (
-							<Image
-								alt=""
-								format="webp"
-								loading="lazy"
-								sizes="(min-width: 82rem) 25.5rem, (min-width: 42rem) 32vw, 100vw"
-								slot="portrait"
-								src={portrait}
-								widths={[240, 360, 480]}
-							/>
-						)}
-					</PersonCard>
-				);
-			})}
-		</ul>
-	</section>
+		<section aria-labelledby="team-title" class="about-wrap about-team">
+			<h2 id="team-title">Our leadership</h2>
+			<ul class="about-team-list">
+				{team.map(({ name, role }) => {
+					const portrait = portraits.get(name);
+					return (
+						<PersonCard heading="h3" name={name} subtitle={role}>
+							{portrait && (
+								<Image
+									alt=""
+									format="webp"
+									loading="lazy"
+									sizes="(min-width: 82rem) 25.5rem, (min-width: 42rem) 32vw, 100vw"
+									slot="portrait"
+									src={portrait}
+									widths={[240, 360, 480]}
+								/>
+							)}
+						</PersonCard>
+					);
+				})}
+			</ul>
+		</section>
+	</div>
 </main>
 
 <style>
@@ -346,11 +348,10 @@ const portraits = new Map([
 		margin-block-start: 0.5rem;
 	}
 
-	.about-reasons {
-		padding: clamp(1.5rem, 6vw, 5.75rem);
+	.about-publishing {
+		padding-block: var(--about-space);
 		color: var(--color-on-image);
-		background: var(--color-image-scrim);
-		border-radius: var(--about-radius);
+		background: var(--color-brand-primary-dark);
 	}
 
 	.about-reasons-list li {
@@ -359,17 +360,22 @@ const portraits = new Map([
 	}
 
 	.about-reasons-list p {
-		color: #c3d0de;
+		color: inherit;
 	}
 
 	.about-team {
-		padding-block: var(--about-space);
+		margin-block-start: clamp(2rem, 6vw, 5rem);
 	}
 
 	.about-team-list {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: clamp(0.875rem, 1.5vw, 1.25rem);
+	}
+
+	.about-team-list > :global(.person-card) {
+		color: var(--color-brand-primary-dark);
+		background: var(--color-surface);
 	}
 
 	.about-team-list > :global(.person-card:last-child) {
