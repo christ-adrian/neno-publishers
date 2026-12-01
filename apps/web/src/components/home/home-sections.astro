@@ -11,29 +11,7 @@ import rusinga from "../../assets/home/rusinga-schools.webp";
 import samuel from "../../assets/home/samuel-n-kanja.webp";
 import siaya from "../../assets/home/siaya-county-government.webp";
 import excellence from "../../assets/home/the-ultimate-excellence.webp";
-import { getCatalog } from "../../lib/books";
-import BookCard from "../our-books/book-card.astro";
-
-const featuredSlugs = [
-	"the-african-roots-on-trial",
-	"telling-god-in-tears",
-	"the-student-propeller",
-	"serving-god-with-joy",
-	"authentic-leadership",
-	"adaptive-leadership",
-	"ole-sankale",
-	"poems-for-kids",
-	"hillrose-poetry-collection",
-	"effective-parenting",
-	"what-matters-most-in-south-sudan",
-];
-
-const catalog = await getCatalog().catch(() => []);
-const booksBySlug = new Map(catalog.map((book) => [book.slug, book]));
-const featuredBooks = featuredSlugs.flatMap((slug) => {
-	const book = booksBySlug.get(slug);
-	return book ? [book] : [];
-});
+import LaunchGallery from "./launch-gallery.astro";
 
 const testimonial = {
 	name: "Samuel N Kanja",
@@ -128,17 +106,7 @@ const clients = [
 	</div>
 </section>
 
-<section class="home-section home-section--books" aria-labelledby="home-books-title">
-	<h2 class="section-title" id="home-books-title">Our Published Books</h2>
-	{featuredBooks.length > 0 && (
-		<ul class="featured-books" role="list">
-			{featuredBooks.map((book) => (
-				<li><BookCard book={book} heading="h3" /></li>
-			))}
-		</ul>
-	)}
-	<a class="catalog-button" href="/our-books">Browse Published Books <span aria-hidden="true">→</span></a>
-</section>
+<LaunchGallery />
 
 <section class="home-section" aria-labelledby="home-testimonials-title">
 	<home-testimonials class="testimonial-layout">
@@ -333,17 +301,13 @@ const clients = [
 		line-height: 1.65;
 	}
 
-	.service-link,
-	.catalog-button {
+	.service-link {
 		display: inline-flex;
 		min-height: 2.75rem;
 		align-items: center;
 		gap: 0.7rem;
-		font-weight: 750;
-	}
-
-	.service-link {
 		margin-top: 0.8rem;
+		font-weight: 750;
 		text-decoration: underline;
 		text-decoration-color: transparent;
 		text-underline-offset: 0.22em;
@@ -353,48 +317,9 @@ const clients = [
 		text-decoration-color: currentColor;
 	}
 
-	.service-link:focus-visible,
-	.catalog-button:focus-visible {
+	.service-link:focus-visible {
 		outline: 2px solid currentColor;
 		outline-offset: 4px;
-	}
-
-	.home-section--books {
-		width: 100%;
-		padding-block: clamp(2.5rem, 6vw, 5rem);
-		padding-inline: max(var(--spacing-site-gutter), (100% - 78rem) / 2);
-		background: var(--color-brand-primary-dark);
-		color: var(--color-on-image);
-	}
-
-	.featured-books :global(.book-card) {
-		background: var(--color-surface);
-	}
-
-	.featured-books :global(.book-card:focus-visible) {
-		outline-color: var(--color-on-image);
-	}
-
-	.featured-books {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: clamp(0.85rem, 2vw, 1.65rem);
-	}
-
-	.catalog-button {
-		margin-top: 1.75rem;
-		padding: 0.7rem 1.1rem;
-		border-radius: 0.65rem;
-		background: var(--color-surface);
-		color: var(--color-ink);
-	}
-
-	.catalog-button:hover {
-		background: var(--color-brand-primary-soft);
-	}
-
-	.catalog-button:focus-visible {
-		outline-color: var(--color-on-image);
 	}
 
 	.testimonial-layout,
@@ -518,12 +443,7 @@ const clients = [
 		grid-column: 1 / -1;
 	}
 
-	@media (min-width: 24rem) {
-		.featured-books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	}
-
 	@media (min-width: 48rem) {
-		.featured-books { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 		.service-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		.service-media { aspect-ratio: 1.4; min-height: 100%; }
 		.service-media > img { position: absolute; inset: 0; }
@@ -536,12 +456,4 @@ const clients = [
 		.client-grid li:nth-last-child(-n + 2) { grid-column: span 3; }
 	}
 
-	@media (min-width: 65rem) {
-		.featured-books { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.catalog-button { transition: transform 150ms var(--ease-nav-settle); }
-		.catalog-button:active { transform: scale(0.98); }
-	}
 </style>
