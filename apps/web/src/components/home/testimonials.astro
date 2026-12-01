@@ -6,17 +6,30 @@ import student from "../../../../../content/assets/books/ultimate-recipe-for-a-w
 import samuel from "../../assets/home/samuel-n-kanja.webp";
 
 const samuelTestimonial = {
-	excerpt:
-		"Neno Publishers will take you as an author to another level. The company has greater experience in manuscript evaluation and development…",
 	name: "Samuel N Kanja",
 	portrait: samuel,
 	quote:
 		"Neno Publishers will take you as an author to another level. The company has greater experience in manuscript evaluation and development that makes the work of any author unique and make it stand out.",
 };
 const books = [
-	{ cover: fashioned, title: "Fashioned for Life" },
-	{ cover: values, title: "My Values; My Identity" },
-	{ cover: student, title: "Ultimate Recipe for a Wholesome Student" },
+	{
+		cover: fashioned,
+		summary:
+			"Christian reflections on purpose, gratitude, and the virtues that help people live responsibly and persevere.",
+		title: "Fashioned for Life",
+	},
+	{
+		cover: values,
+		summary:
+			"A short guide to identifying core values and applying them to everyday choices.",
+		title: "My Values; My Identity",
+	},
+	{
+		cover: student,
+		summary:
+			"Practical advice for students on learning, personal responsibility, and connecting education with life.",
+		title: "Ultimate Recipe for a Wholesome Student",
+	},
 ];
 
 // Reuse Samuel's testimonial for the preview until more testimonials are supplied.
@@ -108,14 +121,14 @@ const testimonials = books.map((book, index) => ({
 		</div>
 
 		<div class="testimonial-selectors" data-testimonial-selectors hidden>
-			{testimonials.map(({ book, excerpt, name, portrait }, index) => (
+			{testimonials.map(({ book, name, portrait }, index) => (
 				<button
 					aria-controls="home-testimonial-slides"
 					aria-current={index === 0 ? "true" : undefined}
 					data-testimonial-index={index}
 					type="button"
 				>
-					<span class="testimonial-excerpt">{excerpt}</span>
+					<span class="testimonial-summary">{book.summary}</span>
 					<span class="testimonial-attribution">
 						<Image
 							alt=""
@@ -302,9 +315,9 @@ const testimonials = books.map((book, index) => ({
 	}
 
 	.testimonial-selectors button {
-		display: flex;
-		gap: 0.65rem;
-		align-items: center;
+		display: grid;
+		gap: 1rem;
+		align-content: space-between;
 		min-width: 0;
 		padding: clamp(0.9rem, 2vw, 1.65rem);
 		text-align: start;
@@ -321,6 +334,17 @@ const testimonials = books.map((book, index) => ({
 			var(--color-surface)
 		);
 		border-color: currentColor;
+	}
+
+	.testimonial-summary {
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+
+	.testimonial-attribution {
+		display: flex;
+		gap: 0.65rem;
+		align-items: center;
 	}
 
 	.testimonial-selectors img {
