@@ -123,6 +123,11 @@ const portraits = new Map([
 		--about-max-width: 78rem;
 		--about-radius: 0.875rem;
 		--about-space: clamp(4rem, 8vw, 7.5rem);
+		--about-brand-ink: color-mix(
+			in srgb,
+			var(--color-brand-primary-dark) 65%,
+			var(--color-image-scrim)
+		);
 	}
 
 	.about-wrap {
@@ -176,6 +181,19 @@ const portraits = new Map([
 		gap: clamp(1.25rem, 3.5vw, 3.5rem);
 		align-items: end;
 		margin-block-end: clamp(1.75rem, 4vw, 3.5rem);
+	}
+
+	.about-hero-heading,
+	.about-story,
+	.about-values {
+		color: var(--color-brand-primary-dark);
+	}
+
+	.about-hero-heading p,
+	.about-story-copy,
+	.about-story-copy p,
+	.about-values-list p {
+		color: var(--about-brand-ink);
 	}
 
 	.about-hero-heading p {
@@ -253,6 +271,10 @@ const portraits = new Map([
 		list-style: disc;
 	}
 
+	.about-story-closing li::marker {
+		color: var(--color-brand-secondary);
+	}
+
 	.about-action {
 		display: inline-flex;
 		gap: 1.25rem;
@@ -264,7 +286,7 @@ const portraits = new Map([
 		font-size: 0.875rem;
 		font-weight: 750;
 		color: var(--color-on-image);
-		background: var(--color-ink);
+		background: var(--color-brand-primary-dark);
 		border-radius: 999px;
 		transition:
 			background-color 160ms ease-out,
@@ -282,7 +304,7 @@ const portraits = new Map([
 
 	@media (hover: hover) {
 		.about-action:hover {
-			background: var(--color-brand-primary-dark);
+			background: var(--about-brand-ink);
 		}
 	}
 
@@ -307,7 +329,23 @@ const portraits = new Map([
 
 	.about-values-list li {
 		padding: clamp(1.25rem, 3.3vw, 3rem);
-		background: var(--color-surface-alt);
+		background: var(--color-brand-primary-soft);
+	}
+
+	.about-values-list li:nth-child(even) {
+		background: color-mix(
+			in srgb,
+			var(--color-brand-secondary) 12%,
+			var(--color-surface)
+		);
+	}
+
+	.about-values-list li:nth-child(even) h3 {
+		color: color-mix(
+			in srgb,
+			var(--color-brand-secondary) 72%,
+			var(--color-image-scrim)
+		);
 	}
 
 	.about-values-list p,
