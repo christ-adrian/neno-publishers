@@ -111,7 +111,7 @@ const categories = services.map(({ slug }) => ({
 		font-size: clamp(3.15rem, 7.8vw, 7.25rem);
 		font-weight: 760;
 		line-height: 0.93;
-		color: var(--color-ink);
+		color: var(--color-brand-primary-dark);
 		word-spacing: 0.035em;
 		letter-spacing: -0.068em;
 		text-wrap: balance;
@@ -119,7 +119,11 @@ const categories = services.map(({ slug }) => ({
 
 	.directory-intro {
 		line-height: 1.65;
-		color: var(--color-ink-muted);
+		color: color-mix(
+			in srgb,
+			var(--color-brand-primary-dark) 65%,
+			var(--color-image-scrim)
+		);
 	}
 
 	.directory-intro p {
@@ -203,18 +207,24 @@ const categories = services.map(({ slug }) => ({
 	.directory-group {
 		min-width: 0;
 		padding: clamp(1.35rem, 3.3vw, 2.5rem);
+		color: var(--color-brand-primary-dark);
 		scroll-margin-block-start: 1rem;
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
+		background: var(--color-brand-primary-soft);
+		border: 1px solid var(--directory-rule, var(--color-border));
 		border-radius: 0.9rem;
 	}
 
+	.directory-group:is(#printing, #publishing) {
+		--directory-rule: rgb(255 255 255 / 28%);
+		color: var(--color-on-image);
+	}
+
+	.directory-group#printing {
+		background: var(--color-brand-secondary-dark);
+	}
+
 	.directory-group#publishing {
-		--directory-rule: rgb(255 255 255 / 19%);
-		--directory-text: #eef6fb;
-		color: var(--color-surface);
-		background: #164b68;
-		border-color: #164b68;
+		background: var(--color-brand-primary-dark);
 	}
 
 	.directory-group:target {
@@ -240,7 +250,6 @@ const categories = services.map(({ slug }) => ({
 	.directory-group li {
 		padding-block: 0.73rem;
 		line-height: 1.5;
-		color: var(--directory-text, var(--color-ink-muted));
 		overflow-wrap: break-word;
 		border-block-start: 1px solid var(--directory-rule, var(--color-border));
 	}
