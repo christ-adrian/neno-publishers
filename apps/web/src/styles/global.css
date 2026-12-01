@@ -23,26 +23,7 @@
 	--color-on-image: #ffffff;
 	--color-image-scrim: #061b30;
 	--color-nav-glass: color-mix(in srgb, var(--color-surface) 96%, transparent);
-	--color-hero-glass: color-mix(
-		in srgb,
-		var(--color-brand-primary-dark) 80%,
-		transparent
-	);
-	--color-hero-glass-highlight: color-mix(
-		in srgb,
-		var(--color-brand-primary-dark) 68%,
-		transparent
-	);
-	--color-hero-glass-border: color-mix(
-		in srgb,
-		var(--color-on-image) 24%,
-		transparent
-	);
 	--shadow-floating-nav: 0 12px 36px -16px rgb(15 23 42 / 30%);
-	--shadow-hero-copy: 0 25px 50px -12px rgb(15 23 42 / 28%);
-	--shadow-hero-glass:
-		inset 0 1px 0 rgb(255 255 255 / 38%), inset 0 -1px 0 rgb(6 27 48 / 18%),
-		var(--shadow-hero-copy);
 	--ease-nav-settle: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -316,22 +297,7 @@
 	inline-size: min(100%, 33rem);
 	padding: clamp(1.25rem, 3vw, 2.75rem);
 	background: var(--color-brand-primary-dark);
-	border: 1px solid transparent;
 	border-radius: var(--radius-floating-nav);
-	box-shadow: var(--shadow-hero-copy);
-}
-
-@supports (backdrop-filter: blur(18px)) {
-	.hero-copy {
-		background: linear-gradient(
-			145deg,
-			var(--color-hero-glass-highlight),
-			var(--color-hero-glass) 70%
-		);
-		border-color: var(--color-hero-glass-border);
-		box-shadow: var(--shadow-hero-glass);
-		backdrop-filter: blur(18px) saturate(1.2);
-	}
 }
 
 .hero-heading {
@@ -407,15 +373,6 @@
 	.hero {
 		justify-content: center;
 		padding-inline: 2.5rem;
-	}
-}
-
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-	.hero-copy {
-		background: var(--color-brand-primary-dark);
-		border-color: transparent;
-		box-shadow: var(--shadow-hero-copy);
-		backdrop-filter: none;
 	}
 }
 
