@@ -1,11 +1,18 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/neno-logo.png";
+import HeaderTagline from "./header-tagline.astro";
 import Navigation from "./navigation.astro";
 import { publishLink } from "./site-navigation";
+
+const showTagline = Astro.url.pathname === "/";
 ---
 
-<header class="site-header" data-site-header>
+<header
+	class="site-header"
+	data-home-header={showTagline ? "" : undefined}
+	data-site-header
+>
 	<div class="header-frame">
 		<a class="logo-link" href="/">
 			<Image
@@ -28,25 +35,32 @@ import { publishLink } from "./site-navigation";
 			</nav>
 		</details>
 
+		{showTagline && <HeaderTagline placement="desktop" />}
+
 		<a class="nav-link nav-link--publish" href={publishLink.href}>
 			{publishLink.label}
 		</a>
 	</div>
 </header>
+{showTagline && <HeaderTagline placement="mobile" />}
 
 <script>
 	function initializeHeader() {
 		const header = document.querySelector("[data-site-header]");
-		const menu = document.querySelector<HTMLDetailsElement>("[data-mobile-menu]");
+		const menu =
+			document.querySelector<HTMLDetailsElement>("[data-mobile-menu]");
 		const trigger = menu?.querySelector("summary");
 
-		if (!header || !menu || !trigger) {
+		if (!(header && menu && trigger)) {
 			return;
 		}
 
 		const scrollThreshold = header.clientHeight;
 		const updateHeader = () => {
-			header.toggleAttribute("data-floating", window.scrollY >= scrollThreshold);
+			header.toggleAttribute(
+				"data-floating",
+				window.scrollY >= scrollThreshold
+			);
 		};
 
 		updateHeader();
@@ -70,7 +84,11 @@ import { publishLink } from "./site-navigation";
 			}
 		});
 
-		const desktop = window.matchMedia("(min-width: 56rem)");
+		const desktop = window.matchMedia(
+			header.hasAttribute("data-home-header")
+				? "(min-width: 66rem)"
+				: "(min-width: 56rem)"
+		);
 		desktop.addEventListener("change", () => {
 			if (desktop.matches) {
 				menu.open = false;
@@ -80,3 +98,19 @@ import { publishLink } from "./site-navigation";
 
 	initializeHeader();
 </script>
+
+<style>
+	@media (56rem <= width < 66rem) {
+		[data-home-header] .desktop-nav {
+			display: none;
+		}
+
+		[data-home-header] .mobile-nav {
+			display: block;
+		}
+
+		[data-home-header] .nav-link--publish {
+			margin-inline-start: 0;
+		}
+	}
+</style>

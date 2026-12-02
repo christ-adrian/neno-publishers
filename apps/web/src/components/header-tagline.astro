@@ -1,0 +1,121 @@
+---
+interface Props {
+	placement: "desktop" | "mobile";
+}
+
+const { placement } = Astro.props;
+const tagline = "Your Work Our Priority";
+---
+
+<div class:list={["header-tagline", `header-tagline--${placement}`]}>
+	<p class="header-tagline__static">{tagline}</p>
+	<div aria-hidden="true" class="header-tagline__viewport">
+		<div class="header-tagline__track">
+			{[0, 1].map(() => (
+				<div class="header-tagline__group">
+					{[0, 1, 2].map(() => (
+						<span>{tagline}</span>
+					))}
+				</div>
+			))}
+		</div>
+	</div>
+</div>
+
+<style>
+	.header-tagline {
+		display: flex;
+		align-items: center;
+		min-inline-size: 0;
+		font-family: var(--font-serif);
+		font-size: clamp(1rem, 1.45vw, 1.3rem);
+		font-style: italic;
+		font-weight: 550;
+		line-height: 1.15;
+		color: var(--color-brand-secondary-dark);
+	}
+
+	.header-tagline--desktop {
+		display: none;
+		flex: 1 1 8rem;
+	}
+
+	.header-tagline--mobile {
+		min-block-size: 2.75rem;
+		margin-inline: var(--spacing-site-gutter);
+	}
+
+	.header-tagline__static {
+		inline-size: 100%;
+		text-align: center;
+	}
+
+	.header-tagline__viewport {
+		display: none;
+		flex: 1;
+		min-inline-size: 0;
+		overflow: hidden;
+		mask-image: linear-gradient(
+			to right,
+			transparent,
+			black 0.75rem,
+			black calc(100% - 0.75rem),
+			transparent
+		);
+	}
+
+	.header-tagline__track {
+		display: flex;
+		inline-size: max-content;
+		min-inline-size: 200%;
+	}
+
+	.header-tagline__group {
+		display: flex;
+		flex: 1 0 auto;
+		gap: 1.65rem;
+		align-items: center;
+		justify-content: space-around;
+		padding-inline: 0.825rem;
+		white-space: nowrap;
+	}
+
+	@media (width >= 66rem) {
+		.header-tagline--desktop {
+			display: flex;
+		}
+
+		.header-tagline--mobile {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.header-tagline__static {
+			position: absolute;
+			inline-size: 1px;
+			block-size: 1px;
+			overflow: hidden;
+			white-space: nowrap;
+			clip-path: inset(50%);
+		}
+
+		.header-tagline__viewport {
+			display: block;
+		}
+
+		.header-tagline__track {
+			animation: tagline-scroll 40s linear infinite;
+		}
+	}
+
+	@keyframes tagline-scroll {
+		from {
+			transform: translateX(-50%);
+		}
+
+		to {
+			transform: translateX(0);
+		}
+	}
+</style>
