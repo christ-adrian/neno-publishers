@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import footerPhoto from "../assets/hero-background.jpg";
+import footerPhoto from "../assets/hero/call-to-action.jpg";
 import logo from "../assets/neno-logo.png";
 import { navigationLinks, publishLink } from "./site-navigation";
 
@@ -14,9 +14,10 @@ const year = new Date().getFullYear();
 			alt=""
 			class="footer-photo"
 			format="webp"
-			sizes="(min-width: 82rem) 78rem, calc(100vw - clamp(2rem, 4vw, 4rem))"
+			quality={90}
+			sizes="(min-width: 82rem) 78rem, (min-width: 40rem) calc(100vw - clamp(2rem, 4vw, 4rem)), 640px"
 			src={footerPhoto}
-			widths={[480, 768, 1280, 1536]}
+			widths={[640, 1024, 1536, 1920]}
 		/>
 		<h2 id="footer-heading">
 			Bring your book<br>
@@ -113,7 +114,7 @@ const year = new Date().getFullYear();
 	.footer-photo {
 		z-index: -2;
 		object-fit: cover;
-		object-position: center 55%;
+		object-position: 50% 34%;
 	}
 
 	.footer-banner::after {
@@ -121,9 +122,9 @@ const year = new Date().getFullYear();
 		content: "";
 		background: radial-gradient(
 			ellipse at center,
-			rgb(7 17 29 / 93%) 15%,
-			rgb(7 17 29 / 79%) 55%,
-			rgb(7 17 29 / 54%) 100%
+			rgb(7 17 29 / 68%) 18%,
+			rgb(7 17 29 / 56%) 58%,
+			rgb(7 17 29 / 44%) 100%
 		);
 	}
 
@@ -137,6 +138,7 @@ const year = new Date().getFullYear();
 		font-size: clamp(2.25rem, 6vw, 5.375rem);
 		line-height: 1.02;
 		letter-spacing: -0.065em;
+		text-shadow: 0 2px 18px rgb(7 17 29 / 45%);
 	}
 
 	.footer-banner p {
@@ -144,6 +146,7 @@ const year = new Date().getFullYear();
 		line-height: 1.6;
 		color: #e4ecf5;
 		text-wrap: balance;
+		text-shadow: 0 1px 12px rgb(7 17 29 / 50%);
 	}
 
 	.publish-action {

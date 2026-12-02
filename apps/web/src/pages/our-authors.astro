@@ -1,14 +1,15 @@
 ---
 import PersonCard from "../components/person-card.astro";
 import Layout from "../layouts/Layout.astro";
-import { AUTHORS_QUERY } from "../lib/queries";
+import { CLIENTELE_QUERY } from "../lib/queries";
 import {
 	getSanityClient,
 	type SanityImage,
 	sanityImageUrl,
 } from "../lib/sanity";
 
-interface Author {
+interface Client {
+	book: { coverImage: SanityImage | null; title: string };
 	credentials: string | null;
 	name: string;
 	photo: SanityImage | null;
@@ -16,37 +17,38 @@ interface Author {
 
 const wordSeparator = /\s+/u;
 
-let authors: Author[] = [];
+let clients: Client[] = [];
 let unavailable = false;
 
 try {
-	authors = await getSanityClient().fetch<Author[]>(AUTHORS_QUERY);
+	clients = await getSanityClient().fetch<Client[]>(CLIENTELE_QUERY);
 } catch {
 	unavailable = true;
 	Astro.response.status = 503;
 }
 
 const emptyMessage = unavailable
-	? "The author directory is temporarily unavailable. Please try again shortly."
-	: "There are no authors in the directory yet.";
+	? "Our client directory is temporarily unavailable. Please try again shortly."
+	: "There are no published clients in the directory yet.";
 ---
 
 <Layout
 	description="Meet the writers published by Neno Publishers, from authors of fiction and poetry to writers on leadership, faith and family life."
 	skipTo="main-content"
-	title="Our Authors | Neno Publishers"
+	title="Our Clients | Neno Publishers"
 >
 	<main class="author-directory" id="main-content">
 		<header class="author-directory__header" data-enter>
-			<h1>Our authors</h1>
+			<h1>Our Clients</h1>
 			<p>Meet the people behind the books we publish.</p>
 		</header>
 
-		{authors.length > 0 ? (
-			<ul aria-label="Author directory" class="author-directory__grid">
-				{authors.map(({ credentials, name, photo }, index) => {
+		{clients.length > 0 ? (
+			<ul aria-label="Published clients" class="author-directory__grid">
+				{clients.map(({ book, credentials, name, photo }, index) => {
 					const portrait = sanityImageUrl(photo, 400);
 					const largePortrait = sanityImageUrl(photo, 800);
+					const cover = sanityImageUrl(book.coverImage, 520);
 					const initials = name
 						.trim()
 						.split(wordSeparator)
@@ -55,6 +57,7 @@ const emptyMessage = unavailable
 						.join("");
 					return (
 						<PersonCard
+							bookTitle={book.title}
 							initials={portrait ? undefined : initials}
 							name={name}
 							subtitle={credentials}
@@ -76,6 +79,17 @@ const emptyMessage = unavailable
 									width="400"
 								/>
 							)}
+							{cover && (
+								<img
+									alt=""
+									decoding="async"
+									height="520"
+									loading="lazy"
+									slot="book"
+									src={cover}
+									width="360"
+								/>
+							)}
 						</PersonCard>
 					);
 				})}
@@ -88,9 +102,10 @@ const emptyMessage = unavailable
 
 <style>
 	.author-directory {
-		width: min(100% - 2 * var(--spacing-site-gutter), 78rem);
 		padding-block: clamp(3rem, 6vw, 5.5rem) clamp(4rem, 8vw, 7rem);
-		margin-inline: auto;
+		padding-inline: max(var(--spacing-site-gutter), (100% - 78rem) / 2);
+		color: var(--color-on-image);
+		background: var(--color-brand-primary-dark);
 	}
 
 	.author-directory__header {
@@ -101,7 +116,6 @@ const emptyMessage = unavailable
 		justify-content: space-between;
 		padding-block-end: clamp(1.4rem, 3vw, 2.4rem);
 		margin-block-end: clamp(1.65rem, 3.5vw, 3rem);
-		border-block-end: 1px solid var(--color-border);
 	}
 
 	.author-directory__header h1 {
@@ -110,7 +124,6 @@ const emptyMessage = unavailable
 		font-size: clamp(3rem, 7.4vw, 7.1rem);
 		font-weight: 760;
 		line-height: 0.95;
-		color: var(--color-ink);
 		word-spacing: 0.035em;
 		letter-spacing: -0.068em;
 		text-wrap: balance;
@@ -121,7 +134,6 @@ const emptyMessage = unavailable
 		max-width: 28ch;
 		margin: 0;
 		line-height: 1.65;
-		color: var(--color-ink-muted);
 	}
 
 	.author-directory__grid {
@@ -138,6 +150,15 @@ const emptyMessage = unavailable
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: clamp(0.75rem, 2vw, 1.35rem);
+	}
+
+	.author-directory__grid > :global(.person-card) {
+		color: var(--color-brand-primary-dark);
+		background: var(--color-surface);
+	}
+
+	.author-directory__grid :global(.person-card__copy p) {
+		color: inherit;
 	}
 
 	@media (min-width: 42rem) {

@@ -1,47 +1,15 @@
 ---
 import { Image } from "astro:assets";
-import drippings from "../../../../../content/assets/books/drippings-of-the-pen.jpg";
-import fashioned from "../../../../../content/assets/books/fashioned-for-life.jpg";
 import advisoryPhoto from "../../assets/home/advisory.webp";
 import evangel from "../../assets/home/evangel.webp";
-import timeManagement from "../../assets/home/printing-time-management.webp";
-import womanCover from "../../assets/home/printing-woman.webp";
+import printingProducts from "../../assets/home/printing-products.webp";
+import publishingBooks from "../../assets/home/publishing-books.webp";
 import rotary from "../../assets/home/rotary.webp";
 import rusinga from "../../assets/home/rusinga-schools.webp";
-import samuel from "../../assets/home/samuel-n-kanja.webp";
 import siaya from "../../assets/home/siaya-county-government.webp";
 import excellence from "../../assets/home/the-ultimate-excellence.webp";
-import { getCatalog } from "../../lib/books";
-import BookCard from "../our-books/book-card.astro";
-
-const featuredSlugs = [
-	"the-african-roots-on-trial",
-	"telling-god-in-tears",
-	"the-student-propeller",
-	"serving-god-with-joy",
-	"authentic-leadership",
-	"adaptive-leadership",
-	"ole-sankale",
-	"poems-for-kids",
-	"hillrose-poetry-collection",
-	"effective-parenting",
-	"what-matters-most-in-south-sudan",
-];
-
-const catalog = await getCatalog().catch(() => []);
-const booksBySlug = new Map(catalog.map((book) => [book.slug, book]));
-const featuredBooks = featuredSlugs.flatMap((slug) => {
-	const book = booksBySlug.get(slug);
-	return book ? [book] : [];
-});
-
-const testimonial = {
-	name: "Samuel N Kanja",
-	quote:
-		"Neno Publishers will take you as an author to another level. The company has greater experience in manuscript evaluation and development that makes the work of any author unique and make it stand out.",
-};
-
-const testimonials = [testimonial, testimonial, testimonial];
+import LaunchGallery from "./launch-gallery.astro";
+import Testimonials from "./testimonials.astro";
 
 // Original logos from Neno Publishers’ client showcase.
 const clients = [
@@ -57,21 +25,13 @@ const clients = [
 	<h2 class="section-title" id="home-services-title">What We Offer</h2>
 	<div class="service-mosaic">
 		<article class="service-split service-split--publishing">
-			<div class="service-media service-media--covers">
+			<div class="service-media">
 				<Image
-					alt="Cover of Fashioned for Life"
-					src={fashioned}
+					alt="Fashioned for Life and Drippings of the Pen book covers"
+					src={publishingBooks}
 					format="webp"
-					widths={[180, 300, 420]}
-					sizes="(min-width: 48rem) 18vw, 32vw"
-					loading="lazy"
-				/>
-				<Image
-					alt="Cover of Drippings of the Pen"
-					src={drippings}
-					format="webp"
-					widths={[180, 300, 420]}
-					sizes="(min-width: 48rem) 18vw, 32vw"
+					widths={[480, 768, 960, 1200]}
+					sizes="(min-width: 82rem) 39rem, (min-width: 48rem) 48vw, 94vw"
 					loading="lazy"
 				/>
 			</div>
@@ -83,21 +43,13 @@ const clients = [
 		</article>
 
 		<article class="service-split service-split--printing">
-			<div class="service-media service-media--covers">
+			<div class="service-media">
 				<Image
-					alt="Cover of Woman: A Vessel of Honour"
-					src={womanCover}
+					alt="Printed books, magazines, calendars, bookmarks, and stationery"
+					src={printingProducts}
 					format="webp"
-					widths={[240, 400, 572]}
-					sizes="(min-width: 80rem) 265px, (min-width: 48rem) 21vw, 40vw"
-					loading="lazy"
-				/>
-				<Image
-					alt="Cover of Time Management for Winning Grades"
-					src={timeManagement}
-					format="webp"
-					widths={[240, 400, 572]}
-					sizes="(min-width: 80rem) 265px, (min-width: 48rem) 21vw, 40vw"
+					widths={[480, 768, 960, 1200]}
+					sizes="(min-width: 82rem) 39rem, (min-width: 48rem) 48vw, 94vw"
 					loading="lazy"
 				/>
 			</div>
@@ -128,49 +80,9 @@ const clients = [
 	</div>
 </section>
 
-<section class="home-section home-section--books" aria-labelledby="home-books-title">
-	<h2 class="section-title" id="home-books-title">Our Published Books</h2>
-	{featuredBooks.length > 0 && (
-		<ul class="featured-books" role="list">
-			{featuredBooks.map((book) => (
-				<li><BookCard book={book} heading="h3" /></li>
-			))}
-		</ul>
-	)}
-	<a class="catalog-button" href="/our-books">Browse Published Books <span aria-hidden="true">→</span></a>
-</section>
+<LaunchGallery />
 
-<section class="home-section" aria-labelledby="home-testimonials-title">
-	<home-testimonials class="testimonial-layout">
-		<div>
-			<h2 class="section-title" id="home-testimonials-title">What Our Clients Say</h2>
-			<div class="testimonial-controls" data-testimonial-controls hidden>
-				<button aria-label="Previous testimonial" aria-controls="home-testimonial-quotes" data-testimonial-step="-1" type="button">
-					<span aria-hidden="true">←</span>
-				</button>
-				<button aria-label="Next testimonial" aria-controls="home-testimonial-quotes" data-testimonial-step="1" type="button">
-					<span aria-hidden="true">→</span>
-				</button>
-				<p class="sr-only" data-testimonial-position role="status">
-					Testimonial 1 of {testimonials.length}
-				</p>
-			</div>
-		</div>
-
-		<div id="home-testimonial-quotes">
-			{testimonials.map(({ name, quote }, index) => (
-				<figure class="testimonial-quote" hidden={index !== 0}>
-					<span class="testimonial-quote__mark" aria-hidden="true">“</span>
-					<blockquote>{quote}</blockquote>
-					<figcaption>
-						<Image alt="" src={samuel} width={80} height={80} format="webp" loading="lazy" />
-						<span>{name}</span>
-					</figcaption>
-				</figure>
-			))}
-		</div>
-	</home-testimonials>
-</section>
+<Testimonials />
 
 <section class="home-section home-section--clients" aria-labelledby="home-clients-title">
 	<div class="client-layout">
@@ -192,48 +104,6 @@ const clients = [
 	</div>
 </section>
 
-<script>
-	class HomeTestimonials extends HTMLElement {
-		private active = 0;
-		private slides: HTMLElement[] = [];
-		private position: HTMLElement | null = null;
-
-		connectedCallback() {
-			this.slides = Array.from(this.querySelectorAll<HTMLElement>(".testimonial-quote"));
-			this.position = this.querySelector("[data-testimonial-position]");
-			const controls = this.querySelector<HTMLElement>("[data-testimonial-controls]");
-
-			if (controls && this.slides.length > 1) {
-				controls.hidden = false;
-				this.addEventListener("click", this.changeSlide);
-			}
-		}
-
-		disconnectedCallback() {
-			this.removeEventListener("click", this.changeSlide);
-		}
-
-		private readonly changeSlide = (event: MouseEvent) => {
-			const button = event.target instanceof Element
-				? event.target.closest<HTMLButtonElement>("button[data-testimonial-step]")
-				: null;
-			if (!button) {
-				return;
-			}
-
-			this.slides[this.active].hidden = true;
-			const step = Number(button.dataset.testimonialStep);
-			this.active = (this.active + step + this.slides.length) % this.slides.length;
-			this.slides[this.active].hidden = false;
-			if (this.position) {
-				this.position.textContent = `Testimonial ${this.active + 1} of ${this.slides.length}`;
-			}
-		};
-	}
-
-	customElements.define("home-testimonials", HomeTestimonials);
-</script>
-
 <style>
 	.home-section {
 		width: min(calc(100% - 2 * var(--spacing-site-gutter)), 78rem);
@@ -247,6 +117,10 @@ const clients = [
 		line-height: 1;
 		letter-spacing: -0.04em;
 		text-wrap: balance;
+	}
+
+	#home-services-title {
+		color: var(--color-brand-primary-dark);
 	}
 
 	.service-mosaic {
@@ -272,21 +146,6 @@ const clients = [
 		object-fit: cover;
 	}
 
-	.service-media--covers {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: clamp(0.7rem, 2vw, 1.4rem);
-		background: var(--color-brand-primary-soft);
-	}
-
-	.service-media--covers > img {
-		width: 34%;
-		height: 79%;
-		object-fit: contain;
-		filter: drop-shadow(0 0.55rem 0.65rem rgb(15 23 42 / 22%));
-	}
-
 	.service-copy {
 		display: flex;
 		align-items: flex-start;
@@ -297,25 +156,17 @@ const clients = [
 
 	.service-split--publishing .service-copy {
 		color: var(--color-on-image);
-		background: color-mix(in srgb, var(--color-brand-primary-dark) 68%, var(--color-image-scrim));
-	}
-
-	.service-split--printing .service-media {
-		background: var(--color-surface-alt);
-	}
-
-	.service-split--printing .service-media > img {
-		width: 43%;
-		height: 85%;
+		background: var(--color-brand-primary-dark);
 	}
 
 	.service-split--printing .service-copy {
-		background: color-mix(in srgb, var(--color-brand-secondary) 15%, var(--color-surface));
+		color: var(--color-on-image);
+		background: var(--color-brand-secondary-dark);
 	}
 
 	.service-split--advisory .service-copy {
-		color: var(--color-on-image);
-		background: var(--color-image-scrim);
+		color: var(--color-brand-primary-dark);
+		background: var(--color-brand-primary-soft);
 	}
 
 	.service-copy h3 {
@@ -333,17 +184,13 @@ const clients = [
 		line-height: 1.65;
 	}
 
-	.service-link,
-	.catalog-button {
+	.service-link {
 		display: inline-flex;
 		min-height: 2.75rem;
 		align-items: center;
 		gap: 0.7rem;
-		font-weight: 750;
-	}
-
-	.service-link {
 		margin-top: 0.8rem;
+		font-weight: 750;
 		text-decoration: underline;
 		text-decoration-color: transparent;
 		text-underline-offset: 0.22em;
@@ -353,51 +200,11 @@ const clients = [
 		text-decoration-color: currentColor;
 	}
 
-	.service-link:focus-visible,
-	.catalog-button:focus-visible {
+	.service-link:focus-visible {
 		outline: 2px solid currentColor;
 		outline-offset: 4px;
 	}
 
-	.home-section--books {
-		width: 100%;
-		padding-block: clamp(2.5rem, 6vw, 5rem);
-		padding-inline: max(var(--spacing-site-gutter), (100% - 78rem) / 2);
-		background: var(--color-brand-primary-dark);
-		color: var(--color-on-image);
-	}
-
-	.featured-books :global(.book-card) {
-		background: var(--color-surface);
-	}
-
-	.featured-books :global(.book-card:focus-visible) {
-		outline-color: var(--color-on-image);
-	}
-
-	.featured-books {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: clamp(0.85rem, 2vw, 1.65rem);
-	}
-
-	.catalog-button {
-		margin-top: 1.75rem;
-		padding: 0.7rem 1.1rem;
-		border-radius: 0.65rem;
-		background: var(--color-surface);
-		color: var(--color-ink);
-	}
-
-	.catalog-button:hover {
-		background: var(--color-brand-primary-soft);
-	}
-
-	.catalog-button:focus-visible {
-		outline-color: var(--color-on-image);
-	}
-
-	.testimonial-layout,
 	.client-layout {
 		display: grid;
 		align-items: center;
@@ -408,84 +215,8 @@ const clients = [
 		background: var(--color-surface);
 	}
 
-	.testimonial-layout .section-title,
 	.client-layout .section-title {
 		margin: 0;
-	}
-
-	.testimonial-controls:not([hidden]) {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.6rem;
-		margin-block-start: 1.65rem;
-	}
-
-	.testimonial-controls button {
-		display: grid;
-		width: 2.9rem;
-		height: 2.9rem;
-		place-items: center;
-		border: 1px solid var(--color-border);
-		border-radius: 50%;
-		color: var(--color-ink);
-		font-size: 1.3rem;
-		line-height: 1;
-		cursor: pointer;
-	}
-
-	.testimonial-controls button:focus-visible {
-		outline: 2px solid var(--color-brand-primary-dark);
-		outline-offset: 3px;
-	}
-
-	@media (hover: hover) and (pointer: fine) {
-		.testimonial-controls button:hover {
-			border-color: var(--color-brand-primary-dark);
-			background: var(--color-brand-primary-soft);
-		}
-	}
-
-	.testimonial-controls button:active {
-		background: var(--color-brand-primary-soft);
-	}
-
-	.testimonial-quote {
-		min-width: 0;
-		margin: 0;
-	}
-
-	.testimonial-quote__mark {
-		display: block;
-		color: var(--color-brand-primary-dark);
-		font-family: var(--font-serif);
-		font-size: clamp(3.35rem, 5.5vw, 5rem);
-		line-height: 0.72;
-	}
-
-	.testimonial-quote blockquote {
-		margin: 0;
-		color: var(--color-ink);
-		font-size: clamp(1.24rem, 2.6vw, 2.15rem);
-		font-weight: 550;
-		letter-spacing: -0.025em;
-		line-height: 1.32;
-	}
-
-	.testimonial-quote figcaption {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		margin-block-start: 1.35rem;
-		font-weight: 750;
-	}
-
-	.testimonial-quote img {
-		width: clamp(2.75rem, 5.25vw, 3.75rem);
-		height: auto;
-		border-radius: 50%;
-		aspect-ratio: 1;
-		object-fit: cover;
 	}
 
 	.home-section--clients {
@@ -518,30 +249,16 @@ const clients = [
 		grid-column: 1 / -1;
 	}
 
-	@media (min-width: 24rem) {
-		.featured-books { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	}
-
 	@media (min-width: 48rem) {
-		.featured-books { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 		.service-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		.service-media { aspect-ratio: 1.4; min-height: 100%; }
 		.service-media > img { position: absolute; inset: 0; }
-		.service-media--covers > img { position: static; }
 		.service-split--printing .service-copy { grid-column: 1; grid-row: 1; }
 		.service-split--printing .service-media { grid-column: 2; grid-row: 1; }
-		.testimonial-layout, .client-layout { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.6fr); }
+		.client-layout { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.6fr); }
 		.client-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 		.client-grid li { grid-column: span 2; }
 		.client-grid li:nth-last-child(-n + 2) { grid-column: span 3; }
 	}
 
-	@media (min-width: 65rem) {
-		.featured-books { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.catalog-button { transition: transform 150ms var(--ease-nav-settle); }
-		.catalog-button:active { transform: scale(0.98); }
-	}
 </style>

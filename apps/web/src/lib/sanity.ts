@@ -7,6 +7,10 @@ import { ENV } from "../env";
 
 export type SanityImage = SanityImageObject & { alt?: string | null };
 
+export type SanityImageWithDimensions = SanityImage & {
+	dimensions: { height: number; width: number } | null;
+};
+
 const projectId = ENV.PUBLIC_SANITY_PROJECT_ID;
 const dataset = ENV.PUBLIC_SANITY_DATASET;
 const client =

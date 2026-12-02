@@ -55,12 +55,18 @@ export const BOOK_BY_SLUG_QUERY =
   }
 }`);
 
-export const AUTHORS_QUERY =
-	defineQuery(`*[_type == "author" && defined(name) && name != ""] | order(name asc, _id asc) {
+export const CLIENTELE_QUERY =
+	defineQuery(`*[_type == "author" && defined(name) && name != ""]{
   name,
   credentials,
-  photo
-}`);
+  photo,
+  "book": (*[
+    _type == "book" && defined(slug.current) && defined(title) && references(^._id) && ^._id in authors[]._ref
+  ] | order(defined(coverImage.asset._ref) desc, publishedYear desc, title asc, _id asc))[0]{
+    title,
+    coverImage
+  }
+}[defined(book)] | order(name asc)`);
 
 export const AUTHOR_BY_SLUG_QUERY =
 	defineQuery(`*[_type == "author" && slug.current == $slug][0] {
@@ -102,14 +108,35 @@ export const TEAM_MEMBERS_QUERY =
 }`);
 
 export const TESTIMONIALS_QUERY =
-	defineQuery(`*[_type == "testimonial" && featured == true] | order(displayOrder asc) {
-  _id,
+	defineQuery(`*[_type == "testimonial" && featured == true && defined(quote) && defined(clientName)]
+  | order(displayOrder asc, _id asc) {
   quote,
   clientName,
   clientRole,
   avatar,
   "relatedBook": relatedBook->{
     title,
-    "slug": slug.current
-  }
+    summary,
+    "cover": coverImage{
+      asset, crop, hotspot,
+      "dimensions": asset->metadata.dimensions{height, width}
+    }
+  },
+  "companionBook": select(companionBook._ref != relatedBook._ref => companionBook->{
+    title,
+    "cover": coverImage{
+      asset, crop, hotspot,
+      "dimensions": asset->metadata.dimensions{height, width}
+    }
+  })
+}`);
+
+export const LAUNCH_GALLERY_QUERY =
+	defineQuery(`*[_id == "launchGallery" && _type == "launchGallery"][0].photos[defined(asset._ref)]{
+  _key,
+  alt,
+  asset,
+  crop,
+  hotspot,
+  "dimensions": asset->metadata.dimensions{height, width}
 }`);
