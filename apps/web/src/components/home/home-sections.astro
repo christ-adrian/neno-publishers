@@ -1,11 +1,9 @@
 ---
 import { Image } from "astro:assets";
-import drippings from "../../../../../content/assets/books/drippings-of-the-pen.jpg";
-import fashioned from "../../../../../content/assets/books/fashioned-for-life.jpg";
 import advisoryPhoto from "../../assets/home/advisory.webp";
 import evangel from "../../assets/home/evangel.webp";
-import timeManagement from "../../assets/home/printing-time-management.webp";
-import womanCover from "../../assets/home/printing-woman.webp";
+import printingProducts from "../../assets/home/printing-products.webp";
+import publishingBooks from "../../assets/home/publishing-books.webp";
 import rotary from "../../assets/home/rotary.webp";
 import rusinga from "../../assets/home/rusinga-schools.webp";
 import siaya from "../../assets/home/siaya-county-government.webp";
@@ -27,21 +25,13 @@ const clients = [
 	<h2 class="section-title" id="home-services-title">What We Offer</h2>
 	<div class="service-mosaic">
 		<article class="service-split service-split--publishing">
-			<div class="service-media service-media--covers">
+			<div class="service-media">
 				<Image
-					alt="Cover of Fashioned for Life"
-					src={fashioned}
+					alt="Fashioned for Life and Drippings of the Pen book covers"
+					src={publishingBooks}
 					format="webp"
-					widths={[180, 300, 420]}
-					sizes="(min-width: 48rem) 18vw, 32vw"
-					loading="lazy"
-				/>
-				<Image
-					alt="Cover of Drippings of the Pen"
-					src={drippings}
-					format="webp"
-					widths={[180, 300, 420]}
-					sizes="(min-width: 48rem) 18vw, 32vw"
+					widths={[480, 768, 960, 1200]}
+					sizes="(min-width: 82rem) 39rem, (min-width: 48rem) 48vw, 94vw"
 					loading="lazy"
 				/>
 			</div>
@@ -53,21 +43,13 @@ const clients = [
 		</article>
 
 		<article class="service-split service-split--printing">
-			<div class="service-media service-media--covers">
+			<div class="service-media">
 				<Image
-					alt="Cover of Woman: A Vessel of Honour"
-					src={womanCover}
+					alt="Printed books, magazines, calendars, bookmarks, and stationery"
+					src={printingProducts}
 					format="webp"
-					widths={[240, 400, 572]}
-					sizes="(min-width: 80rem) 265px, (min-width: 48rem) 21vw, 40vw"
-					loading="lazy"
-				/>
-				<Image
-					alt="Cover of Time Management for Winning Grades"
-					src={timeManagement}
-					format="webp"
-					widths={[240, 400, 572]}
-					sizes="(min-width: 80rem) 265px, (min-width: 48rem) 21vw, 40vw"
+					widths={[480, 768, 960, 1200]}
+					sizes="(min-width: 82rem) 39rem, (min-width: 48rem) 48vw, 94vw"
 					loading="lazy"
 				/>
 			</div>
@@ -164,21 +146,6 @@ const clients = [
 		object-fit: cover;
 	}
 
-	.service-media--covers {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: clamp(0.7rem, 2vw, 1.4rem);
-		background: var(--color-brand-primary-soft);
-	}
-
-	.service-media--covers > img {
-		width: 34%;
-		height: 79%;
-		object-fit: contain;
-		filter: drop-shadow(0 0.55rem 0.65rem rgb(15 23 42 / 22%));
-	}
-
 	.service-copy {
 		display: flex;
 		align-items: flex-start;
@@ -190,15 +157,6 @@ const clients = [
 	.service-split--publishing .service-copy {
 		color: var(--color-on-image);
 		background: var(--color-brand-primary-dark);
-	}
-
-	.service-split--printing .service-media {
-		background: color-mix(in srgb, var(--color-brand-secondary) 12%, var(--color-surface));
-	}
-
-	.service-split--printing .service-media > img {
-		width: 43%;
-		height: 85%;
 	}
 
 	.service-split--printing .service-copy {
@@ -295,7 +253,6 @@ const clients = [
 		.service-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		.service-media { aspect-ratio: 1.4; min-height: 100%; }
 		.service-media > img { position: absolute; inset: 0; }
-		.service-media--covers > img { position: static; }
 		.service-split--printing .service-copy { grid-column: 1; grid-row: 1; }
 		.service-split--printing .service-media { grid-column: 2; grid-row: 1; }
 		.client-layout { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.6fr); }

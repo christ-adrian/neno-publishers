@@ -1,11 +1,11 @@
 ---
 import { Image } from "astro:assets";
-import identityCover from "../../../../../content/assets/books/my-values-my-identity.jpg";
-import petalsCover from "../../../../../content/assets/books/the-little-petals-of-life.jpg";
-import sudanCover from "../../../../../content/assets/books/what-matters-most-in-south-sudan.jpg";
 import maryPortrait from "../../../../../content/assets/people/mary-maganga.jpg";
 import samuelPortrait from "../../../../../content/assets/people/samuel-n-kanja-team.jpg";
 import wilsonPortrait from "../../../../../content/assets/people/wilson-macharia-team.jpg";
+import beyondTheHorizon from "../../assets/about/beyond-that-horizon.webp";
+import sharingTheWord from "../../assets/about/sharing-the-word.webp";
+import theParentingShift from "../../assets/about/the-parenting-shift.webp";
 import PersonCard from "../person-card.astro";
 import { intro, reasons, story, storyClosing, team, values } from "./content";
 
@@ -25,30 +25,30 @@ const portraits = new Map([
 		<div class="about-hero-media">
 			<figure class="about-hero-covers">
 				<Image
-					alt="Cover of My Values; My Identity"
+					alt="Two guests holding a display cover of Beyond That Horizon"
 					format="webp"
 					priority
-					sizes="(min-width: 78rem) 15rem, (min-width: 42rem) 21vw, 22vw"
-					src={identityCover}
-					widths={[120, 240, 360, 480]}
+					sizes="(min-width: 82rem) 26rem, (min-width: 42rem) 32vw, 47vw"
+					src={beyondTheHorizon}
+					widths={[320, 480, 600, 900]}
 				/>
 				<Image
-					alt="Cover of The Little Petals of Life"
+					alt="A guest holding a display cover of The Parenting Shift"
 					format="webp"
 					loading="eager"
-					sizes="(min-width: 78rem) 15rem, (min-width: 42rem) 21vw, 22vw"
-					src={petalsCover}
-					widths={[120, 240, 360, 480]}
+					sizes="(min-width: 82rem) 26rem, (min-width: 42rem) 32vw, 47vw"
+					src={theParentingShift}
+					widths={[320, 480, 605]}
 				/>
 			</figure>
 			<figure class="about-hero-book">
 				<Image
-					alt="Cover of What Matters Most in South Sudan"
+					alt="A guest holding a display cover of Sharing the Word of God in SCCs"
 					format="webp"
 					loading="eager"
-					sizes="(min-width: 78rem) 15rem, (min-width: 42rem) 20vw, 30vw"
-					src={sudanCover}
-					widths={[120, 240, 360, 480]}
+					sizes="(min-width: 82rem) 26rem, (min-width: 42rem) 32vw, 94vw"
+					src={sharingTheWord}
+					widths={[320, 480, 605]}
 				/>
 			</figure>
 		</div>
@@ -208,45 +208,34 @@ const portraits = new Map([
 	.about-hero-media {
 		display: grid;
 		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-		grid-auto-rows: clamp(19rem, 34vw, 29rem);
+		grid-auto-rows: clamp(22rem, 40vw, 32rem);
 		gap: clamp(0.5rem, 1vw, 0.875rem);
 	}
 
 	.about-hero-covers,
 	.about-hero-book {
-		display: flex;
-		gap: clamp(0.625rem, 2vw, 2rem);
-		align-items: center;
-		justify-content: center;
+		display: grid;
+		grid-template-rows: minmax(0, 1fr);
 		min-inline-size: 0;
 		overflow: hidden;
+		background: var(--color-brand-primary-soft);
 		border-radius: var(--about-radius);
 	}
 
 	.about-hero-covers {
-		background: #cfe2ee;
-	}
-
-	.about-hero-book {
-		background: #ece1cf;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	.about-hero-media img {
 		display: block;
-		inline-size: auto;
-		block-size: auto;
-		max-block-size: 72%;
-		object-fit: contain;
-		border-radius: 0 0.15rem 0.15rem 0;
-		box-shadow: 0.5rem 0.8rem 1.25rem rgb(6 27 48 / 22%);
-	}
-
-	.about-hero-covers img {
-		max-inline-size: 38%;
+		inline-size: 100%;
+		block-size: 100%;
+		object-fit: cover;
+		object-position: center 33%;
 	}
 
 	.about-hero-book img {
-		max-inline-size: 72%;
+		object-position: center 17%;
 	}
 
 	.about-story,
@@ -339,10 +328,6 @@ const portraits = new Map([
 		background: var(--color-brand-secondary-dark);
 	}
 
-	.about-values-list li:nth-child(even) p {
-		color: inherit;
-	}
-
 	.about-values-list p,
 	.about-reasons-list p {
 		margin-block-start: 0.5rem;
@@ -360,6 +345,10 @@ const portraits = new Map([
 	}
 
 	.about-reasons-list p {
+		color: inherit;
+	}
+
+	.about-values-list li:nth-child(even) p {
 		color: inherit;
 	}
 
@@ -408,8 +397,16 @@ const portraits = new Map([
 		}
 
 		.about-hero-media {
-			grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-			grid-auto-rows: clamp(9rem, 43vw, 16rem);
+			grid-template-columns: minmax(0, 1fr);
+			grid-auto-rows: auto;
+		}
+
+		.about-hero-covers {
+			aspect-ratio: 4 / 3;
+		}
+
+		.about-hero-book {
+			aspect-ratio: 1;
 		}
 
 		.about-values-list,

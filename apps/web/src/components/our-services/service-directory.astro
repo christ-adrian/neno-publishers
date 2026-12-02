@@ -1,9 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import leadershipCover from "../../../../../content/assets/books/adaptive-leadership.jpg";
-import lifeCover from "../../../../../content/assets/books/as-life-unfolds.jpg";
-import womanCover from "../../../../../content/assets/books/the-mugikuyu-woman.jpg";
 import serviceRecords from "../../../../../content/services.json";
+import printingProducts from "../../assets/home/printing-products.webp";
 import { services } from "./content";
 
 const labels = {
@@ -37,35 +35,14 @@ const categories = services.map(({ slug }) => ({
 		</header>
 
 		<div class="directory-art">
-			<div class="directory-art__pair">
-				<Image
-					alt="Book cover of The Mũgĩkũyũ Woman"
-					format="webp"
-					loading="eager"
-					sizes="(min-width: 70rem) 260px, (min-width: 48rem) 23vw, 37vw"
-					src={womanCover}
-					widths={[240, 360, 540]}
-				/>
-				<Image
-					alt="Book cover of As Life Unfolds by Peter Mbui"
-					fetchpriority="high"
-					format="webp"
-					loading="eager"
-					sizes="(min-width: 70rem) 275px, (min-width: 48rem) 24vw, 37vw"
-					src={lifeCover}
-					widths={[240, 360, 560]}
-				/>
-			</div>
-			<div class="directory-art__single">
-				<Image
-					alt="Book cover of Adaptive Leadership"
-					format="webp"
-					loading="eager"
-					sizes="(min-width: 70rem) 210px, (min-width: 48rem) 18vw, 46vw"
-					src={leadershipCover}
-					widths={[200, 320, 480]}
-				/>
-			</div>
+			<Image
+				alt="Printed books, magazines, calendars, bookmarks, and stationery"
+				format="webp"
+				priority
+				sizes="(min-width: 82rem) 78rem, 96vw"
+				src={printingProducts}
+				widths={[480, 768, 960, 1200]}
+			/>
 		</div>
 	</section>
 
@@ -153,49 +130,18 @@ const categories = services.map(({ slug }) => ({
 	}
 
 	.directory-art {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 0.54fr);
-		gap: clamp(0.5rem, 1.3vw, 1rem);
-	}
-
-	.directory-art__pair,
-	.directory-art__single {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		min-width: 0;
-		min-block-size: clamp(9rem, 32vw, 29rem);
-		padding: clamp(0.7rem, 4vw, 3.5rem);
+		max-block-size: 35rem;
+		aspect-ratio: 4 / 3;
 		overflow: hidden;
 		border-radius: clamp(0.65rem, 1vw, 0.9rem);
 	}
 
-	.directory-art__pair {
-		gap: clamp(0.45rem, 2vw, 1.7rem);
-		background: #dbe9f0;
-	}
-
-	.directory-art__single {
-		background: #e9e3d5;
-	}
-
 	.directory-art img {
 		display: block;
-		min-width: 0;
-		height: auto;
-		box-shadow: 0 1.2rem 1.75rem -1rem rgb(15 23 42 / 32%);
-	}
-
-	.directory-art__pair img {
-		width: min(46%, 16.25rem);
-	}
-
-	.directory-art__pair img:last-child {
-		width: min(48%, 17.2rem);
-	}
-
-	.directory-art__single img {
-		width: min(100%, 13rem);
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center 44%;
 	}
 
 	.directory-groups {
@@ -269,6 +215,10 @@ const categories = services.map(({ slug }) => ({
 
 		.directory-intro {
 			justify-self: end;
+		}
+
+		.directory-art {
+			aspect-ratio: 16 / 9;
 		}
 
 		.directory-groups {
