@@ -1,154 +1,170 @@
 ---
-import { Image } from "astro:assets";
-import fashioned from "../../../../../content/assets/books/fashioned-for-life.jpg";
-import values from "../../../../../content/assets/books/my-values-my-identity.jpg";
-import student from "../../../../../content/assets/books/ultimate-recipe-for-a-wholesome-student.jpg";
-import samuel from "../../assets/home/samuel-n-kanja.webp";
+import { TESTIMONIALS_QUERY } from "../../lib/queries";
+import {
+	getSanityClient,
+	type SanityImage,
+	type SanityImageWithDimensions,
+	sanityImageUrl,
+} from "../../lib/sanity";
 
-const samuelTestimonial = {
-	name: "Samuel N Kanja",
-	portrait: samuel,
-	quote:
-		"Neno Publishers will take you as an author to another level. The company has greater experience in manuscript evaluation and development that makes the work of any author unique and make it stand out.",
-};
-const books = [
-	{
-		cover: fashioned,
-		summary:
-			"Christian reflections on purpose, gratitude, and the virtues that help people live responsibly and persevere.",
-		title: "Fashioned for Life",
-	},
-	{
-		cover: values,
-		summary:
-			"A short guide to identifying core values and applying them to everyday choices.",
-		title: "My Values; My Identity",
-	},
-	{
-		cover: student,
-		summary:
-			"Practical advice for students on learning, personal responsibility, and connecting education with life.",
-		title: "Ultimate Recipe for a Wholesome Student",
-	},
-];
+interface TestimonialBook {
+	cover: SanityImageWithDimensions | null;
+	summary?: string | null;
+	title: string;
+}
 
-// Reuse Samuel's testimonial for the preview until more testimonials are supplied.
-const testimonials = books.map((book, index) => ({
-	...samuelTestimonial,
-	book,
-	companion: books[(index + 1) % books.length],
-}));
+interface Testimonial {
+	avatar: SanityImage | null;
+	clientName: string;
+	companionBook: TestimonialBook | null;
+	quote: string;
+	relatedBook: TestimonialBook | null;
+}
+
+let records: Testimonial[] = [];
+try {
+	records = await getSanityClient().fetch<Testimonial[]>(TESTIMONIALS_QUERY);
+} catch {
+	// Keep the homepage available when Sanity is unavailable.
+}
+const testimonials = records.map(
+	({ avatar, clientName, companionBook, quote, relatedBook }) => ({
+		book: relatedBook,
+		covers: [relatedBook, companionBook].flatMap((book) => {
+			const src = sanityImageUrl(book?.cover ?? null, 640);
+			return book && src
+				? [{ dimensions: book.cover?.dimensions, src, title: book.title }]
+				: [];
+		}),
+		name: clientName,
+		portrait: sanityImageUrl(avatar, 96),
+		quote,
+	})
+);
+const multipleTestimonials = testimonials.length > 1;
 ---
 
-<section
-	aria-labelledby="home-testimonials-title"
-	class="testimonials"
-	id="testimonials"
->
-	<home-testimonials>
-		<header class="testimonials-header">
-			<h2 id="home-testimonials-title">What Our Clients Say</h2>
-			<div class="testimonial-controls" data-testimonial-controls hidden>
-				<button
-					aria-controls="home-testimonial-slides"
-					aria-label="Previous testimonial"
-					data-testimonial-step="-1"
-					type="button"
-				>
-					<svg aria-hidden="true" viewBox="0 0 24 24">
-						<path d="m14 6-6 6 6 6" />
-					</svg>
-				</button>
-				<button
-					aria-controls="home-testimonial-slides"
-					aria-label="Next testimonial"
-					data-testimonial-step="1"
-					type="button"
-				>
-					<svg aria-hidden="true" viewBox="0 0 24 24">
-						<path d="m10 6 6 6-6 6" />
-					</svg>
-				</button>
+{testimonials.length > 0 && (
+	<section
+		aria-labelledby="home-testimonials-title"
+		class:list={[
+			"testimonials",
+			!multipleTestimonials && "testimonials--single",
+		]}
+		id="testimonials"
+	>
+		<home-testimonials>
+			<header class="testimonials-header">
+				<h2 id="home-testimonials-title">What Our Clients Say</h2>
+				{multipleTestimonials && (
+					<div class="testimonial-controls" data-testimonial-controls hidden>
+						<button
+							aria-controls="home-testimonial-slides"
+							aria-label="Previous testimonial"
+							data-testimonial-step="-1"
+							type="button"
+						>
+							<svg aria-hidden="true" viewBox="0 0 24 24">
+								<path d="m14 6-6 6 6 6" />
+							</svg>
+						</button>
+						<button
+							aria-controls="home-testimonial-slides"
+							aria-label="Next testimonial"
+							data-testimonial-step="1"
+							type="button"
+						>
+							<svg aria-hidden="true" viewBox="0 0 24 24">
+								<path d="m10 6 6 6-6 6" />
+							</svg>
+						</button>
+					</div>
+				)}
+			</header>
+
+			<div class="testimonial-slides" id="home-testimonial-slides">
+				{testimonials.map(({ covers, name, portrait, quote }, index) => (
+					<article
+						aria-hidden={index === 0 ? undefined : "true"}
+						class="testimonial-slide"
+						data-testimonial-slide
+					>
+						<figure class="testimonial-quote">
+							<span aria-hidden="true" class="testimonial-mark">
+								“
+							</span>
+							<blockquote>{quote}</blockquote>
+							<figcaption>
+								{portrait && (
+									<img
+										alt=""
+										height="90"
+										loading="lazy"
+										src={portrait}
+										width="90"
+									/>
+								)}
+								<span>{name}</span>
+							</figcaption>
+						</figure>
+						{covers.map(({ dimensions, src, title }, coverIndex) => (
+							<div
+								class:list={[
+									"testimonial-book",
+									coverIndex === 1 && "testimonial-book--companion",
+								]}
+							>
+								<img
+									alt={`Cover of ${title}`}
+									decoding="async"
+									height={dimensions?.height ?? 480}
+									loading="lazy"
+									src={src}
+									width={dimensions?.width ?? 320}
+								/>
+							</div>
+						))}
+					</article>
+				))}
 			</div>
-		</header>
 
-		<div class="testimonial-slides" id="home-testimonial-slides">
-			{testimonials.map(({ book, companion, name, portrait, quote }, index) => (
-				<article
-					aria-hidden={index === 0 ? undefined : "true"}
-					class="testimonial-slide"
-					data-testimonial-slide
-				>
-					<figure class="testimonial-quote">
-						<span aria-hidden="true" class="testimonial-mark">
-							“
-						</span>
-						<blockquote>{quote}</blockquote>
-						<figcaption>
-							<Image
-								alt=""
-								format="webp"
-								height={90}
-								loading="lazy"
-								src={portrait}
-								width={90}
-							/>
-							<span>{name}</span>
-						</figcaption>
-					</figure>
-					<div class="testimonial-book testimonial-book--featured">
-						<Image
-							alt={`Cover of ${book.title}`}
-							format="webp"
-							loading="lazy"
-							sizes="(min-width: 60rem) 270px, 60vw"
-							src={book.cover}
-							widths={[320, 560]}
-						/>
-					</div>
-					<div class="testimonial-book testimonial-book--companion">
-						<Image
-							alt={`Cover of ${companion.title}`}
-							format="webp"
-							loading="lazy"
-							sizes="(min-width: 60rem) 180px, 28vw"
-							src={companion.cover}
-							widths={[180, 320]}
-						/>
-					</div>
-				</article>
-			))}
-		</div>
-
-		<div class="testimonial-selectors" data-testimonial-selectors hidden>
-			{testimonials.map(({ book, name, portrait }, index) => (
-				<button
-					aria-controls="home-testimonial-slides"
-					aria-current={index === 0 ? "true" : undefined}
-					data-testimonial-index={index}
-					type="button"
-				>
-					<span class="testimonial-summary">{book.summary}</span>
-					<span class="testimonial-attribution">
-						<Image
-							alt=""
-							format="webp"
-							height={72}
-							loading="lazy"
-							src={portrait}
-							width={72}
-						/>
-						<span>
-							<strong>{name}</strong>
-							<span class="testimonial-book-title">{book.title}</span>
-						</span>
-					</span>
-				</button>
-			))}
-		</div>
-		<p class="sr-only" data-testimonial-status role="status"></p>
-	</home-testimonials>
-</section>
+			{multipleTestimonials && (
+				<div class="testimonial-selectors" data-testimonial-selectors hidden>
+					{testimonials.map(({ book, name, portrait }, index) => (
+						<button
+							aria-controls="home-testimonial-slides"
+							aria-current={index === 0 ? "true" : undefined}
+							data-testimonial-index={index}
+							type="button"
+						>
+							{book?.summary && (
+								<span class="testimonial-summary">{book.summary}</span>
+							)}
+							<span class="testimonial-attribution">
+								{portrait && (
+									<img
+										alt=""
+										height="72"
+										loading="lazy"
+										src={portrait}
+										width="72"
+									/>
+								)}
+								<span>
+									<strong>{name}</strong>
+									{book?.title && (
+										<span class="testimonial-book-title">{book.title}</span>
+									)}
+								</span>
+							</span>
+						</button>
+					))}
+				</div>
+			)}
+			<p class="sr-only" data-testimonial-status role="status" />
+		</home-testimonials>
+	</section>
+)}
 
 <script>
 	import "../../scripts/home-testimonials";
@@ -220,6 +236,10 @@ const testimonials = books.map((book, index) => ({
 		grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
 		gap: clamp(0.65rem, 1.5vw, 1.25rem);
 		align-items: start;
+	}
+
+	.testimonial-slide:not(:has(.testimonial-book--companion)) {
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	.testimonial-slide[aria-hidden="true"] {
@@ -403,6 +423,20 @@ const testimonials = books.map((book, index) => ({
 		.testimonial-slide {
 			grid-template-columns: minmax(0, 2.26fr) minmax(0, 3.32fr) minmax(0, 1fr);
 			gap: var(--testimonial-gap);
+		}
+
+		.testimonials--single .testimonials-header {
+			grid-area: 1 / 1 / 2 / -1;
+		}
+
+		.testimonials--single .testimonial-slides {
+			grid-area: 2 / 1 / 3 / -1;
+		}
+
+		.testimonial-slide:has(.testimonial-book):not(
+			:has(.testimonial-book--companion)
+		) {
+			grid-template-columns: minmax(0, 2.26fr) minmax(0, 3.32fr);
 		}
 
 		.testimonial-quote {

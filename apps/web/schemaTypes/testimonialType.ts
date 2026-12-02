@@ -35,7 +35,15 @@ export const testimonialType = defineType({
 			description:
 				"Link to a book if this testimonial is about a specific publication.",
 			name: "relatedBook",
-			title: "Related Book (Optional)",
+			title: "Primary Book (Optional)",
+			to: [{ type: "book" }],
+			type: "reference",
+		}),
+		defineField({
+			description:
+				"Choose a second book cover to display alongside the primary book on the homepage.",
+			name: "companionBook",
+			title: "Second Book (Optional)",
 			to: [{ type: "book" }],
 			type: "reference",
 		}),

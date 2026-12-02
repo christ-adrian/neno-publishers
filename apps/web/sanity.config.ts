@@ -14,6 +14,7 @@ if (!(projectId && dataset)) {
 
 export default defineConfig({
 	dataset,
+	document: { singletons: ["launchGallery"] },
 	name: "neno-publishers",
 	plugins: [structureTool()],
 	projectId,

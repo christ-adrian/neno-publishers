@@ -108,14 +108,34 @@ export const TEAM_MEMBERS_QUERY =
 }`);
 
 export const TESTIMONIALS_QUERY =
-	defineQuery(`*[_type == "testimonial" && featured == true] | order(displayOrder asc) {
-  _id,
+	defineQuery(`*[_type == "testimonial" && featured == true && defined(quote) && defined(clientName)]
+  | order(displayOrder asc, _id asc) {
   quote,
   clientName,
-  clientRole,
   avatar,
   "relatedBook": relatedBook->{
     title,
-    "slug": slug.current
-  }
+    summary,
+    "cover": coverImage{
+      asset, crop, hotspot,
+      "dimensions": asset->metadata.dimensions{height, width}
+    }
+  },
+  "companionBook": select(companionBook._ref != relatedBook._ref => companionBook->{
+    title,
+    "cover": coverImage{
+      asset, crop, hotspot,
+      "dimensions": asset->metadata.dimensions{height, width}
+    }
+  })
+}`);
+
+export const LAUNCH_GALLERY_QUERY =
+	defineQuery(`*[_id == "launchGallery" && _type == "launchGallery"][0].photos[defined(asset._ref)]{
+  _key,
+  alt,
+  asset,
+  crop,
+  hotspot,
+  "dimensions": asset->metadata.dimensions{height, width}
 }`);

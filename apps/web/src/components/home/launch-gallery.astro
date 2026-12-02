@@ -1,6 +1,57 @@
 ---
-import { Image } from "astro:assets";
-import { launchPhotos } from "./launch-photos";
+import { LAUNCH_GALLERY_QUERY } from "../../lib/queries";
+import {
+	getSanityClient,
+	type SanityImageWithDimensions,
+	sanityImageUrl,
+} from "../../lib/sanity";
+
+let records: SanityImageWithDimensions[] | null = null;
+try {
+	records = await getSanityClient().fetch<SanityImageWithDimensions[] | null>(
+		LAUNCH_GALLERY_QUERY
+	);
+} catch {
+	// Keep the homepage available when Sanity is unavailable.
+}
+
+const launchPhotos = (records ?? []).flatMap((photo) => {
+	const { asset, crop, dimensions, hotspot } = photo;
+	const fullSrc = sanityImageUrl({ asset }, 1800);
+	if (!(dimensions && fullSrc)) {
+		return [];
+	}
+
+	const left = crop?.left ?? 0;
+	const top = crop?.top ?? 0;
+	const widthFraction = 1 - left - (crop?.right ?? 0);
+	const heightFraction = 1 - top - (crop?.bottom ?? 0);
+	const width = Math.round(dimensions.width * widthFraction);
+	const height = Math.round(dimensions.height * heightFraction);
+	if (width < 1 || height < 1) {
+		return [];
+	}
+
+	const x = Math.min(
+		1,
+		Math.max(0, ((hotspot?.x ?? 0.5) - left) / widthFraction)
+	);
+	const y = Math.min(
+		1,
+		Math.max(0, ((hotspot?.y ?? 0.5) - top) / heightFraction)
+	);
+
+	return [
+		{
+			alt: photo.alt || "Book launch photo",
+			focal: `${x * 100}% ${y * 100}%`,
+			fullSrc,
+			height,
+			photo,
+			width,
+		},
+	];
+});
 
 const batchSize = 7;
 const batches = Array.from(
@@ -9,30 +60,142 @@ const batches = Array.from(
 );
 ---
 
-<section
-	aria-labelledby="launch-gallery-title"
-	class="launch-gallery"
-	id="launch-gallery"
->
-	<launch-gallery>
-		<header class="gallery-header">
-			<h2 id="launch-gallery-title">Book Launch Gallery</h2>
-			<div class="gallery-intro">
-				<p>
-					Photos of the authors, readers and moments from our latest book
-					launches.
-				</p>
-				{batches.length > 1 && (
-					<div class="gallery-controls" data-gallery-controls hidden>
-						<p class="sr-only" data-batch-position role="status">
-							Batch 1 of {batches.length}
-						</p>
-						<div class="gallery-arrows">
+{launchPhotos.length > 0 && (
+	<section
+		aria-labelledby="launch-gallery-title"
+		class="launch-gallery"
+		id="launch-gallery"
+	>
+		<launch-gallery>
+			<header class="gallery-header">
+				<h2 id="launch-gallery-title">Book Launch Gallery</h2>
+				<div class="gallery-intro">
+					<p>
+						Photos of the authors, readers and moments from our latest book
+						launches.
+					</p>
+					{batches.length > 1 && (
+						<div class="gallery-controls" data-gallery-controls hidden>
+							<p class="sr-only" data-batch-position role="status">
+								Batch 1 of {batches.length}
+							</p>
+							<div class="gallery-arrows">
+								<button
+									aria-controls="launch-gallery-batches"
+									aria-label="Previous batch"
+									class="gallery-button"
+									data-batch-step="-1"
+									type="button"
+								>
+									<svg aria-hidden="true" viewBox="0 0 24 24">
+										<path d="m14 6-6 6 6 6" />
+									</svg>
+								</button>
+								<button
+									aria-controls="launch-gallery-batches"
+									aria-label="Next batch"
+									class="gallery-button"
+									data-batch-step="1"
+									type="button"
+								>
+									<svg aria-hidden="true" viewBox="0 0 24 24">
+										<path d="m10 6 6 6-6 6" />
+									</svg>
+								</button>
+							</div>
+						</div>
+					)}
+				</div>
+			</header>
+
+			<div id="launch-gallery-batches">
+				{batches.map((batch, batchIndex) => (
+					<ul class="gallery-grid" data-gallery-batch hidden={batchIndex > 0}>
+						{batch.map(
+							({ alt, focal, fullSrc, height, photo, width }, photoIndex) => {
+								const isLast = photoIndex === batch.length - 1;
+								const mobileWide =
+									photoIndex === 0 || (isLast && batch.length % 2 === 0);
+								let desktopSpan = 2;
+								if (isLast && [1, 3, 6].includes(batch.length)) {
+									desktopSpan = 6;
+								} else if (batch.length === 4 && photoIndex >= 2) {
+									desktopSpan = 3;
+								} else if (photoIndex === 0 || photoIndex === 6) {
+									desktopSpan = 4;
+								}
+
+								const sizes = `(min-width: 82rem) ${13 * desktopSpan}rem, (min-width: 48rem) ${Math.round((96 * desktopSpan) / 6)}vw, ${mobileWide ? 94 : 47}vw`;
+								const widths = [240, 480, 800, 1280, 1600].filter(
+									(candidate) => candidate < width
+								);
+								widths.push(Math.min(width, 1800));
+								return (
+									<li
+										style={`--desktop-span: ${desktopSpan}; --mobile-span: ${mobileWide ? 2 : 1};`}
+									>
+										<a
+											aria-label={`View photo: ${alt}`}
+											class="gallery-photo"
+											data-gallery-photo
+											href={fullSrc}
+										>
+											<img
+												alt={alt}
+												decoding="async"
+												height={height}
+												loading="lazy"
+												sizes={sizes}
+												src={
+													sanityImageUrl(photo, Math.min(480, width)) ?? fullSrc
+												}
+												srcset={widths
+													.map(
+														(candidate) =>
+															`${sanityImageUrl(photo, candidate)} ${candidate}w`
+													)
+													.join(", ")}
+												style={`object-position: ${focal};`}
+												width={width}
+											/>
+										</a>
+									</li>
+								);
+							}
+						)}
+					</ul>
+				))}
+			</div>
+
+			<dialog
+				aria-label="Book launch photo viewer"
+				class="gallery-viewer"
+				data-lenis-prevent
+			>
+				<div class="viewer-layout">
+					<div class="viewer-header">
+						<p class="sr-only" data-photo-position role="status" />
+						<button
+							aria-label="Close photo viewer"
+							autofocus
+							class="gallery-button"
+							data-viewer-close
+							type="button"
+						>
+							<svg aria-hidden="true" viewBox="0 0 24 24">
+								<path d="m6 6 12 12M18 6 6 18" />
+							</svg>
+						</button>
+					</div>
+					<div class="viewer-stage">
+						<img alt="" class="viewer-image" data-viewer-image decoding="async">
+					</div>
+					{launchPhotos.length > 1 && (
+						<div class="gallery-arrows viewer-arrows">
 							<button
-								aria-controls="launch-gallery-batches"
-								aria-label="Previous batch"
+								aria-label="Previous photo"
 								class="gallery-button"
-								data-batch-step="-1"
+								data-photo-step="-1"
 								type="button"
 							>
 								<svg aria-hidden="true" viewBox="0 0 24 24">
@@ -40,10 +203,9 @@ const batches = Array.from(
 								</svg>
 							</button>
 							<button
-								aria-controls="launch-gallery-batches"
-								aria-label="Next batch"
+								aria-label="Next photo"
 								class="gallery-button"
-								data-batch-step="1"
+								data-photo-step="1"
 								type="button"
 							>
 								<svg aria-hidden="true" viewBox="0 0 24 24">
@@ -51,126 +213,12 @@ const batches = Array.from(
 								</svg>
 							</button>
 						</div>
-					</div>
-				)}
-			</div>
-		</header>
-
-		<div id="launch-gallery-batches">
-			{batches.map((batch, batchIndex) => (
-				<ul class="gallery-grid" data-gallery-batch hidden={batchIndex > 0}>
-					{batch.map(({ alt, focal, src }, photoIndex) => {
-						const isLast = photoIndex === batch.length - 1;
-						const mobileWide =
-							photoIndex === 0 || (isLast && batch.length % 2 === 0);
-						let desktopSpan = 2;
-						if (isLast && [1, 3, 6].includes(batch.length)) {
-							desktopSpan = 6;
-						} else if (batch.length === 4 && photoIndex >= 2) {
-							desktopSpan = 3;
-						} else if (photoIndex === 0 || photoIndex === 6) {
-							desktopSpan = 4;
-						}
-
-						const sizes = `(min-width: 82rem) ${13 * desktopSpan}rem, (min-width: 48rem) ${Math.round((96 * desktopSpan) / 6)}vw, ${mobileWide ? 94 : 47}vw`;
-						const widths = [240, 480, 800, 1280, 1600].filter(
-							(width) => width <= src.width
-						);
-						return (
-							<li
-								style={`--desktop-span: ${desktopSpan}; --mobile-span: ${mobileWide ? 2 : 1};`}
-							>
-								<a
-									aria-label={`View photo: ${alt}`}
-									class="gallery-photo"
-									data-gallery-photo
-									href={"url" in src ? `${src.url}=w1800-h1600-no` : src.src}
-								>
-									{"url" in src ? (
-										<img
-											alt={alt}
-											decoding="async"
-											height={src.height}
-											loading="lazy"
-											sizes={sizes}
-											src={`${src.url}=w480-no`}
-											srcset={widths
-												.map((width) => `${src.url}=w${width}-no ${width}w`)
-												.join(", ")}
-											style={`object-position: ${focal};`}
-											width={src.width}
-										/>
-									) : (
-										<Image
-											alt={alt}
-											decoding="async"
-											format="webp"
-											loading="lazy"
-											sizes={sizes}
-											src={src}
-											style={`object-position: ${focal};`}
-											widths={widths}
-										/>
-									)}
-								</a>
-							</li>
-						);
-					})}
-				</ul>
-			))}
-		</div>
-
-		<dialog
-			aria-label="Book launch photo viewer"
-			class="gallery-viewer"
-			data-lenis-prevent
-		>
-			<div class="viewer-layout">
-				<div class="viewer-header">
-					<p class="sr-only" data-photo-position role="status"></p>
-					<button
-						aria-label="Close photo viewer"
-						autofocus
-						class="gallery-button"
-						data-viewer-close
-						type="button"
-					>
-						<svg aria-hidden="true" viewBox="0 0 24 24">
-							<path d="m6 6 12 12M18 6 6 18" />
-						</svg>
-					</button>
+					)}
 				</div>
-				<div class="viewer-stage">
-					<img alt="" class="viewer-image" data-viewer-image decoding="async">
-				</div>
-				{launchPhotos.length > 1 && (
-					<div class="gallery-arrows viewer-arrows">
-						<button
-							aria-label="Previous photo"
-							class="gallery-button"
-							data-photo-step="-1"
-							type="button"
-						>
-							<svg aria-hidden="true" viewBox="0 0 24 24">
-								<path d="m14 6-6 6 6 6" />
-							</svg>
-						</button>
-						<button
-							aria-label="Next photo"
-							class="gallery-button"
-							data-photo-step="1"
-							type="button"
-						>
-							<svg aria-hidden="true" viewBox="0 0 24 24">
-								<path d="m10 6 6 6-6 6" />
-							</svg>
-						</button>
-					</div>
-				)}
-			</div>
-		</dialog>
-	</launch-gallery>
-</section>
+			</dialog>
+		</launch-gallery>
+	</section>
+)}
 
 <script>
 	import "../../scripts/launch-gallery";

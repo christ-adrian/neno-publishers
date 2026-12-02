@@ -13,6 +13,14 @@
         "_ref": "image-e914d8f4574fc2f6577df027590dfda1ede6309b-161x160-jpg"
       }
     },
+    "relatedBook": {
+      "_type": "reference",
+      "_ref": "book-fashioned-for-life"
+    },
+    "companionBook": {
+      "_type": "reference",
+      "_ref": "book-my-values-my-identity"
+    },
     "featured": true,
     "displayOrder": 1
   }
