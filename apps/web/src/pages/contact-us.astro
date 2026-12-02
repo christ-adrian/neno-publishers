@@ -29,7 +29,7 @@ const directions =
 ---
 
 <Layout
-	description="Contact Neno Publishers in Nairobi about your book or print project. Find our phone numbers, email, office location and enquiry form."
+	description="Ask Neno Publishers about publishing, printing or advice for your book. Find our phone numbers, email, office location and enquiry form."
 	skipTo="main-content"
 	title="Contact Us | Neno Publishers"
 >
@@ -37,8 +37,8 @@ const directions =
 		<header class="contact-heading" data-enter>
 			<h1>Get in touch</h1>
 			<p>
-				Talk to our Nairobi team about publishing, printing or getting advice on
-				your book.
+				Planning a book or print project? Tell us what you have in mind, and
+				we’ll help you choose the next step.
 			</p>
 		</header>
 
@@ -225,6 +225,11 @@ const directions =
 
 <style>
 	.contact-page {
+		--contact-ink: color-mix(
+			in srgb,
+			var(--color-brand-primary-dark) 65%,
+			var(--color-image-scrim)
+		);
 		width: min(100% - 2 * var(--spacing-site-gutter), 78rem);
 		padding-block: clamp(3rem, 6vw, 5.5rem) clamp(4rem, 8vw, 7rem);
 		margin-inline: auto;
@@ -241,7 +246,7 @@ const directions =
 		font-size: clamp(3rem, 7.4vw, 6.8rem);
 		font-weight: 760;
 		line-height: 0.97;
-		color: var(--color-ink);
+		color: var(--color-brand-primary-dark);
 		word-spacing: 0.035em;
 		letter-spacing: -0.066em;
 	}
@@ -250,7 +255,7 @@ const directions =
 		max-width: 45ch;
 		margin: 1.15rem auto 0;
 		line-height: 1.65;
-		color: var(--color-ink-muted);
+		color: var(--contact-ink);
 		text-wrap: balance;
 	}
 
@@ -272,9 +277,18 @@ const directions =
 	.contact-details-panel {
 		min-width: 0;
 		padding: clamp(1.15rem, 3.3vw, 2.3rem);
-		background: var(--color-surface);
 		border: 1px solid var(--color-border);
 		border-radius: 0.9rem;
+	}
+
+	.contact-form-panel {
+		color: var(--color-brand-primary-dark);
+		background: var(--color-brand-primary-soft);
+	}
+
+	.contact-details-panel {
+		color: var(--color-on-image);
+		background: var(--color-brand-primary-dark);
 	}
 
 	.contact-form-panel h2,
@@ -310,7 +324,7 @@ const directions =
 
 	.contact-field label span {
 		font-weight: 450;
-		color: var(--color-ink-muted);
+		color: var(--contact-ink);
 	}
 
 	.contact-field :is(input, select, textarea) {
@@ -320,9 +334,14 @@ const directions =
 		padding: 0.66rem 0.8rem;
 		font: inherit;
 		font-size: 1rem;
-		color: var(--color-ink);
-		background: var(--color-surface-alt);
-		border: 1px solid var(--color-border);
+		color: var(--contact-ink);
+		background: var(--color-surface);
+		border: 1px solid
+			color-mix(
+				in srgb,
+				var(--color-brand-primary-dark) 80%,
+				var(--color-surface)
+			);
 		border-radius: 0.55rem;
 	}
 
@@ -339,7 +358,7 @@ const directions =
 		margin: 0;
 		font-size: 0.85rem;
 		line-height: 1.55;
-		color: var(--color-ink-muted);
+		color: var(--contact-ink);
 	}
 
 	.contact-form-actions {
@@ -360,7 +379,7 @@ const directions =
 		margin-inline-start: auto;
 		font-weight: 720;
 		color: var(--color-on-image);
-		background: var(--color-brand-primary-dark);
+		background: var(--color-brand-secondary-dark);
 		border-radius: 999px;
 		transition:
 			background-color 150ms ease,
@@ -402,7 +421,8 @@ const directions =
 
 	.contact-method {
 		padding: 0.8rem 1rem;
-		background: var(--color-brand-primary-soft);
+		color: var(--contact-ink);
+		background: var(--color-surface);
 		border-radius: 0.55rem;
 	}
 
@@ -416,7 +436,7 @@ const directions =
 	.contact-method p {
 		margin: 0.25rem 0 0;
 		line-height: 1.5;
-		color: var(--color-ink-muted);
+		color: var(--contact-ink);
 	}
 
 	.contact-method a {
@@ -459,7 +479,7 @@ const directions =
 
 	@media (hover: hover) and (pointer: fine) {
 		.contact-form-actions button:hover:not(:disabled) {
-			background: var(--color-ink);
+			background: var(--contact-ink);
 		}
 		.contact-method a:hover {
 			text-decoration-color: currentColor;
