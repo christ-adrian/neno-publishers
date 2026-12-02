@@ -1,14 +1,15 @@
 ---
 import PersonCard from "../components/person-card.astro";
 import Layout from "../layouts/Layout.astro";
-import { AUTHORS_QUERY } from "../lib/queries";
+import { CLIENTELE_QUERY } from "../lib/queries";
 import {
 	getSanityClient,
 	type SanityImage,
 	sanityImageUrl,
 } from "../lib/sanity";
 
-interface Author {
+interface Client {
+	book: { coverImage: SanityImage | null; title: string };
 	credentials: string | null;
 	name: string;
 	photo: SanityImage | null;
@@ -16,37 +17,38 @@ interface Author {
 
 const wordSeparator = /\s+/u;
 
-let authors: Author[] = [];
+let clients: Client[] = [];
 let unavailable = false;
 
 try {
-	authors = await getSanityClient().fetch<Author[]>(AUTHORS_QUERY);
+	clients = await getSanityClient().fetch<Client[]>(CLIENTELE_QUERY);
 } catch {
 	unavailable = true;
 	Astro.response.status = 503;
 }
 
 const emptyMessage = unavailable
-	? "The author directory is temporarily unavailable. Please try again shortly."
-	: "There are no authors in the directory yet.";
+	? "The clientele directory is temporarily unavailable. Please try again shortly."
+	: "There are no published clients in the directory yet.";
 ---
 
 <Layout
 	description="Meet the writers published by Neno Publishers, from authors of fiction and poetry to writers on leadership, faith and family life."
 	skipTo="main-content"
-	title="Our Authors | Neno Publishers"
+	title="Clientele | Neno Publishers"
 >
 	<main class="author-directory" id="main-content">
 		<header class="author-directory__header" data-enter>
-			<h1>Our authors</h1>
+			<h1>Clientele</h1>
 			<p>Meet the people behind the books we publish.</p>
 		</header>
 
-		{authors.length > 0 ? (
-			<ul aria-label="Author directory" class="author-directory__grid">
-				{authors.map(({ credentials, name, photo }, index) => {
+		{clients.length > 0 ? (
+			<ul aria-label="Clientele directory" class="author-directory__grid">
+				{clients.map(({ book, credentials, name, photo }, index) => {
 					const portrait = sanityImageUrl(photo, 400);
 					const largePortrait = sanityImageUrl(photo, 800);
+					const cover = sanityImageUrl(book.coverImage, 520);
 					const initials = name
 						.trim()
 						.split(wordSeparator)
@@ -55,6 +57,7 @@ const emptyMessage = unavailable
 						.join("");
 					return (
 						<PersonCard
+							bookTitle={book.title}
 							initials={portrait ? undefined : initials}
 							name={name}
 							subtitle={credentials}
@@ -74,6 +77,17 @@ const emptyMessage = unavailable
 											: undefined
 									}
 									width="400"
+								/>
+							)}
+							{cover && (
+								<img
+									alt=""
+									decoding="async"
+									height="520"
+									loading="lazy"
+									slot="book"
+									src={cover}
+									width="360"
 								/>
 							)}
 						</PersonCard>
