@@ -160,9 +160,20 @@ import { genres, services } from "./options";
 
 <style>
 	.manuscript-panel {
+		--manuscript-ink: color-mix(
+			in srgb,
+			var(--color-brand-primary-dark) 65%,
+			var(--color-image-scrim)
+		);
+		--manuscript-field-border: color-mix(
+			in srgb,
+			var(--color-brand-primary-dark) 80%,
+			var(--color-surface)
+		);
 		min-inline-size: 0;
 		padding: clamp(1.25rem, 4vw, 3rem);
-		background: var(--color-surface);
+		color: var(--color-brand-primary-dark);
+		background: var(--color-brand-primary-soft);
 		border: 1px solid var(--color-border);
 		border-radius: 1.15rem;
 	}
@@ -213,7 +224,7 @@ import { genres, services } from "./options";
 	legend > span {
 		font-size: 0.82rem;
 		font-weight: 500;
-		color: var(--color-ink-muted);
+		color: var(--manuscript-ink);
 	}
 
 	input:not([type="checkbox"]),
@@ -226,9 +237,9 @@ import { genres, services } from "./options";
 		margin-block-start: 0.35rem;
 		font-size: 1rem;
 		font-weight: 500;
-		color: var(--color-ink);
-		background: var(--color-surface-alt);
-		border: 1px solid #aab8c6;
+		color: var(--manuscript-ink);
+		background: var(--color-surface);
+		border: 1px solid var(--manuscript-field-border);
 		border-radius: 0.5rem;
 	}
 
@@ -238,7 +249,7 @@ import { genres, services } from "./options";
 		font: inherit;
 		font-size: 0.875rem;
 		font-weight: 700;
-		color: var(--color-ink);
+		color: var(--manuscript-ink);
 		cursor: pointer;
 		background: var(--color-brand-primary-soft);
 		border-radius: 0.3rem;
@@ -262,7 +273,8 @@ import { genres, services } from "./options";
 		min-height: 2.75rem;
 		padding: 0.5rem 0.72rem;
 		cursor: pointer;
-		border: 1px solid #aab8c6;
+		background: var(--color-surface);
+		border: 1px solid var(--manuscript-field-border);
 		border-radius: 0.55rem;
 	}
 
@@ -298,9 +310,9 @@ import { genres, services } from "./options";
 		padding: 0.65rem 1rem;
 		font-size: 0.875rem;
 		font-weight: 750;
-		color: white;
+		color: var(--color-on-image);
 		cursor: pointer;
-		background: var(--color-brand-primary-dark);
+		background: var(--color-brand-secondary-dark);
 		border-radius: 0.625rem;
 	}
 
@@ -309,9 +321,18 @@ import { genres, services } from "./options";
 		opacity: 0.7;
 	}
 
-	@media (hover: hover) {
+	:is(input, select, textarea, button):focus-visible {
+		outline: 2px solid var(--color-brand-primary-dark);
+		outline-offset: 3px;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
 		button:not(:disabled):hover {
-			background: var(--color-image-scrim);
+			background: color-mix(
+				in srgb,
+				var(--color-brand-secondary-dark) 86%,
+				var(--color-image-scrim)
+			);
 		}
 
 		.form-choices label:hover {
