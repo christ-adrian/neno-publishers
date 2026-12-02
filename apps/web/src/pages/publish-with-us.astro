@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import leadership from "../../../../content/assets/books/adaptive-leadership.jpg";
-import memoir from "../../../../content/assets/books/as-life-unfolds.jpg";
+import launchPhoto from "../assets/hero/launch-group.jpg";
 import ManuscriptForm from "../components/publish-with-us/manuscript-form.astro";
 import Layout from "../layouts/Layout.astro";
 
@@ -36,6 +35,15 @@ const guidelines = [
 >
 	<main class="publish-page" id="main-content">
 		<header class="publish-hero" data-enter>
+			<Image
+				alt=""
+				class="publish-hero-photo"
+				format="webp"
+				priority
+				sizes="(max-width: 44rem) 44rem, 100vw"
+				src={launchPhoto}
+				widths={[640, 768, 960, 1280, 1619]}
+			/>
 			<div class="publish-hero-copy">
 				<h1>Publish your book with Neno</h1>
 				<p>
@@ -52,24 +60,6 @@ const guidelines = [
 						>Need help? Talk to Us.</a
 					>
 				</div>
-			</div>
-			<div aria-hidden="true" class="publish-covers">
-				<Image
-					alt=""
-					class="publish-cover publish-cover--back"
-					format="webp"
-					sizes="(min-width: 54rem) 12rem, 27vw"
-					src={leadership}
-					widths={[240, 400, 520]}
-				/>
-				<Image
-					alt=""
-					class="publish-cover publish-cover--front"
-					format="webp"
-					sizes="(min-width: 54rem) 15rem, 33vw"
-					src={memoir}
-					widths={[240, 400, 520]}
-				/>
 			</div>
 		</header>
 
@@ -154,15 +144,41 @@ const guidelines = [
 	}
 
 	.publish-hero {
-		display: grid;
-		gap: 2.75rem;
-		align-items: center;
 		--publish-hero-padding: clamp(1.5rem, 5.3vw, 4.75rem);
+		position: relative;
+		display: grid;
+		align-items: center;
+		min-block-size: clamp(24rem, 40vw, 34rem);
 		padding-block: var(--publish-hero-padding);
 		padding-inline: calc(var(--publish-gutter) + var(--publish-hero-padding));
 		overflow: hidden;
-		color: white;
-		background: var(--color-brand-primary-dark);
+		color: var(--color-on-image);
+		background: var(--color-image-scrim);
+	}
+
+	.publish-hero-photo,
+	.publish-hero::after {
+		position: absolute;
+		inset: 0;
+	}
+
+	.publish-hero-photo {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 60% 41%;
+	}
+
+	.publish-hero::after {
+		pointer-events: none;
+		content: "";
+		background: rgb(6 27 48 / 76%);
+	}
+
+	.publish-hero-copy {
+		position: relative;
+		z-index: 1;
+		max-inline-size: 33rem;
 	}
 
 	h1,
@@ -233,33 +249,6 @@ const guidelines = [
 		.secondary-action:hover {
 			background: rgb(255 255 255 / 12%);
 		}
-	}
-
-	.publish-covers {
-		display: grid;
-		grid-template-columns: repeat(12, minmax(0, 1fr));
-		align-items: center;
-		width: min(100%, 26rem);
-		margin-inline: auto;
-		isolation: isolate;
-	}
-
-	.publish-cover {
-		grid-row: 1;
-		width: 100%;
-		height: auto;
-		border-radius: 0.2rem;
-		box-shadow: 0 1.2rem 2rem -0.7rem rgb(6 27 48 / 64%);
-	}
-
-	.publish-cover--back {
-		grid-column: 1 / 7;
-		transform: rotate(-8deg) translateY(3%);
-	}
-
-	.publish-cover--front {
-		grid-column: 6 / 13;
-		transform: rotate(6deg);
 	}
 
 	.publish-section {
@@ -364,8 +353,13 @@ const guidelines = [
 	}
 
 	@media (min-width: 54rem) {
-		.publish-hero {
-			grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+		.publish-hero::after {
+			background: linear-gradient(
+				90deg,
+				rgb(6 27 48 / 95%),
+				rgb(6 27 48 / 76%) 65%,
+				rgb(6 27 48 / 14%)
+			);
 		}
 
 		.author-faqs {
