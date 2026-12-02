@@ -4,15 +4,9 @@ import logo from "../assets/neno-logo.png";
 import HeaderTagline from "./header-tagline.astro";
 import Navigation from "./navigation.astro";
 import { publishLink } from "./site-navigation";
-
-const showTagline = Astro.url.pathname === "/";
 ---
 
-<header
-	class="site-header"
-	data-home-header={showTagline ? "" : undefined}
-	data-site-header
->
+<header class="site-header" data-site-header>
 	<div class="header-frame">
 		<a class="logo-link" href="/">
 			<Image
@@ -35,14 +29,14 @@ const showTagline = Astro.url.pathname === "/";
 			</nav>
 		</details>
 
-		{showTagline && <HeaderTagline placement="desktop" />}
+		<HeaderTagline placement="desktop" />
 
 		<a class="nav-link nav-link--publish" href={publishLink.href}>
 			{publishLink.label}
 		</a>
 	</div>
 </header>
-{showTagline && <HeaderTagline placement="mobile" />}
+<HeaderTagline placement="mobile" />
 
 <script>
 	function initializeHeader() {
@@ -84,11 +78,7 @@ const showTagline = Astro.url.pathname === "/";
 			}
 		});
 
-		const desktop = window.matchMedia(
-			header.hasAttribute("data-home-header")
-				? "(min-width: 66rem)"
-				: "(min-width: 56rem)"
-		);
+		const desktop = window.matchMedia("(min-width: 66rem)");
 		desktop.addEventListener("change", () => {
 			if (desktop.matches) {
 				menu.open = false;
@@ -98,19 +88,3 @@ const showTagline = Astro.url.pathname === "/";
 
 	initializeHeader();
 </script>
-
-<style>
-	@media (56rem <= width < 66rem) {
-		[data-home-header] .desktop-nav {
-			display: none;
-		}
-
-		[data-home-header] .mobile-nav {
-			display: block;
-		}
-
-		[data-home-header] .nav-link--publish {
-			margin-inline-start: 0;
-		}
-	}
-</style>

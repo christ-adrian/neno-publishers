@@ -226,7 +226,7 @@
 	align-items: stretch;
 }
 
-@media (min-width: 56rem) {
+@media (min-width: 66rem) {
 	.desktop-nav {
 		display: block;
 	}
@@ -236,7 +236,7 @@
 	}
 }
 
-@media (width < 56rem) {
+@media (width < 66rem) {
 	.nav-link--publish {
 		padding-inline: 0.5rem;
 		margin-inline-start: 0;
