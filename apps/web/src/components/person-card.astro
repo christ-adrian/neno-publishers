@@ -147,6 +147,11 @@ const {
 	}
 
 	@media (hover: hover) and (pointer: fine) {
+		.person-card__book-toggle:not(:focus-visible) {
+			opacity: 0;
+			pointer-events: none;
+		}
+
 		.person-card:hover .person-card__book {
 			opacity: 1;
 		}
