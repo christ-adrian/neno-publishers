@@ -112,6 +112,7 @@ export const TESTIMONIALS_QUERY =
   | order(displayOrder asc, _id asc) {
   quote,
   clientName,
+  clientRole,
   avatar,
   "relatedBook": relatedBook->{
     title,

@@ -25,6 +25,12 @@ export const launchGalleryType = defineType({
 		}),
 	],
 	name: "launchGallery",
+	preview: {
+		prepare({ media }) {
+			return { media, title: "Book Launch Gallery" };
+		},
+		select: { media: "photos.0" },
+	},
 	title: "Book Launch Gallery",
 	type: "document",
 });

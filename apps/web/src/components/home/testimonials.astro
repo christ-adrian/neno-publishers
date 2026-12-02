@@ -16,6 +16,7 @@ interface TestimonialBook {
 interface Testimonial {
 	avatar: SanityImage | null;
 	clientName: string;
+	clientRole: string | null;
 	companionBook: TestimonialBook | null;
 	quote: string;
 	relatedBook: TestimonialBook | null;
@@ -28,7 +29,7 @@ try {
 	// Keep the homepage available when Sanity is unavailable.
 }
 const testimonials = records.map(
-	({ avatar, clientName, companionBook, quote, relatedBook }) => ({
+	({ avatar, clientName, clientRole, companionBook, quote, relatedBook }) => ({
 		book: relatedBook,
 		covers: [relatedBook, companionBook].flatMap((book) => {
 			const src = sanityImageUrl(book?.cover ?? null, 640);
@@ -39,6 +40,7 @@ const testimonials = records.map(
 		name: clientName,
 		portrait: sanityImageUrl(avatar, 96),
 		quote,
+		role: clientRole,
 	})
 );
 const multipleTestimonials = testimonials.length > 1;
@@ -83,7 +85,7 @@ const multipleTestimonials = testimonials.length > 1;
 			</header>
 
 			<div class="testimonial-slides" id="home-testimonial-slides">
-				{testimonials.map(({ covers, name, portrait, quote }, index) => (
+				{testimonials.map(({ covers, name, portrait, quote, role }, index) => (
 					<article
 						aria-hidden={index === 0 ? undefined : "true"}
 						class="testimonial-slide"
@@ -104,7 +106,10 @@ const multipleTestimonials = testimonials.length > 1;
 										width="90"
 									/>
 								)}
-								<span>{name}</span>
+								<span>
+									{name}
+									{role && <span class="testimonial-role">{role}</span>}
+								</span>
 							</figcaption>
 						</figure>
 						{covers.map(({ dimensions, src, title }, coverIndex) => (
@@ -283,6 +288,12 @@ const multipleTestimonials = testimonials.length > 1;
 		margin-block-start: 0.35rem;
 		font-size: 0.94rem;
 		font-weight: 720;
+	}
+
+	.testimonial-role {
+		display: block;
+		font-size: 0.8125rem;
+		font-weight: 500;
 	}
 
 	.testimonial-quote img,
