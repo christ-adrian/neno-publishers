@@ -14,9 +14,37 @@ if (!(projectId && dataset)) {
 
 export default defineConfig({
 	dataset,
-	document: { singletons: ["launchGallery"] },
+	document: {
+		actions: (actions, { schemaType }) =>
+			schemaType === "manuscriptSubmission"
+				? actions.filter(({ action }) => action === "delete")
+				: actions,
+		newDocumentOptions: (options) =>
+			options.filter(({ templateId }) => templateId !== "manuscriptSubmission"),
+		singletons: ["launchGallery", "submissionSettings"],
+	},
 	name: "neno-publishers",
-	plugins: [structureTool()],
+	plugins: [
+		structureTool({
+			structure: (S) =>
+				S.list()
+					.title("Content")
+					.items(
+						S.documentTypeListItems().map((item) =>
+							item.getId() === "manuscriptSubmission"
+								? item
+										.title("Manuscript Submissions")
+										.child(
+											S.documentTypeList("manuscriptSubmission").defaultOrdering([
+												{ direction: "desc", field: "submittedAt" },
+											])
+										)
+								: item
+						)
+					)
+					.singletons(),
+		}),
+	],
 	projectId,
 	schema: { types: schemaTypes },
 	title: "Neno Publishers",

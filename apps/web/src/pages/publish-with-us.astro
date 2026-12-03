@@ -3,11 +3,19 @@ import { Image } from "astro:assets";
 import launchPhoto from "../assets/hero/launch-group.jpg";
 import ManuscriptForm from "../components/publish-with-us/manuscript-form.astro";
 import Layout from "../layouts/Layout.astro";
+import {
+	getSubmissionSettings,
+	manuscriptSubmissionsConfigured,
+	manuscriptUploadLimitMb,
+} from "../lib/manuscript-submissions";
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+const settings = await getSubmissionSettings().catch(() => null);
 
 const guidelines = [
 	{
 		description:
-			"Upload a Word document (.docx or .doc) or a PDF up to 15 MB. Avoid locked PDFs so editors can leave comments and mark up the text.",
+			`Upload a Word document (.docx) or a PDF up to ${manuscriptUploadLimitMb} MB. Avoid locked PDFs so editors can leave comments and mark up the text.`,
 		title: "Accepted formats",
 	},
 	{
@@ -78,7 +86,11 @@ const guidelines = [
 					))}
 				</ul>
 			</aside>
-			<ManuscriptForm />
+			<ManuscriptForm
+				maxUploadMb={manuscriptUploadLimitMb}
+				settings={settings}
+				submissionsConfigured={manuscriptSubmissionsConfigured}
+			/>
 		</section>
 
 		<section aria-labelledby="faq-heading" class="publish-section author-faqs">
