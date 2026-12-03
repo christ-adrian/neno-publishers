@@ -255,11 +255,11 @@
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	align-items: flex-end;
+	align-items: flex-start;
 	justify-content: flex-end;
 	inline-size: calc(100% - 2 * var(--spacing-site-gutter));
-	min-block-size: clamp(30rem, calc(100svh - 6rem), 51.25rem);
-	padding: 3rem 1rem;
+	min-block-size: clamp(33rem, calc(100svh - 6rem), 51.25rem);
+	padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 4rem);
 	margin-inline: auto;
 	overflow: hidden;
 	color: var(--color-on-image);
@@ -276,6 +276,19 @@
 	background: var(--color-image-scrim);
 	border-radius: inherit;
 	isolation: isolate;
+}
+
+.hero-media::after {
+	position: absolute;
+	inset: 0;
+	z-index: 4;
+	content: "";
+	background: linear-gradient(
+		to top,
+		rgb(6 27 48 / 87%),
+		rgb(6 27 48 / 70%) 55%,
+		transparent 94%
+	);
 }
 
 .hero-image {
@@ -297,12 +310,8 @@
 }
 
 .hero-copy {
-	position: relative;
-	z-index: 1;
-	inline-size: min(100%, 33rem);
-	padding: clamp(1.25rem, 3vw, 2.75rem);
-	background: var(--color-brand-primary-dark);
-	border-radius: var(--radius-floating-nav);
+	inline-size: min(100%, 35rem);
+	text-shadow: 0 1px 5px rgb(6 27 48 / 60%);
 }
 
 .hero-heading {
@@ -341,6 +350,7 @@
 	padding: 0.625rem 1rem;
 	font-weight: 650;
 	text-align: center;
+	text-shadow: none;
 	border: 1px solid var(--color-on-image);
 	border-radius: 0.625rem;
 	transition: transform 150ms var(--ease-nav-settle);
@@ -362,6 +372,7 @@
 
 .hero-action--secondary {
 	color: var(--color-on-image);
+	background: rgb(6 27 48 / 30%);
 }
 
 @media (hover: hover) {
@@ -370,14 +381,19 @@
 	}
 
 	.hero-action--secondary:hover {
-		background: color-mix(in srgb, var(--color-on-image) 10%, transparent);
+		background: var(--color-image-scrim);
 	}
 }
 
-@media (min-width: 48rem) {
-	.hero {
-		justify-content: center;
-		padding-inline: 2.5rem;
+@media (min-width: 64rem) {
+	.hero-media::after {
+		background: radial-gradient(
+			ellipse 105% 125% at bottom left,
+			rgb(6 27 48 / 87%),
+			rgb(6 27 48 / 72%) 43%,
+			rgb(6 27 48 / 38%) 63%,
+			transparent 90%
+		);
 	}
 }
 

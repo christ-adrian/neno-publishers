@@ -35,10 +35,7 @@ const heroSlides: HeroSlide[] = [
 ---
 
 <section aria-labelledby="hero-heading" class="hero">
-	<div
-		aria-hidden="true"
-		class="hero-media before:pointer-events-none before:absolute before:inset-0 before:z-10 before:bg-slate-900/15"
-	>
+	<div aria-hidden="true" class="hero-media">
 		{heroSlides.map((slide, index) => (
 			<Image
 				alt=""
@@ -57,7 +54,7 @@ const heroSlides: HeroSlide[] = [
 			/>
 		))}
 	</div>
-	<div class="hero-copy shadow-2xl shadow-slate-900/25">
+	<div class="hero-copy">
 		<h1 class="hero-heading" id="hero-heading">
 			<span>Publish your book</span>
 			<span>with Us</span>
