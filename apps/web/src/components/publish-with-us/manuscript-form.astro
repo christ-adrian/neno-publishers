@@ -134,9 +134,6 @@ const { maxUploadMb, settings, submissionsConfigured } = Astro.props;
 				<div class="form-actions">
 					<button disabled type="submit">Submit Your Manuscript</button>
 				</div>
-				{!submissionsConfigured && (
-					<p>Manuscript submissions are temporarily unavailable. <a href="/contact-us">Contact us</a> for help.</p>
-				)}
 				<p class="form-status" role="status"></p>
 			</form>
 		</manuscript-enquiry>
