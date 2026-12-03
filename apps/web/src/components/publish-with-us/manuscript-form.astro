@@ -19,9 +19,14 @@ const { maxUploadMb, settings, submissionsConfigured } = Astro.props;
 			{" "}<a href={`${settings.pdfUrl}?dl=`}>Download Consent &amp; Submission Guidelines (PDF)</a>
 		</p>
 	)}
-	{settings && submissionsConfigured ? (
-		<manuscript-enquiry data-max-upload-mb={maxUploadMb}>
-			<noscript>Enable JavaScript to submit your manuscript.</noscript>
+	{settings ? (
+		<manuscript-enquiry
+			data-max-upload-mb={maxUploadMb}
+			data-submissions-enabled={submissionsConfigured ? "true" : undefined}
+		>
+			{submissionsConfigured && (
+				<noscript>Enable JavaScript to submit your manuscript.</noscript>
+			)}
 			<form action="/api/manuscript-submissions" enctype="multipart/form-data" method="post">
 				<input name="submissionId" type="hidden" value={crypto.randomUUID()}>
 				<input name="consentRevision" type="hidden" value={settings._rev}>
@@ -129,6 +134,9 @@ const { maxUploadMb, settings, submissionsConfigured } = Astro.props;
 				<div class="form-actions">
 					<button disabled type="submit">Submit Your Manuscript</button>
 				</div>
+				{!submissionsConfigured && (
+					<p>Manuscript submissions are temporarily unavailable. <a href="/contact-us">Contact us</a> for help.</p>
+				)}
 				<p class="form-status" role="status"></p>
 			</form>
 		</manuscript-enquiry>
@@ -147,7 +155,7 @@ const { maxUploadMb, settings, submissionsConfigured } = Astro.props;
 			const submit = this.querySelector<HTMLButtonElement>(
 				'button[type="submit"]'
 			);
-			if (submit) {
+			if (submit && this.dataset.submissionsEnabled === "true") {
 				submit.disabled = false;
 			}
 		}
