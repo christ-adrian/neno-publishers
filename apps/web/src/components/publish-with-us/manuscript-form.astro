@@ -1,99 +1,140 @@
 ---
+import type { getSubmissionSettings } from "../../lib/manuscript-submissions";
 import { genres, services } from "./options";
+
+interface Props {
+	maxUploadMb: number;
+	settings: Awaited<ReturnType<typeof getSubmissionSettings>>;
+	submissionsConfigured: boolean;
+}
+
+const { maxUploadMb, settings, submissionsConfigured } = Astro.props;
 ---
 
 <div class="manuscript-panel">
 	<h2 id="submit-manuscript" tabindex="-1">Submit your manuscript</h2>
-	<manuscript-enquiry>
-		<form method="post">
-			<fieldset>
-				<legend>Author details</legend>
-				<div class="form-grid">
-					<label>
-						Full name
-						<input
-							autocomplete="name"
-							maxlength="150"
-							name="fullName"
-							required
-							type="text"
-						>
-					</label>
-					<label>
-						Email address
-						<input
-							autocomplete="email"
-							maxlength="254"
-							name="email"
-							required
-							type="email"
-						>
-					</label>
-					<label class="full-field">
-						Phone or WhatsApp number <span>(optional)</span>
-						<input autocomplete="tel" maxlength="40" name="phone" type="tel">
-					</label>
-				</div>
-			</fieldset>
-
-			<fieldset>
-				<legend>Book details</legend>
-				<div class="form-grid">
-					<label class="full-field">
-						Working title
-						<input maxlength="200" name="title" required type="text">
-					</label>
-					<label class="full-field">
-						Genre
-						<select name="genre" required>
-							<option disabled selected value="">Choose a genre</option>
-							{genres.map((genre) => <option value={genre}>{genre}</option>)}
-						</select>
-					</label>
-				</div>
-			</fieldset>
-
-			<fieldset>
-				<legend>Services needed <span>(optional)</span></legend>
-				<div class="form-choices">
-					{services.map((service) => (
+	{settings?.pdfUrl && (
+		<p class="consent-download">
+			Prefer a copy for your records?
+			{" "}<a href={`${settings.pdfUrl}?dl=`}>Download Consent &amp; Submission Guidelines (PDF)</a>
+		</p>
+	)}
+	{settings && submissionsConfigured ? (
+		<manuscript-enquiry data-max-upload-mb={maxUploadMb}>
+			<noscript>Enable JavaScript to submit your manuscript.</noscript>
+			<form action="/api/manuscript-submissions" enctype="multipart/form-data" method="post">
+				<input name="submissionId" type="hidden" value={crypto.randomUUID()}>
+				<input name="consentRevision" type="hidden" value={settings._rev}>
+				<fieldset>
+					<legend>Author details</legend>
+					<div class="form-grid">
 						<label>
-							<input name="services" type="checkbox" value={service} />
-							{service}
+							Full name
+							<input
+								autocomplete="name"
+								maxlength="150"
+								name="fullName"
+								required
+								type="text"
+							>
 						</label>
-					))}
-				</div>
-			</fieldset>
+						<label>
+							Email address
+							<input
+								autocomplete="email"
+								maxlength="254"
+								name="email"
+								required
+								type="email"
+							>
+						</label>
+						<label class="full-field">
+							Phone or WhatsApp number <span>(optional)</span>
+							<input autocomplete="tel" maxlength="40" name="phone" type="tel">
+						</label>
+					</div>
+				</fieldset>
 
-			<fieldset>
-				<legend>Manuscript</legend>
-				<div class="form-grid">
-					<label class="full-field">
-						<span class="sr-only">Manuscript file</span>
-						<input
-							accept=".doc,.docx,.pdf"
-							aria-describedby="manuscript-file-hint"
-							name="manuscriptFile"
-							type="file"
-						>
-						<span class="field-hint" id="manuscript-file-hint"
-							>Word or PDF, up to 15 MB.</span
-						>
+				<fieldset>
+					<legend>Book details</legend>
+					<div class="form-grid">
+						<label class="full-field">
+							Working title
+							<input maxlength="200" name="title" required type="text">
+						</label>
+						<label class="full-field">
+							Genre
+							<select name="genre" required>
+								<option disabled selected value="">Choose a genre</option>
+								{genres.map((genre) => <option value={genre}>{genre}</option>)}
+							</select>
+						</label>
+					</div>
+				</fieldset>
+
+				<fieldset>
+					<legend>Services needed <span>(optional)</span></legend>
+					<div class="form-choices">
+						{services.map((service) => (
+							<label>
+								<input name="services" type="checkbox" value={service} />
+								{service}
+							</label>
+						))}
+					</div>
+				</fieldset>
+
+				<fieldset>
+					<legend>Manuscript</legend>
+					<div class="form-grid">
+						<label class="full-field">
+							<span class="sr-only">Manuscript file</span>
+							<input
+								accept=".docx,.pdf"
+								aria-describedby="manuscript-file-hint"
+								name="manuscriptFile"
+								required
+								type="file"
+							>
+							<span class="field-hint" id="manuscript-file-hint"
+								>Word (.docx) or PDF, up to {maxUploadMb} MB.</span
+							>
+						</label>
+					</div>
+				</fieldset>
+
+				<label>
+					Brief Overview
+					<textarea maxlength="2000" name="synopsis" required rows="4"></textarea>
+				</label>
+
+				<div class="consent">
+					<h3 id="manuscript-terms-heading">Neno Publishers Manuscript Consent Terms</h3>
+					<div
+						aria-labelledby="manuscript-terms-heading"
+						class="consent-summary"
+						id="manuscript-terms"
+						role="region"
+						tabindex="0"
+					>{settings.consentSummary}</div>
+					<label class="consent-choice">
+						<input name="consentAccepted" required type="checkbox" value="yes">
+						<span>
+							I have read and agree to the <a href="#manuscript-terms">Neno Publishers Manuscript Consent Terms</a>
+							and confirm I hold the rights to submit this work.
+						</span>
 					</label>
 				</div>
-			</fieldset>
 
-			<label>
-				Brief Overview
-				<textarea maxlength="2000" name="synopsis" required rows="4"></textarea>
-			</label>
-
-			<div class="form-actions">
-				<button disabled type="submit">Submit Your Manuscript</button>
-			</div>
-			<p class="form-status" role="status"></p>
-		</form>
-	</manuscript-enquiry>
+				<div class="form-actions">
+					<button disabled type="submit">Submit Your Manuscript</button>
+				</div>
+				<p class="form-status" role="status"></p>
+			</form>
+		</manuscript-enquiry>
+	) : (
+		<p>Manuscript submissions are temporarily unavailable. <a href="/contact-us">Contact us</a> for help.</p>
+	)}
 </div>
 
 <script>
@@ -102,7 +143,7 @@ import { genres, services } from "./options";
 	class ManuscriptEnquiry extends HTMLElement {
 		connectedCallback() {
 			this.addEventListener("change", this.validateAttachment);
-			this.addEventListener("submit", this.logSubmission);
+			this.addEventListener("submit", this.submitManuscript);
 			const submit = this.querySelector<HTMLButtonElement>(
 				'button[type="submit"]'
 			);
@@ -113,7 +154,7 @@ import { genres, services } from "./options";
 
 		disconnectedCallback() {
 			this.removeEventListener("change", this.validateAttachment);
-			this.removeEventListener("submit", this.logSubmission);
+			this.removeEventListener("submit", this.submitManuscript);
 		}
 
 		private readonly validateAttachment = (event: Event) => {
@@ -123,34 +164,51 @@ import { genres, services } from "./options";
 			}
 
 			const file = input.files?.[0];
-			input.setCustomValidity(file ? getManuscriptFileError(file) : "");
+			input.setCustomValidity(
+				file ? getManuscriptFileError(file, Number(this.dataset.maxUploadMb)) : ""
+			);
 			input.reportValidity();
 		};
 
-		private readonly logSubmission = (event: Event) => {
+		private readonly submitManuscript = async (event: Event) => {
 			const form = event.target;
 			if (!(form instanceof HTMLFormElement)) {
 				return;
 			}
 			event.preventDefault();
 
-			const data = new FormData(form);
-			const file = data.get("manuscriptFile");
-			const attachment =
-				file instanceof File && file.name
-					? { name: file.name, size: file.size, type: file.type }
-					: null;
-
-			// This preview intentionally logs locally until there is a submission endpoint.
-			console.log("Manuscript submission", {
-				...Object.fromEntries(data),
-				manuscriptFile: attachment,
-				services: data.getAll("services"),
-			});
-
+			const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
 			const status = form.querySelector('[role="status"]');
-			if (status) {
-				status.textContent = "Submission logged in your browser console.";
+			const id = form.querySelector<HTMLInputElement>('input[name="submissionId"]');
+			if (!(submit && status && id) || submit.disabled) {
+				return;
+			}
+
+			submit.disabled = true;
+			status.textContent = "Submitting your manuscript…";
+			try {
+				const response = await fetch(form.action, {
+					body: new FormData(form),
+					method: "POST",
+				});
+				if (!response.ok) {
+					const error: { message?: string } = await response.json().catch(() => ({}));
+					status.textContent = error.message ?? "Your manuscript could not be submitted. Please try again.";
+					if (response.status === 409) {
+						const consent = form.querySelector<HTMLInputElement>('input[name="consentAccepted"]');
+						if (consent) {
+							consent.checked = false;
+						}
+					}
+					return;
+				}
+				form.reset();
+				id.value = crypto.randomUUID();
+				status.textContent = "Thank you. Neno Publishers received your manuscript.";
+			} catch {
+				status.textContent = "We could not confirm your submission. Please try again.";
+			} finally {
+				submit.disabled = false;
 			}
 		};
 	}
@@ -227,7 +285,7 @@ import { genres, services } from "./options";
 		color: var(--manuscript-ink);
 	}
 
-	input:not([type="checkbox"]),
+	input:not([type="checkbox"], [type="hidden"]),
 	select,
 	textarea {
 		display: block;
@@ -292,6 +350,55 @@ import { genres, services } from "./options";
 		resize: vertical;
 	}
 
+	.manuscript-panel a {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.consent-download {
+		margin-block-end: 1.45rem;
+	}
+
+	.consent {
+		display: grid;
+		gap: 0.75rem;
+		color: var(--manuscript-ink);
+	}
+
+	.consent h3 {
+		font-size: 1rem;
+		font-weight: 750;
+	}
+
+	.consent-summary {
+		max-block-size: 12rem;
+		padding: 0.75rem;
+		overflow: auto;
+		overflow-wrap: anywhere;
+		white-space: pre-wrap;
+		background: var(--color-surface);
+		border: 1px solid var(--manuscript-field-border);
+		border-radius: 0.5rem;
+		scroll-margin-block-start: calc(var(--site-header-min-height) + 1rem);
+	}
+
+	.consent-choice {
+		display: flex;
+		gap: 0.65rem;
+		align-items: flex-start;
+		cursor: pointer;
+	}
+
+	.consent-choice input {
+		flex: none;
+		margin-block-start: 0.2rem;
+		accent-color: var(--color-brand-primary-dark);
+	}
+
+	.consent-choice span {
+		font: inherit;
+	}
+
 	.form-actions {
 		display: flex;
 	}
@@ -321,7 +428,7 @@ import { genres, services } from "./options";
 		opacity: 0.7;
 	}
 
-	:is(input, select, textarea, button):focus-visible {
+	:is(input, select, textarea, button, a, .consent-summary):focus-visible {
 		outline: 2px solid var(--color-brand-primary-dark);
 		outline-offset: 3px;
 	}

@@ -1,5 +1,13 @@
 import { defineQuery } from "groq";
 
+export const SUBMISSION_SETTINGS_QUERY =
+	defineQuery(`*[_id == "submissionSettings" && _type == "submissionSettings"][0]{
+		_rev,
+		consentSummary,
+		termsVersion,
+		"pdfUrl": consentPdf.asset->url
+	}`);
+
 export const BOOKS_QUERY =
 	defineQuery(`*[_type == "book" && defined(slug.current) && defined(title)] | order(featured desc, publishedYear desc, title asc, _id asc) {
   _id,

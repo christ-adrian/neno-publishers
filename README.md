@@ -73,6 +73,8 @@ Studio registers five document types. The public book catalog at `/our-books` an
 - **Service** — Category (Publishing, Advisory, or Printing), title, description, and deliverables.
 - **Team Member** — Leadership profile.
 - **Testimonial** — Client review with an optional book reference.
+- **Submission Settings** — Publish the consent summary and terms version. Upload the official PDF here if authors should be able to download a copy.
+- **Manuscript Submissions** — Review author and book details, the consent record, and the manuscript download in Studio.
 
 Validate the Studio schema from `apps/web` with the local Sanity settings loaded by Varlock.
 
@@ -87,6 +89,14 @@ The web app owns its environment schema in [`apps/web/.env.schema`](apps/web/.en
 Installation generates `apps/web/src/env.ts`. After changing the schema, run `bun run env:generate` from the repository root. Import the generated `ENV` accessor in application code. Commit schema changes and keep secrets in ignored env files or deployment settings.
 
 Bun's automatic environment loading is disabled in `bunfig.toml`. The Astro integration loads Varlock, and Node deployments need Varlock and its dependencies alongside the app schema. Run standalone Node or Bun tools that use Varlock from the app directory so they can find its schema and env files. Code generation writes the TypeScript accessor. Each command loads its environment separately. [Varlock monorepo guide](https://varlock.dev/guides/monorepos/)
+
+### Enable manuscript submissions
+
+1. Set `SANITY_SUBMISSION_WRITE_TOKEN` in `apps/web/.env.local` for local development and in the deployment's server environment for the website. Use a Sanity token with permission to read submission settings and create submission documents and file assets in the site's dataset.
+2. In Studio, open **Submission Settings**, enter the approved consent summary and terms version, and publish. Upload the official PDF if one is available. Update the terms version when the wording or PDF changes.
+3. Find incoming records in **Manuscript Submissions**. Manuscript assets are encrypted because the Sanity asset CDN serves files publicly. The download button uses the key in the authenticated submission document.
+
+The form accepts files up to 4 MB by default to stay within Vercel's request limit. To allow 15 MB, opt in to Vercel's larger request bodies by setting `VERCEL_SUPPORT_LARGE_REQUEST_BODY=1` and using the 4 GB function memory setting. [Vercel request body limits](https://vercel.com/changelog/vercel-functions-now-support-request-bodies-up-to-20mib)
 
 ## Available Scripts
 
