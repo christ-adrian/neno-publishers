@@ -1,0 +1,121 @@
+---
+const steps = [
+	{
+		title: "Consultation and Manuscript Review",
+		text: "We understand your project and assess your requirements.",
+	},
+	{
+		title: "Quotation and Agreement",
+		text: "We provide a quotation and agree on the scope of work.",
+	},
+	{
+		title: "Editorial and Design",
+		text: "We undertake the agreed editing, proofreading, cover design and layout.",
+	},
+	{
+		title: "Production and Printing",
+		text: "We prepare and produce your publication to the agreed specifications.",
+	},
+	{
+		title: "Delivery",
+		text: "We deliver the completed work according to the agreed arrangements.",
+	},
+];
+---
+
+<section aria-labelledby="process-title" class="site-section">
+	<h2 class="site-title" id="process-title">Our Publishing Process</h2>
+	<p class="site-lede">
+		We make the journey from manuscript to finished publication clear and
+		manageable.
+	</p>
+	<ol class="steps" role="list">
+		{
+			steps.map((step, index) => (
+				<li class="step">
+					<span aria-hidden="true" class="step-no">{index + 1}</span>
+					<h3>{step.title}</h3>
+					<p>{step.text}</p>
+				</li>
+			))
+		}
+	</ol>
+</section>
+
+<style>
+	.steps {
+		display: grid;
+		gap: 1.75rem;
+		margin: clamp(1.75rem, 3vw, 2.75rem) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.step {
+		position: relative;
+		min-height: 2.75rem;
+		padding-left: 4rem;
+	}
+
+	.step-no {
+		position: absolute;
+		top: 0;
+		left: 0;
+		display: grid;
+		width: 2.75rem;
+		height: 2.75rem;
+		place-items: center;
+		font-family: var(--font-serif);
+		font-size: 1.2rem;
+		font-weight: 600;
+		color: var(--color-brand-primary-dark);
+		background: var(--color-surface);
+		border: 2px solid var(--color-brand-primary-dark);
+		border-radius: 50%;
+	}
+
+	.step:not(:last-child)::before {
+		position: absolute;
+		top: 2.75rem;
+		bottom: -1.75rem;
+		left: calc(1.375rem - 1px);
+		width: 2px;
+		content: "";
+		background: var(--color-border);
+	}
+
+	.step h3 {
+		margin: 0;
+		font-size: 1.35rem;
+		line-height: 1.2;
+		letter-spacing: -0.015em;
+		color: var(--color-ink);
+	}
+
+	.step p {
+		margin: 0.4rem 0 0;
+		line-height: 1.6;
+		color: var(--color-ink-muted);
+	}
+
+	@media (min-width: 64rem) {
+		.steps {
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+			gap: 1.5rem;
+		}
+
+		.step {
+			padding-top: 4rem;
+			padding-left: 0;
+		}
+
+		.step:not(:last-child)::before {
+			top: calc(1.375rem - 1px);
+			right: -1.25rem;
+			bottom: auto;
+			left: 3.25rem;
+			width: auto;
+			height: 2px;
+		}
+	}
+</style>

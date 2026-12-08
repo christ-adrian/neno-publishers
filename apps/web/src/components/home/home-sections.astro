@@ -8,8 +8,15 @@ import rotary from "../../assets/home/rotary.webp";
 import rusinga from "../../assets/home/rusinga-schools.webp";
 import siaya from "../../assets/home/siaya-county-government.webp";
 import excellence from "../../assets/home/the-ultimate-excellence.webp";
+import "../../styles/landing.css";
+import Commitment from "./commitment.astro";
+import Experience from "./experience.astro";
 import LaunchGallery from "./launch-gallery.astro";
+import Process from "./process.astro";
+import ServiceDetails from "./service-details.astro";
 import Testimonials from "./testimonials.astro";
+import WhoWeAre from "./who-we-are.astro";
+import WhyChoose from "./why-choose.astro";
 
 // Original logos from Neno Publishers’ client showcase.
 const clients = [
@@ -20,6 +27,8 @@ const clients = [
 	{ name: "Rotary", logo: rotary },
 ];
 ---
+
+<WhoWeAre />
 
 <section class="home-section" aria-labelledby="home-services-title">
 	<h2 class="section-title" id="home-services-title">What We Offer</h2>
@@ -73,16 +82,24 @@ const clients = [
 			</div>
 			<div class="service-copy">
 				<h3>Advisory</h3>
-				<p>Get advice on developing your manuscript, choosing a title, pricing your book and reaching readers.</p>
+				<p>Get advice on developing your manuscript, choosing a title, pricing yourbook and reaching readers.</p>
 				<a class="service-link" href="/our-services#advisory">Explore advisory <span aria-hidden="true">→</span></a>
 			</div>
 		</article>
 	</div>
 </section>
 
+<ServiceDetails />
+
 <LaunchGallery />
 
+<WhyChoose />
+
+<Process />
+
 <Testimonials />
+
+<Experience />
 
 <section class="home-section home-section--clients" aria-labelledby="home-clients-title">
 	<div class="client-layout">
@@ -103,6 +120,8 @@ const clients = [
 		</ul>
 	</div>
 </section>
+
+<Commitment />
 
 <style>
 	.home-section {

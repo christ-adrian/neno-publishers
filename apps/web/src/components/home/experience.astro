@@ -1,0 +1,67 @@
+---
+const clientTypes = [
+	"Corporate Organisations and Businesses",
+	"Individual Authors and Writers",
+	"Schools, Colleges and Universities",
+	"Non-Governmental Organisations (NGOs)",
+	"Community-Based Organisations (CBOs)",
+	"Scholars, Researchers and Academicians",
+	"Government Agencies and Public Institutions",
+	"Professional Associations and Development Organisations",
+];
+---
+
+<section aria-labelledby="experience-title" class="site-section">
+	<h2 class="site-title" id="experience-title">Our Experience</h2>
+	<p class="site-lede">
+		Neno Publishers has served individual authors and organisations across
+		publishing, education, business and community development. Our clients
+		have included:
+	</p>
+	<ul class="experience-list" role="list">
+		{clientTypes.map((type) => <li>{type}</li>)}
+	</ul>
+	<p class="experience-close">
+		Our experience reflects our commitment to serving different clients with
+		professionalism and care.
+	</p>
+</section>
+
+<style>
+	.experience-close {
+		max-width: 60ch;
+		margin: 1.5rem 0 0;
+		line-height: 1.7;
+		color: var(--color-ink-muted);
+	}
+
+	.experience-list {
+		display: grid;
+		gap: 0 2rem;
+		margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.experience-list li {
+		padding-block: 1rem;
+		font-family: var(--font-serif);
+		font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+		line-height: 1.25;
+		letter-spacing: -0.02em;
+		color: var(--color-ink);
+		border-top: 1px solid var(--color-border);
+	}
+
+	@media (min-width: 40rem) {
+		.experience-list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.experience-list {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+</style>

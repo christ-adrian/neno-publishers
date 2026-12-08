@@ -1,0 +1,23 @@
+/* Shared helpers for the landing page sections added from the client profile. */
+.site-section {
+	width: min(calc(100% - 2 * var(--spacing-site-gutter)), 78rem);
+	margin: clamp(3.6rem, 8vw, 7rem) auto 0;
+}
+
+.site-title {
+	margin: 0;
+	font-size: clamp(2.25rem, 4.7vw, 3.75rem);
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: -0.04em;
+	text-wrap: balance;
+	color: var(--color-brand-primary-dark);
+}
+
+.site-lede {
+	max-width: 56ch;
+	margin: 1.1rem 0 0;
+	font-size: clamp(1rem, 1.5vw, 1.15rem);
+	line-height: 1.7;
+	color: var(--color-ink-muted);
+}
