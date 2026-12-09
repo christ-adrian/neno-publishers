@@ -63,19 +63,6 @@ export const BOOK_BY_SLUG_QUERY =
   }
 }`);
 
-export const CLIENTELE_QUERY =
-	defineQuery(`*[_type == "author" && defined(name) && name != ""]{
-  name,
-  credentials,
-  photo,
-  "book": (*[
-    _type == "book" && defined(slug.current) && defined(title) && references(^._id) && ^._id in authors[]._ref
-  ] | order(defined(coverImage.asset._ref) desc, publishedYear desc, title asc, _id asc))[0]{
-    title,
-    coverImage
-  }
-}[defined(book)] | order(name asc)`);
-
 export const AUTHOR_BY_SLUG_QUERY =
 	defineQuery(`*[_type == "author" && slug.current == $slug][0] {
   _id,

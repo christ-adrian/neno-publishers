@@ -254,59 +254,42 @@
 .hero {
 	position: relative;
 	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	justify-content: flex-end;
+	align-items: flex-end;
 	inline-size: calc(100% - 2 * var(--spacing-site-gutter));
 	min-block-size: clamp(33rem, calc(100svh - 6rem), 51.25rem);
 	padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 4rem);
 	margin-inline: auto;
 	overflow: hidden;
-	color: var(--color-on-image);
-	background: var(--color-image-scrim);
-	border-radius: var(--radius-hero);
 	isolation: isolate;
+	color: var(--color-on-image);
+	background: var(--color-ink);
+	border-radius: var(--radius-hero);
 }
 
 .hero-media {
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	overflow: hidden;
-	background: var(--color-image-scrim);
-	border-radius: inherit;
-	isolation: isolate;
+	pointer-events: none;
 }
 
 .hero-media::after {
 	position: absolute;
 	inset: 0;
-	z-index: 4;
 	content: "";
 	background: linear-gradient(
 		to top,
-		rgb(6 27 48 / 87%),
-		rgb(6 27 48 / 70%) 55%,
-		transparent 94%
+		rgb(0 0 0 / 88%),
+		rgb(0 0 0 / 68%) 45%,
+		rgb(0 0 0 / 8%) 100%
 	);
 }
 
 .hero-image {
-	position: absolute;
-	inset: 0;
-	z-index: 1;
+	display: block;
 	inline-size: 100%;
 	block-size: 100%;
 	object-fit: cover;
-}
-
-.hero-image:first-child {
-	z-index: 2;
-}
-
-.hero-image:not(:first-child) {
-	visibility: hidden;
-	opacity: 0;
 }
 
 .hero-copy {
@@ -385,15 +368,11 @@
 	}
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 48rem) {
 	.hero-media::after {
-		background: radial-gradient(
-			ellipse 105% 125% at bottom left,
-			rgb(6 27 48 / 87%),
-			rgb(6 27 48 / 72%) 43%,
-			rgb(6 27 48 / 38%) 63%,
-			transparent 90%
-		);
+		background:
+			linear-gradient(to top, rgb(0 0 0 / 58%), transparent 64%),
+			linear-gradient(to right, rgb(0 0 0 / 82%), rgb(0 0 0 / 10%) 78%);
 	}
 }
 

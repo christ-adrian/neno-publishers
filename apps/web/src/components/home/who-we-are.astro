@@ -1,0 +1,64 @@
+<section aria-labelledby="who-title" class="site-section">
+	<h2 class="site-title" id="who-title">Who We Are</h2>
+	<div class="who-layout">
+		<p class="who-statement">
+			We believe every piece of work has value. Our role is to help you bring that value to life.
+		</p>
+		<div class="who-copy">
+			<p>
+				Neno Publishers Ltd is a Kenyan publishing and printing company
+				committed to helping authors, businesses and institutions communicate
+				their ideas professionally and effectively.
+			</p>
+			<p>
+				We bring together publishing expertise, editorial precision, creative
+				design and quality printing to transform manuscripts, concepts and
+				communication needs into polished, ready-to-use products.
+			</p>
+			<p>
+				Whether you are an aspiring author, an established writer, a business
+				or an institution, Neno provides practical, affordable and dependable
+				solutions tailored to your needs.
+			</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.who-layout {
+		display: grid;
+		gap: clamp(1.25rem, 4vw, 3rem);
+		margin-top: clamp(1.25rem, 3vw, 2.3rem);
+	}
+
+	.who-statement {
+		margin: 0;
+		font-family: var(--font-serif);
+		font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+		font-weight: 500;
+		line-height: 1.15;
+		letter-spacing: -0.025em;
+		text-wrap: balance;
+		color: var(--color-ink);
+	}
+
+	.who-copy {
+		display: grid;
+		gap: 1rem;
+		font-size: clamp(1rem, 1.5vw, 1.125rem);
+		line-height: 1.7;
+		color: var(--color-ink-muted);
+	}
+
+	.who-copy p {
+		max-width: 60ch;
+		margin: 0;
+	}
+
+	@media (min-width: 48rem) {
+		.who-layout {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			align-items: start;
+		}
+	}
+</style>

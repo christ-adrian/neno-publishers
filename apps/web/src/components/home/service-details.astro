@@ -1,0 +1,223 @@
+---
+interface Service {
+	title: string;
+	intro: string;
+	items?: string[];
+	showItems?: boolean;
+	languages?: string[];
+}
+
+const services: Service[] = [
+	{
+		title: "Book Publishing",
+		intro:
+			"We guide authors through the publishing process, helping them transform their manuscripts into professionally produced books.",
+		items: [
+			"Manuscript review and evaluation",
+			"Manuscript development",
+			"Editing and proofreading",
+			"Typesetting and interior layout",
+			"Book cover design",
+			"Book production and printing",
+			"Publishing advisory services",
+		],
+		showItems: true,
+	},
+	{
+		title: "Printing Services",
+		intro:
+			"We provide quality printing solutions for individuals, businesses and institutions.",
+		items: [
+			"Books and booklets",
+			"Magazines and newsletters",
+			"Flyers and brochures",
+			"Calendars and diaries",
+			"Letterheads and business stationery",
+			"Bookmarks and promotional materials",
+		],
+	},
+	{
+		title: "Graphic Design and Creative Services",
+		intro:
+			"We help clients present their ideas and brands professionally through creative, purposeful design.",
+		items: [
+			"Book cover and publication design",
+			"Corporate document design",
+			"Flyers and brochures",
+			"Branding and promotional materials",
+			"Layout and typesetting",
+		],
+	},
+	{
+		title: "Translation Services",
+		intro:
+			"We provide translation services from English into the languages below. Our goal is to help clients communicate their messages across different language communities.",
+		languages: ["Kiswahili", "Kikuyu", "Dholuo", "Samburu", "Turkana"],
+	},
+	{
+		title: "Publishing and Book Advisory",
+		intro:
+			"We offer practical guidance to authors and organisations at different stages of their publishing journey.",
+		items: [
+			"Manuscript development",
+			"Book title selection",
+			"Book pricing",
+			"Book marketing guidance",
+			"Publishing decisions and planning",
+		],
+	},
+];
+
+const genres = [
+	"educational books",
+	"self-help",
+	"motivational literature",
+	"autobiographies",
+	"novels",
+	"poetry",
+	"Christian literature",
+	"devotionals",
+];
+---
+
+<section aria-labelledby="details-title" class="site-section">
+	<h2 class="site-title" id="details-title">What We Do</h2>
+	<p class="genres">
+		We work with fiction and non-fiction authors across a range of genres,
+		including {genres.join(", ")}.
+	</p>
+
+	<div class="site-card-grid service-grid">
+		{
+			services.map((service) => (
+				<article class="site-card service-card">
+					<h3>{service.title}</h3>
+					<p class="site-card-copy">{service.intro}</p>
+					{service.languages && (
+						<ul class="chips" role="list">
+							{service.languages.map((language) => (
+								<li>{language}</li>
+							))}
+						</ul>
+					)}
+					{service.items &&
+						(service.showItems ? (
+							<ul class="service-items">
+								{service.items.map((item) => (
+									<li>{item}</li>
+								))}
+							</ul>
+						) : (
+							<details class="more" open>
+								<summary>What’s included</summary>
+								<ul class="service-items">
+									{service.items.map((item) => (
+										<li>{item}</li>
+									))}
+								</ul>
+							</details>
+						))}
+				</article>
+			))
+		}
+	</div>
+
+	<a class="details-link" href="/our-services">See all services</a>
+</section>
+
+<style>
+	.service-items {
+		display: grid;
+		gap: 0.4rem;
+		margin: 1.1rem 0 0;
+		padding-inline-start: 1.15rem;
+		line-height: 1.5;
+		list-style: disc;
+	}
+
+	.service-items li::marker {
+		color: var(--color-brand-primary-dark);
+	}
+
+	.more {
+		width: 100%;
+		padding-top: 1rem;
+	}
+
+	.more summary {
+		display: flex;
+		min-height: 2.75rem;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		font-weight: 750;
+		cursor: pointer;
+		list-style: none;
+		border-top: 1px solid
+			color-mix(in srgb, var(--color-brand-primary-dark) 30%, transparent);
+	}
+
+	.more summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.more summary::after {
+		width: 0.5rem;
+		height: 0.5rem;
+		flex: none;
+		content: "";
+		border: solid currentColor;
+		border-width: 0 2px 2px 0;
+		transform: translateY(-20%) rotate(45deg);
+	}
+
+	.more[open] summary::after {
+		transform: translateY(20%) rotate(225deg);
+	}
+
+	.more summary:focus-visible,
+	.details-link:focus-visible {
+		outline: 2px solid var(--color-brand-primary-dark);
+		outline-offset: 3px;
+	}
+
+	.more .service-items {
+		margin-top: 0.5rem;
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 1.1rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.chips li {
+		padding: 0.35rem 0.75rem;
+		font-weight: 650;
+		color: var(--color-brand-primary-dark);
+		background: var(--color-surface);
+		border-radius: 999px;
+	}
+
+	.genres {
+		max-width: 70ch;
+		margin: 1rem 0 0;
+		line-height: 1.65;
+		color: var(--color-ink-muted);
+	}
+
+	.details-link {
+		display: flex;
+		width: fit-content;
+		min-height: 2.75rem;
+		align-items: center;
+		margin: 0.5rem auto 0;
+		font-weight: 750;
+		color: var(--color-brand-primary-dark);
+		text-decoration: underline;
+		text-underline-offset: 0.22em;
+	}
+</style>
