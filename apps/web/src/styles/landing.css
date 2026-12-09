@@ -22,6 +22,23 @@
 	color: var(--color-ink-muted);
 }
 
+.site-band {
+	margin-block-start: clamp(3.6rem, 8vw, 7rem);
+	padding-block: clamp(2rem, 5vw, 5rem);
+	padding-inline: max(var(--spacing-site-gutter), (100% - 78rem) / 2);
+	color: var(--color-on-image);
+	background: var(--color-brand-primary-dark);
+}
+
+.site-band > section ~ section {
+	margin-block-start: clamp(2rem, 5vw, 5rem);
+}
+
+.site-band .site-title,
+.site-band .site-lede {
+	color: inherit;
+}
+
 .site-card-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -44,8 +61,10 @@
 	border-radius: var(--radius-floating-nav);
 }
 
-.site-card > h3 {
+.site-card > h3,
+.site-card-title {
 	margin: 0;
+	font-family: var(--font-serif);
 	font-size: clamp(1.75rem, 2.8vw, 2.3rem);
 	font-weight: 550;
 	line-height: 1.08;
