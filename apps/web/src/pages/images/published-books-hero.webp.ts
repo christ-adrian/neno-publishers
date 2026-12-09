@@ -8,12 +8,15 @@ import { bookCoverUrl, getCatalog } from "../../lib/books";
 export const prerender = true;
 
 const imageWidth = 1440;
-const imageHeight = 800;
-const coverLimit = 5;
-const coverWidth = 390;
-const coverHeight = 570;
-const coverSpread = 235;
-const coverTilt = 4;
+const imageHeight = 960;
+const columnCount = 4;
+const rowCount = 2;
+const coverGap = 12;
+const coverLimit = columnCount * rowCount;
+const cellWidth = Math.floor(
+	(imageWidth - (columnCount - 1) * coverGap) / columnCount
+);
+const cellHeight = (imageHeight - coverGap) / rowCount;
 
 async function readCovers(urls: string[]) {
 	const results = await Promise.allSettled(
@@ -50,29 +53,34 @@ async function loadCovers() {
 
 export const GET: APIRoute = async () => {
 	const covers = await loadCovers();
-	const center = (covers.length - 1) / 2;
-	const layers = await Promise.all(
+	const rows = Math.ceil(covers.length / columnCount);
+	const firstRowTop = (imageHeight - rows * cellHeight - (rows - 1) * coverGap) / 2;
+	const cards = await Promise.all(
 		covers.map(async (cover, index) => {
-			const offset = index - center;
-			const depth = Math.abs(offset);
-			const resized = await sharp(cover)
-				.resize(coverWidth, coverHeight - depth * 28, { fit: "inside" })
-				.png()
-				.toBuffer();
-			const { data, info } = await sharp(resized)
-				.rotate(offset * coverTilt, { background: "#00000000" })
+			const row = Math.floor(index / columnCount);
+			const column = index % columnCount;
+			const coversInRow = Math.min(
+				columnCount,
+				covers.length - row * columnCount
+			);
+			const rowWidth = coversInRow * (cellWidth + coverGap) - coverGap;
+			const { data, info } = await sharp(cover)
+				.resize(cellWidth, cellHeight, { fit: "inside" })
 				.toBuffer({ resolveWithObject: true });
 			return {
-				depth,
 				input: data,
-				left: Math.round((imageWidth - info.width) / 2 + offset * coverSpread),
-				top: Math.round((imageHeight - info.height) / 2 - 42 + depth * 32),
+				left: Math.round(
+					(imageWidth - rowWidth + cellWidth - info.width) / 2 +
+					column * (cellWidth + coverGap)
+				),
+				top: Math.round(
+					firstRowTop +
+					row * (cellHeight + coverGap) +
+					(cellHeight - info.height) / 2
+				),
 			};
 		})
 	);
-	const cards = layers
-		.sort((first, second) => second.depth - first.depth)
-		.map(({ input, left, top }) => ({ input, left, top }));
 
 	const collage = await sharp({
 		create: {

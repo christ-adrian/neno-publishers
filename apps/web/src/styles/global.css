@@ -252,57 +252,20 @@
 }
 
 .hero {
-	position: relative;
-	display: flex;
-	align-items: flex-end;
-	inline-size: calc(100% - 2 * var(--spacing-site-gutter));
-	min-block-size: clamp(33rem, calc(100svh - 6rem), 51.25rem);
-	padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 4rem);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: clamp(1.5rem, 4vw, 3rem);
+	inline-size: min(calc(100% - 2 * var(--spacing-site-gutter)), 78rem);
+	padding-block: clamp(1.5rem, 5vw, 5rem);
 	margin-inline: auto;
-	overflow: hidden;
-	isolation: isolate;
-	color: var(--color-on-image);
-	background: radial-gradient(
-		ellipse at 85% 12%,
-		color-mix(in srgb, var(--color-brand-primary) 32%, var(--color-image-scrim)),
-		var(--color-image-scrim) 72%
-	);
-	border-radius: var(--radius-hero);
-}
-
-.hero-media {
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	pointer-events: none;
-}
-
-.hero-media::after {
-	position: absolute;
-	inset: 0;
-	content: "";
-	background: linear-gradient(
-		to top,
-		var(--color-image-scrim) 12%,
-		rgb(6 27 48 / 84%) 40%,
-		transparent 78%
-	);
+	color: var(--color-ink);
 }
 
 .hero-image {
-	position: absolute;
-	inset-block-start: 0;
-	inset-inline-end: 0;
+	display: block;
 	inline-size: 100%;
-	block-size: 54%;
-	object-fit: contain;
-	object-position: center top;
-	filter: drop-shadow(0 1.25rem 1rem rgb(0 0 0 / 45%));
-}
-
-.hero-copy {
-	inline-size: min(100%, 35rem);
-	text-shadow: 0 1px 5px rgb(6 27 48 / 60%);
+	block-size: auto;
 }
 
 .hero-heading {
@@ -324,6 +287,7 @@
 	font-size: clamp(1rem, 1.5vw, 1.125rem);
 	line-height: 1.55;
 	text-wrap: pretty;
+	color: var(--color-ink-muted);
 }
 
 .hero-actions {
@@ -341,8 +305,7 @@
 	padding: 0.625rem 1rem;
 	font-weight: 650;
 	text-align: center;
-	text-shadow: none;
-	border: 1px solid var(--color-on-image);
+	border: 1px solid var(--color-brand-primary-dark);
 	border-radius: 0.625rem;
 	transition: transform 150ms var(--ease-nav-settle);
 }
@@ -352,47 +315,40 @@
 }
 
 .hero-action:focus-visible {
-	outline: 2px solid var(--color-on-image);
+	outline: 2px solid var(--color-brand-primary-dark);
 	outline-offset: 3px;
 }
 
 .hero-action--primary {
-	color: var(--color-brand-primary-dark);
-	background: var(--color-surface);
+	color: var(--color-on-image);
+	background: var(--color-brand-primary-dark);
 }
 
 .hero-action--secondary {
-	color: var(--color-on-image);
-	background: rgb(6 27 48 / 30%);
+	color: var(--color-brand-primary-dark);
 }
 
 @media (hover: hover) {
 	.hero-action--primary:hover {
-		background: var(--color-brand-primary-soft);
+		background: var(--color-image-scrim);
 	}
 
 	.hero-action--secondary:hover {
-		background: var(--color-image-scrim);
+		background: var(--color-brand-primary-soft);
 	}
 }
 
-@media (min-width: 48rem) {
-	.hero-media::after {
-		background:
-			linear-gradient(to top, rgb(6 27 48 / 80%), transparent 58%),
-			linear-gradient(
-				to right,
-				var(--color-image-scrim),
-				rgb(6 27 48 / 88%) 27%,
-				rgb(6 27 48 / 18%) 64%,
-				transparent 88%
-			);
+@media (min-width: 56rem) {
+	.hero {
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 	}
 
-	.hero-image {
-		inline-size: 88%;
-		block-size: 100%;
-		object-position: right center;
+	.hero-media {
+		grid-area: 1 / 2;
+	}
+
+	.hero-copy {
+		grid-area: 1 / 1;
 	}
 }
 
