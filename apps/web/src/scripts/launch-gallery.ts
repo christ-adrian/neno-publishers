@@ -1,147 +1,140 @@
+const autoplayInterval = 4000;
+
 function setupGalleryTrack(gallery: HTMLElement) {
 	const track = gallery.querySelector<HTMLElement>("[data-gallery-track]");
 	const controls = gallery.querySelector<HTMLElement>("[data-gallery-controls]");
-	const previous = controls?.querySelector<HTMLButtonElement>(
-		'[data-gallery-step="-1"]'
-	);
-	const next = controls?.querySelector<HTMLButtonElement>(
-		'[data-gallery-step="1"]'
-	);
-	const firstCard = track?.firstElementChild;
+	const cards = Array.from(track?.children ?? []);
+	const firstCard = cards[0];
+	const secondCard = cards[1];
 
-	if (!(track && controls && previous && next && firstCard)) {
+	if (!(track && controls && firstCard && secondCard)) {
 		return;
 	}
 
+	const makeCopies = () =>
+		cards.map((card) => {
+			const copy = card.cloneNode(true) as HTMLElement;
+			copy.setAttribute("aria-hidden", "true");
+			copy.hidden = true;
+			return copy;
+		});
+
+	const leadingCopies = makeCopies();
+	const trailingCopies = makeCopies();
+	track.prepend(...leadingCopies);
+	track.append(...trailingCopies);
+
 	const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-	const updateControls = () => {
-		const scrollEnd = track.scrollWidth - track.clientWidth;
-		previous.setAttribute("aria-disabled", String(track.scrollLeft <= 1));
-		next.setAttribute("aria-disabled", String(track.scrollLeft >= scrollEnd - 1));
-		controls.inert = scrollEnd <= 1;
+	const hover = window.matchMedia("(hover: hover) and (pointer: fine)");
+	let manuallyNavigated = false;
+	let visible = false;
+	let stride = 0;
+	let firstPosition = 0;
+	let timer: number | undefined;
+
+	const currentIndex = () =>
+		Math.round((track.scrollLeft - firstPosition) / stride);
+	const wrappedIndex = (index: number) =>
+		((index % cards.length) + cards.length) % cards.length;
+
+	const scrollToCard = (index: number, behavior: ScrollBehavior) => {
+		track.scrollTo({ behavior, left: firstPosition + index * stride });
 	};
+
+	const wrap = () => {
+		const index = currentIndex();
+		const wrapped = wrappedIndex(index);
+		if (index !== wrapped) {
+			scrollToCard(wrapped, "instant");
+		}
+	};
+
+	const advance = (step: number, animate: boolean) => {
+		if (animate) {
+			wrap();
+			scrollToCard(currentIndex() + step, "smooth");
+		} else {
+			scrollToCard(wrappedIndex(currentIndex() + step), "instant");
+		}
+	};
+
+	const syncPlayback = () => {
+		window.clearInterval(timer);
+		if (
+			motion.matches &&
+			!manuallyNavigated &&
+			visible &&
+			!controls.inert &&
+			!controls.matches(":focus-within") &&
+			!(hover.matches && track.matches(":hover"))
+		) {
+			timer = window.setInterval(() => advance(1, true), autoplayInterval);
+		}
+	};
+
+	const resize = () => {
+		const index = stride ? wrappedIndex(currentIndex()) : 0;
+		const cardWidth = firstCard.getBoundingClientRect().width;
+		const gap = Number.parseFloat(getComputedStyle(track).columnGap);
+		const needsLoop =
+			cardWidth * cards.length + gap * (cards.length - 1) > track.clientWidth;
+		for (const copy of [...leadingCopies, ...trailingCopies]) {
+			copy.hidden = !needsLoop;
+		}
+		track.toggleAttribute("data-loop", needsLoop);
+		controls.inert = !needsLoop;
+
+		if (needsLoop) {
+			const firstLeft = firstCard.getBoundingClientRect().left;
+			stride = secondCard.getBoundingClientRect().left - firstLeft;
+			firstPosition =
+				track.scrollLeft +
+				firstLeft -
+				track.getBoundingClientRect().left -
+				(track.clientWidth - cardWidth) / 2;
+			scrollToCard(index, "instant");
+		} else {
+			stride = 0;
+		}
+
+		syncPlayback();
+	};
+
+	track.addEventListener("scrollend", () => {
+		if (stride) {
+			wrap();
+		}
+	});
+	track.addEventListener("pointerenter", syncPlayback);
+	track.addEventListener("pointerleave", syncPlayback);
+	controls.addEventListener("focusin", syncPlayback);
+	controls.addEventListener("focusout", () => queueMicrotask(syncPlayback));
 
 	controls.addEventListener("click", (event) => {
 		if (!(event.target instanceof Element)) {
 			return;
 		}
 
-		const button = event.target.closest<HTMLButtonElement>(
-			"[data-gallery-step]"
-		);
-		if (!button || button.getAttribute("aria-disabled") === "true") {
-			return;
+		const button = event.target.closest<HTMLButtonElement>("[data-gallery-step]");
+		if (button) {
+			manuallyNavigated = true;
+			syncPlayback();
+			advance(
+				Number(button.dataset.galleryStep),
+				event.detail > 0 && motion.matches
+			);
 		}
-
-		const gap = Number.parseFloat(getComputedStyle(track).columnGap);
-		const stride = firstCard.getBoundingClientRect().width + gap;
-		track.scrollBy({
-			behavior: event.detail > 0 && motion.matches ? "smooth" : "instant",
-			left: stride * Number(button.dataset.galleryStep),
-		});
 	});
 
-	track.addEventListener("scroll", updateControls, { passive: true });
-	new ResizeObserver(updateControls).observe(track);
-	updateControls();
+	motion.addEventListener("change", syncPlayback);
+	new IntersectionObserver(([entry]) => {
+		visible = entry.isIntersecting;
+		syncPlayback();
+	}).observe(track);
+	new ResizeObserver(resize).observe(track);
+	resize();
 }
 
-function setupLaunchGallery(gallery: HTMLElement) {
+for (const gallery of document.querySelectorAll<HTMLElement>("launch-gallery")) {
 	setupGalleryTrack(gallery);
-
-	const photos = Array.from(
-		gallery.querySelectorAll<HTMLAnchorElement>("[data-gallery-photo]")
-	);
-	const viewer = gallery.querySelector("dialog");
-	const image = gallery.querySelector<HTMLImageElement>("[data-viewer-image]");
-	const photoPosition = gallery.querySelector("[data-photo-position]");
-
-	if (!(viewer && image && photoPosition) || photos.length === 0) {
-		return;
-	}
-
-	let activePhoto = 0;
-	let opener: HTMLAnchorElement | undefined;
-
-	const showPhoto = (index: number) => {
-		activePhoto = (index + photos.length) % photos.length;
-		const photo = photos[activePhoto];
-		const thumbnail = photo.querySelector("img");
-		const description = thumbnail?.alt ?? "";
-		image.alt = description;
-		image.src = photo.href;
-		photoPosition.textContent = `Photo ${activePhoto + 1} of ${photos.length}. ${description}`;
-	};
-
-	for (const photo of photos) {
-		photo.setAttribute("aria-haspopup", "dialog");
-	}
-
-	image.addEventListener("error", () => {
-		const thumbnail = photos[activePhoto].querySelector("img");
-		const fallback = thumbnail?.currentSrc || thumbnail?.src;
-		if (fallback && image.src !== fallback) {
-			image.src = fallback;
-		}
-	});
-
-	gallery.addEventListener("click", (event) => {
-		if (!(event.target instanceof Element)) {
-			return;
-		}
-
-		const photo = event.target.closest<HTMLAnchorElement>(
-			"[data-gallery-photo]"
-		);
-		const step = event.target.closest<HTMLButtonElement>("[data-photo-step]");
-		const pointer = event.detail > 0;
-
-		if (step) {
-			showPhoto(activePhoto + Number(step.dataset.photoStep));
-		} else if (event.target.closest("[data-viewer-close]")) {
-			gallery.toggleAttribute("data-viewer-motion", pointer);
-			viewer.close();
-		} else if (
-			photo &&
-			!(event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
-		) {
-			event.preventDefault();
-			opener = photo;
-			gallery.toggleAttribute("data-viewer-motion", pointer);
-			showPhoto(photos.indexOf(photo));
-			viewer.showModal();
-		}
-	});
-
-	const photoKeys = new Map([
-		["ArrowLeft", -1],
-		["ArrowRight", 1],
-	]);
-
-	viewer.addEventListener("keydown", (event) => {
-		const step = photoKeys.get(event.key);
-		if (
-			step &&
-			!(event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
-		) {
-			event.preventDefault();
-			showPhoto(activePhoto + step);
-		}
-	});
-
-	viewer.addEventListener("cancel", () => {
-		gallery.removeAttribute("data-viewer-motion");
-	});
-
-	viewer.addEventListener("close", () => {
-		if (!viewer.open) {
-			opener?.focus({ preventScroll: true });
-		}
-	});
-}
-
-for (const gallery of document.querySelectorAll<HTMLElement>(
-	"launch-gallery"
-)) {
-	setupLaunchGallery(gallery);
 }
