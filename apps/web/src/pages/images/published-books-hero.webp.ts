@@ -8,9 +8,12 @@ import { bookCoverUrl, getCatalog } from "../../lib/books";
 export const prerender = true;
 
 const imageWidth = 1440;
-const imageHeight = 500;
+const imageHeight = 800;
 const coverLimit = 5;
-const coverGap = 20;
+const coverWidth = 390;
+const coverHeight = 570;
+const coverSpread = 235;
+const coverTilt = 4;
 
 async function readCovers(urls: string[]) {
 	const results = await Promise.allSettled(
@@ -47,27 +50,29 @@ async function loadCovers() {
 
 export const GET: APIRoute = async () => {
 	const covers = await loadCovers();
-	const slotWidth = Math.floor(
-		(imageWidth - coverGap * (covers.length + 1)) / Math.max(covers.length, 1)
-	);
-	const cards = await Promise.all(
+	const center = (covers.length - 1) / 2;
+	const layers = await Promise.all(
 		covers.map(async (cover, index) => {
-			const distanceFromCenter = Math.abs(index - (covers.length - 1) / 2);
-			const { data, info } = await sharp(cover)
-				.resize(slotWidth, imageHeight - 56 - distanceFromCenter * 24, {
-					fit: "inside",
-				})
+			const offset = index - center;
+			const depth = Math.abs(offset);
+			const resized = await sharp(cover)
+				.resize(coverWidth, coverHeight - depth * 28, { fit: "inside" })
+				.png()
+				.toBuffer();
+			const { data, info } = await sharp(resized)
+				.rotate(offset * coverTilt, { background: "#00000000" })
 				.toBuffer({ resolveWithObject: true });
 			return {
+				depth,
 				input: data,
-				left:
-					coverGap +
-					index * (slotWidth + coverGap) +
-					Math.round((slotWidth - info.width) / 2),
-				top: Math.round((imageHeight - info.height) / 2 + distanceFromCenter * 12),
+				left: Math.round((imageWidth - info.width) / 2 + offset * coverSpread),
+				top: Math.round((imageHeight - info.height) / 2 - 42 + depth * 32),
 			};
 		})
 	);
+	const cards = layers
+		.sort((first, second) => second.depth - first.depth)
+		.map(({ input, left, top }) => ({ input, left, top }));
 
 	const collage = await sharp({
 		create: {

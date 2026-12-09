@@ -253,15 +253,14 @@
 
 .hero {
 	position: relative;
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	align-content: center;
-	gap: clamp(1.5rem, 4vw, 3rem);
+	display: flex;
+	align-items: flex-end;
 	inline-size: calc(100% - 2 * var(--spacing-site-gutter));
 	min-block-size: clamp(33rem, calc(100svh - 6rem), 51.25rem);
 	padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 4rem);
 	margin-inline: auto;
 	overflow: hidden;
+	isolation: isolate;
 	color: var(--color-on-image);
 	background: radial-gradient(
 		ellipse at 85% 12%,
@@ -272,15 +271,33 @@
 }
 
 .hero-media {
-	min-inline-size: 0;
-	align-self: center;
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.hero-media::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+	background: linear-gradient(
+		to top,
+		var(--color-image-scrim) 12%,
+		rgb(6 27 48 / 84%) 40%,
+		transparent 78%
+	);
 }
 
 .hero-image {
-	display: block;
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-end: 0;
 	inline-size: 100%;
-	block-size: auto;
-	filter: drop-shadow(0 0.8rem 0.75rem rgb(0 0 0 / 35%));
+	block-size: 54%;
+	object-fit: contain;
+	object-position: center top;
+	filter: drop-shadow(0 1.25rem 1rem rgb(0 0 0 / 45%));
 }
 
 .hero-copy {
@@ -359,19 +376,23 @@
 	}
 }
 
-@media (min-width: 64rem) {
-	.hero {
-		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-		align-content: stretch;
+@media (min-width: 48rem) {
+	.hero-media::after {
+		background:
+			linear-gradient(to top, rgb(6 27 48 / 80%), transparent 58%),
+			linear-gradient(
+				to right,
+				var(--color-image-scrim),
+				rgb(6 27 48 / 88%) 27%,
+				rgb(6 27 48 / 18%) 64%,
+				transparent 88%
+			);
 	}
 
-	.hero-media {
-		grid-area: 1 / 2;
-	}
-
-	.hero-copy {
-		grid-area: 1 / 1;
-		align-self: end;
+	.hero-image {
+		inline-size: 88%;
+		block-size: 100%;
+		object-position: right center;
 	}
 }
 
