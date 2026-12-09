@@ -52,12 +52,6 @@ const launchPhotos = (records ?? []).flatMap((photo) => {
 		},
 	];
 });
-
-const batchSize = 7;
-const batches = Array.from(
-	{ length: Math.ceil(launchPhotos.length / batchSize) },
-	(_, index) => launchPhotos.slice(index * batchSize, (index + 1) * batchSize)
-);
 ---
 
 {launchPhotos.length > 0 && (
@@ -69,103 +63,77 @@ const batches = Array.from(
 		<launch-gallery>
 			<header class="gallery-header">
 				<h2 id="launch-gallery-title">Book Launch Gallery</h2>
-				<div class="gallery-intro">
-					<p>
-						Photos of the authors, readers and moments from our latest book
-						launches.
-					</p>
-					{batches.length > 1 && (
-						<div class="gallery-controls" data-gallery-controls hidden>
-							<p class="sr-only" data-batch-position role="status">
-								Batch 1 of {batches.length}
-							</p>
-							<div class="gallery-arrows">
-								<button
-									aria-controls="launch-gallery-batches"
-									aria-label="Previous batch"
-									class="gallery-button"
-									data-batch-step="-1"
-									type="button"
-								>
-									<svg aria-hidden="true" viewBox="0 0 24 24">
-										<path d="m14 6-6 6 6 6" />
-									</svg>
-								</button>
-								<button
-									aria-controls="launch-gallery-batches"
-									aria-label="Next batch"
-									class="gallery-button"
-									data-batch-step="1"
-									type="button"
-								>
-									<svg aria-hidden="true" viewBox="0 0 24 24">
-										<path d="m10 6 6 6-6 6" />
-									</svg>
-								</button>
-							</div>
-						</div>
-					)}
-				</div>
+				<p>
+					Photos of the authors, readers and moments from our latest book
+					launches.
+				</p>
 			</header>
 
-			<div id="launch-gallery-batches">
-				{batches.map((batch, batchIndex) => (
-					<ul class="gallery-grid" data-gallery-batch hidden={batchIndex > 0}>
-						{batch.map(
-							({ alt, focal, fullSrc, height, photo, width }, photoIndex) => {
-								const isLast = photoIndex === batch.length - 1;
-								const mobileWide =
-									photoIndex === 0 || (isLast && batch.length % 2 === 0);
-								let desktopSpan = 2;
-								if (isLast && [1, 3, 6].includes(batch.length)) {
-									desktopSpan = 6;
-								} else if (batch.length === 4 && photoIndex >= 2) {
-									desktopSpan = 3;
-								} else if (photoIndex === 0 || photoIndex === 6) {
-									desktopSpan = 4;
-								}
+			<ul
+				class="gallery-track"
+				data-gallery-track
+				data-lenis-prevent-horizontal
+				id="launch-gallery-photos"
+			>
+				{launchPhotos.map(({ alt, focal, fullSrc, height, photo, width }) => {
+					const widths = [240, 480, 800, 1280, 1600].filter(
+						(candidate) => candidate < width
+					);
+					widths.push(Math.min(width, 1800));
 
-								const sizes = `(min-width: 82rem) ${13 * desktopSpan}rem, (min-width: 48rem) ${Math.round((96 * desktopSpan) / 6)}vw, ${mobileWide ? 94 : 47}vw`;
-								const widths = [240, 480, 800, 1280, 1600].filter(
-									(candidate) => candidate < width
-								);
-								widths.push(Math.min(width, 1800));
-								return (
-									<li
-										style={`--desktop-span: ${desktopSpan}; --mobile-span: ${mobileWide ? 2 : 1};`}
-									>
-										<a
-											aria-label={`View photo: ${alt}`}
-											class="gallery-photo"
-											data-gallery-photo
-											href={fullSrc}
-										>
-											<img
-												alt={alt}
-												decoding="async"
-												height={height}
-												loading="lazy"
-												sizes={sizes}
-												src={
-													sanityImageUrl(photo, Math.min(480, width)) ?? fullSrc
-												}
-												srcset={widths
-													.map(
-														(candidate) =>
-															`${sanityImageUrl(photo, candidate)} ${candidate}w`
-													)
-													.join(", ")}
-												style={`object-position: ${focal};`}
-												width={width}
-											/>
-										</a>
-									</li>
-								);
-							}
-						)}
-					</ul>
-				))}
-			</div>
+					return (
+						<li>
+							<a
+								aria-label={`View photo: ${alt}`}
+								class="gallery-photo"
+								data-gallery-photo
+								href={fullSrc}
+							>
+								<img
+									alt={alt}
+									decoding="async"
+									height={height}
+									loading="lazy"
+									sizes="(min-width: 90rem) 28rem, (min-width: 48rem) 32vw, 82vw"
+									src={sanityImageUrl(photo, Math.min(480, width)) ?? fullSrc}
+									srcset={widths
+										.map((candidate) => `${sanityImageUrl(photo, candidate)} ${candidate}w`)
+										.join(", ")}
+									style={`object-position: ${focal};`}
+									width={width}
+								/>
+							</a>
+						</li>
+					);
+				})}
+			</ul>
+
+			{launchPhotos.length > 1 && (
+				<div class="gallery-arrows gallery-controls" data-gallery-controls inert>
+					<button
+						aria-controls="launch-gallery-photos"
+						aria-label="Scroll to previous launch photo"
+						class="gallery-button"
+						data-gallery-step="-1"
+						type="button"
+					>
+						<svg aria-hidden="true" viewBox="0 0 24 24">
+							<path d="m14 6-6 6 6 6" />
+						</svg>
+					</button>
+					<button
+						aria-controls="launch-gallery-photos"
+						aria-label="Scroll to next launch photo"
+						class="gallery-button"
+						data-gallery-step="1"
+						type="button"
+					>
+						<svg aria-hidden="true" viewBox="0 0 24 24">
+							<path d="m10 6 6 6-6 6" />
+						</svg>
+					</button>
+				</div>
+			)}
 
 			<dialog
 				aria-label="Book launch photo viewer"
@@ -226,8 +194,8 @@ const batches = Array.from(
 
 <style>
 	.launch-gallery {
-		padding: clamp(2.5rem, 6vw, 5rem)
-			max(var(--spacing-site-gutter), (100% - 78rem) / 2);
+		--gallery-gutter: max(var(--spacing-site-gutter), (100% - 78rem) / 2);
+		padding-block: clamp(2.5rem, 6vw, 5rem);
 		margin-block-start: clamp(3.6rem, 8vw, 7rem);
 		color: var(--color-on-image);
 		background: var(--color-brand-primary-dark);
@@ -239,26 +207,29 @@ const batches = Array.from(
 
 	.gallery-header {
 		display: grid;
-		gap: clamp(1rem, 3vw, 2.5rem);
-		align-items: end;
+		justify-items: center;
+		gap: 1rem;
 		margin-block-end: clamp(1.5rem, 4vw, 3.5rem);
+		padding-inline: var(--gallery-gutter);
+		text-align: center;
 	}
 
 	.gallery-header h2 {
+		max-width: 20ch;
 		margin: 0;
-		font-size: clamp(2.75rem, 6.2vw, 5.5rem);
+		font-size: clamp(2.75rem, 5.4vw, 4.75rem);
 		font-weight: 500;
 		line-height: 0.98;
 		letter-spacing: -0.045em;
 		text-wrap: balance;
 	}
 
-	.gallery-intro > p {
-		max-width: 32ch;
+	.gallery-header p {
+		max-width: 48ch;
 		line-height: 1.6;
+		text-wrap: pretty;
 	}
 
-	.gallery-controls:not([hidden]),
 	.gallery-arrows,
 	.viewer-header {
 		display: flex;
@@ -266,8 +237,13 @@ const batches = Array.from(
 		align-items: center;
 	}
 
-	.gallery-controls:not([hidden]) {
-		margin-block-start: 0.9rem;
+	.gallery-controls {
+		justify-content: center;
+		margin-block-start: clamp(1rem, 2vw, 1.5rem);
+	}
+
+	.gallery-controls[inert] {
+		visibility: hidden;
 	}
 
 	.gallery-button {
@@ -295,29 +271,44 @@ const batches = Array.from(
 		outline-offset: 3px;
 	}
 
-	.gallery-grid {
-		--gallery-gap: clamp(0.5rem, 0.9vw, 0.8rem);
+	.gallery-track {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		grid-auto-rows: clamp(8rem, 42vw, 15rem);
-		gap: var(--gallery-gap);
+		grid-auto-flow: column;
+		grid-auto-columns: min(82vw, 28rem);
+		gap: clamp(0.75rem, 2vw, 1.5rem);
+		padding-inline: var(--gallery-gutter);
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-padding-inline: var(--gallery-gutter);
+		scroll-snap-type: x mandatory;
+		scrollbar-width: thin;
 	}
 
-	.gallery-grid[hidden] {
-		display: none;
+	.gallery-track > li {
+		min-width: 0;
+		scroll-snap-align: start;
 	}
 
-	.gallery-grid > li {
-		grid-column: span var(--mobile-span);
+	.gallery-track:has(> li:only-child) {
+		justify-content: center;
+	}
+
+	.gallery-button[aria-disabled="true"] {
+		cursor: default;
+		opacity: 0.45;
+	}
+
+	.gallery-photo:focus-visible {
+		outline-offset: -4px;
 	}
 
 	.gallery-photo {
 		display: block;
-		height: 100%;
+		aspect-ratio: 4 / 5;
 		overflow: hidden;
 		cursor: zoom-in;
 		background: var(--color-surface-alt);
-		border-radius: clamp(0.65rem, 1.3vw, 1rem);
+		border-radius: var(--radius-floating-nav);
 	}
 
 	.gallery-photo img {
@@ -385,22 +376,13 @@ const batches = Array.from(
 	}
 
 	@media (min-width: 48rem) {
-		.gallery-header {
-			grid-template-columns: minmax(0, 1fr) auto;
-		}
-
-		.gallery-grid {
-			grid-template-columns: repeat(6, minmax(0, 1fr));
-			grid-auto-rows: clamp(13rem, 29vw, 26rem);
-		}
-
-		.gallery-grid > li {
-			grid-column: span var(--desktop-span);
+		.gallery-track {
+			grid-auto-columns: min(32vw, 28rem);
 		}
 	}
 
 	@media (hover: hover) and (pointer: fine) {
-		.gallery-button:hover {
+		.gallery-button:not([aria-disabled="true"]):hover {
 			color: var(--color-brand-primary-dark);
 			background: var(--color-on-image);
 		}
@@ -417,7 +399,7 @@ const batches = Array.from(
 			transition: transform 150ms var(--ease-nav-settle);
 		}
 
-		.gallery-button:active {
+		.gallery-button:not([aria-disabled="true"]):active {
 			transform: scale(0.97);
 		}
 
@@ -425,10 +407,6 @@ const batches = Array.from(
 			.gallery-photo:hover img {
 				transform: scale(1.025);
 			}
-		}
-
-		launch-gallery[data-batch-motion] .gallery-grid {
-			transition: opacity 150ms var(--ease-nav-settle);
 		}
 
 		launch-gallery[data-viewer-motion] .gallery-viewer {
@@ -458,7 +436,6 @@ const batches = Array.from(
 		}
 
 		@starting-style {
-			launch-gallery[data-batch-motion] .gallery-grid:not([hidden]),
 			launch-gallery[data-viewer-motion] .gallery-viewer[open],
 			launch-gallery[data-viewer-motion] .gallery-viewer[open]::backdrop {
 				opacity: 0;

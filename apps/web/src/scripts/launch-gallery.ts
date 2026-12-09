@@ -1,14 +1,57 @@
-function setupLaunchGallery(gallery: HTMLElement) {
-	const batches = Array.from(
-		gallery.querySelectorAll<HTMLElement>("[data-gallery-batch]")
+function setupGalleryTrack(gallery: HTMLElement) {
+	const track = gallery.querySelector<HTMLElement>("[data-gallery-track]");
+	const controls = gallery.querySelector<HTMLElement>("[data-gallery-controls]");
+	const previous = controls?.querySelector<HTMLButtonElement>(
+		'[data-gallery-step="-1"]'
 	);
+	const next = controls?.querySelector<HTMLButtonElement>(
+		'[data-gallery-step="1"]'
+	);
+	const firstCard = track?.firstElementChild;
+
+	if (!(track && controls && previous && next && firstCard)) {
+		return;
+	}
+
+	const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+	const updateControls = () => {
+		const scrollEnd = track.scrollWidth - track.clientWidth;
+		previous.setAttribute("aria-disabled", String(track.scrollLeft <= 1));
+		next.setAttribute("aria-disabled", String(track.scrollLeft >= scrollEnd - 1));
+		controls.inert = scrollEnd <= 1;
+	};
+
+	controls.addEventListener("click", (event) => {
+		if (!(event.target instanceof Element)) {
+			return;
+		}
+
+		const button = event.target.closest<HTMLButtonElement>(
+			"[data-gallery-step]"
+		);
+		if (!button || button.getAttribute("aria-disabled") === "true") {
+			return;
+		}
+
+		const gap = Number.parseFloat(getComputedStyle(track).columnGap);
+		const stride = firstCard.getBoundingClientRect().width + gap;
+		track.scrollBy({
+			behavior: event.detail > 0 && motion.matches ? "smooth" : "instant",
+			left: stride * Number(button.dataset.galleryStep),
+		});
+	});
+
+	track.addEventListener("scroll", updateControls, { passive: true });
+	new ResizeObserver(updateControls).observe(track);
+	updateControls();
+}
+
+function setupLaunchGallery(gallery: HTMLElement) {
+	setupGalleryTrack(gallery);
+
 	const photos = Array.from(
 		gallery.querySelectorAll<HTMLAnchorElement>("[data-gallery-photo]")
 	);
-	const controls = gallery.querySelector<HTMLElement>(
-		"[data-gallery-controls]"
-	);
-	const batchPosition = gallery.querySelector("[data-batch-position]");
 	const viewer = gallery.querySelector("dialog");
 	const image = gallery.querySelector<HTMLImageElement>("[data-viewer-image]");
 	const photoPosition = gallery.querySelector("[data-photo-position]");
@@ -17,21 +60,8 @@ function setupLaunchGallery(gallery: HTMLElement) {
 		return;
 	}
 
-	let activeBatch = 0;
 	let activePhoto = 0;
 	let opener: HTMLAnchorElement | undefined;
-
-	function showBatch(step: number, pointer: boolean) {
-		if (!batchPosition || batches.length < 2) {
-			return;
-		}
-
-		gallery.toggleAttribute("data-batch-motion", pointer);
-		batches[activeBatch].hidden = true;
-		activeBatch = (activeBatch + step + batches.length) % batches.length;
-		batches[activeBatch].hidden = false;
-		batchPosition.textContent = `Batch ${activeBatch + 1} of ${batches.length}`;
-	}
 
 	const showPhoto = (index: number) => {
 		activePhoto = (index + photos.length) % photos.length;
@@ -43,9 +73,6 @@ function setupLaunchGallery(gallery: HTMLElement) {
 		photoPosition.textContent = `Photo ${activePhoto + 1} of ${photos.length}. ${description}`;
 	};
 
-	if (controls) {
-		controls.hidden = false;
-	}
 	for (const photo of photos) {
 		photo.setAttribute("aria-haspopup", "dialog");
 	}
@@ -63,16 +90,13 @@ function setupLaunchGallery(gallery: HTMLElement) {
 			return;
 		}
 
-		const batch = event.target.closest<HTMLButtonElement>("[data-batch-step]");
 		const photo = event.target.closest<HTMLAnchorElement>(
 			"[data-gallery-photo]"
 		);
 		const step = event.target.closest<HTMLButtonElement>("[data-photo-step]");
 		const pointer = event.detail > 0;
 
-		if (batch) {
-			showBatch(Number(batch.dataset.batchStep), pointer);
-		} else if (step) {
+		if (step) {
 			showPhoto(activePhoto + Number(step.dataset.photoStep));
 		} else if (event.target.closest("[data-viewer-close]")) {
 			gallery.toggleAttribute("data-viewer-motion", pointer);
