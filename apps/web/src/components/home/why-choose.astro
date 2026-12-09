@@ -1,11 +1,35 @@
 ---
 const values = [
-	{ name: "Quality", text: "Professional attention to every stage of production." },
-	{ name: "Affordability", text: "Solutions designed to offer value for your investment." },
-	{ name: "Reliability", text: "Clear processes and dependable service." },
-	{ name: "Timeliness", text: "Respect for agreed timelines and client commitments." },
-	{ name: "Professionalism", text: "A dedicated team that understands your work." },
-	{ name: "Client Priority", text: "Your needs guide our approach and delivery." },
+	{
+		name: "Quality",
+		text: "Professional attention to every stage of production.",
+		icon: "m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z",
+	},
+	{
+		name: "Affordability",
+		text: "Solutions designed to offer value for your investment.",
+		icon: "M3 6h18v12H3zM3 10h18M7 14h3",
+	},
+	{
+		name: "Reliability",
+		text: "Clear processes and dependable service.",
+		icon: "M12 3 5 6v5c0 4.4 2.8 7.8 7 10 4.2-2.2 7-5.6 7-10V6l-7-3Zm-3 9 2 2 4-4",
+	},
+	{
+		name: "Timeliness",
+		text: "Respect for agreed timelines and client commitments.",
+		icon: "M12 8v4l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z",
+	},
+	{
+		name: "Professionalism",
+		text: "A dedicated team that understands your work.",
+		icon: "M4 7h16v13H4zM9 7V4h6v3M4 12a20 20 0 0 0 16 0M12 12v3",
+	},
+	{
+		name: "Client Priority",
+		text: "Your needs guide our approach and delivery.",
+		icon: "M12 20 4.5 13a4.5 4.5 0 0 1 6.4-6.3L12 8l1.1-1.3a4.5 4.5 0 0 1 6.4 6.3L12 20Z",
+	},
 ];
 ---
 
@@ -20,7 +44,14 @@ const values = [
 			{
 				values.map((value) => (
 					<li>
-						<h3>{value.name}</h3>
+						<div class="why-card-heading">
+							<h3>{value.name}</h3>
+							<span class="why-icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24" focusable="false">
+									<path d={value.icon} />
+								</svg>
+							</span>
+						</div>
 						<p>{value.text}</p>
 					</li>
 				))
@@ -48,49 +79,89 @@ const values = [
 		font-weight: 500;
 		line-height: 1;
 		letter-spacing: -0.04em;
+		text-align: center;
 		text-wrap: balance;
 	}
 
 	.why-lead {
 		max-width: 34ch;
-		margin: 1.25rem 0 0;
+		margin: 1.25rem auto 0;
 		font-family: var(--font-serif);
 		font-size: clamp(1.4rem, 2.6vw, 2.1rem);
 		line-height: 1.2;
 		letter-spacing: -0.02em;
+		text-align: center;
 		text-wrap: balance;
 	}
 
 	.why-grid {
 		display: grid;
-		gap: 0 clamp(1.5rem, 4vw, 3rem);
+		gap: clamp(0.75rem, 1.5vw, 1.25rem);
 		margin: clamp(1.75rem, 4vw, 3rem) 0 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.why-grid li {
-		padding-block: 1.25rem;
-		border-top: 1px solid rgb(255 255 255 / 35%);
+		background: var(--color-brand-primary-soft);
+		border-radius: var(--radius-floating-nav);
+	}
+
+	.why-card-heading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		padding: clamp(0.9rem, 2vw, 1.5rem);
+		border-bottom: 1px solid
+			color-mix(in srgb, var(--color-brand-primary-dark) 25%, transparent);
 	}
 
 	.why-grid h3 {
 		margin: 0;
-		font-size: 1.5rem;
+		font-size: clamp(1.35rem, 2.3vw, 2rem);
 		font-weight: 560;
+		line-height: 1.1;
 		letter-spacing: -0.02em;
+		color: var(--color-brand-primary-dark);
+	}
+
+	.why-icon {
+		display: grid;
+		inline-size: 2.5rem;
+		aspect-ratio: 1;
+		flex: none;
+		place-items: center;
+		color: var(--color-brand-secondary-dark);
+		background: color-mix(
+			in srgb,
+			var(--color-brand-secondary) 18%,
+			var(--color-surface)
+		);
+		border-radius: 0.65rem;
+	}
+
+	.why-icon svg {
+		inline-size: 1.25rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.75;
+		stroke-linecap: round;
+		stroke-linejoin: round;
 	}
 
 	.why-grid p {
-		margin: 0.4rem 0 0;
+		margin: 0;
+		padding: clamp(0.9rem, 2vw, 1.5rem);
 		line-height: 1.6;
-		color: var(--color-brand-primary-soft);
+		color: var(--color-ink);
 	}
 
 	.why-close {
 		max-width: 62ch;
-		margin: clamp(1.25rem, 3vw, 2rem) 0 0;
+		margin: clamp(1.25rem, 3vw, 2rem) auto 0;
 		line-height: 1.7;
+		text-align: center;
 		color: var(--color-brand-primary-soft);
 	}
 
