@@ -1,6 +1,8 @@
 ---
-import "@fontsource-variable/newsreader";
-import "@fontsource-variable/plus-jakarta-sans";
+import newsreader from "@fontsource-variable/newsreader/index.css?inline";
+import newsreaderLatin from "@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url";
+import plusJakartaSans from "@fontsource-variable/plus-jakarta-sans/index.css?inline";
+import plusJakartaSansLatin from "@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url";
 import "../styles/global.css";
 import Footer from "../components/footer.astro";
 import Header from "../components/header.astro";
@@ -33,6 +35,13 @@ const origin = productionHost
     ? "https://neno-publishers.vercel.app"
     : Astro.url.origin;
 const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const isHome = pathname === "/";
+const fontStyles = `${newsreader}\n${plusJakartaSans}`;
+// Keep the first paint's font when a slow font download would reflow the homepage.
+const fontDisplaySwap = /font-display:\s*swap/g;
+const pageFontStyles = isHome
+  ? fontStyles.replace(fontDisplaySwap, "font-display: optional")
+  : fontStyles;
 const canonical = new URL(pathname, site);
 const ogUrl = new URL(pathname, origin);
 const socialImage = new URL(
@@ -49,6 +58,13 @@ const isError = status >= 400;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {isHome && (
+      <>
+        <link rel="preload" href={newsreaderLatin} as="font" type="font/woff2" crossorigin="anonymous" />
+        <link rel="preload" href={plusJakartaSansLatin} as="font" type="font/woff2" crossorigin="anonymous" />
+      </>
+    )}
+    <style is:inline set:html={pageFontStyles}></style>
     <link rel="icon" type="image/png" sizes="96x96" href={`${import.meta.env.BASE_URL}favicon.png`} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
