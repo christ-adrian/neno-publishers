@@ -9,38 +9,36 @@ import publishingBooks from "../../assets/home/publishing-books.webp";
 // To change a photo: swap the import above and the `photo` field below.
 // `focal` is the part of the photo that stays in view when it is cropped.
 
-const publishing = {
-	number: "01",
-	title: "Book Publishing",
-	intro:
-		"We guide authors through the publishing process, helping them transform their manuscripts into professionally produced books.",
-	items: [
-		"Manuscript review and evaluation",
-		"Manuscript development",
-		"Editing and proofreading",
-		"Typesetting and interior layout",
-		"Book cover design",
-		"Book production and printing",
-		"Publishing advisory services",
-	],
-	photo: parentingShiftUnveil,
-	focal: "50% 30%",
-};
-
-type Tone = "red" | "navy" | "soft" | "light";
-
 interface Service {
 	number: string;
 	title: string;
 	intro: string;
-	tone: Tone;
 	photo: ImageMetadata;
 	focal: string;
 	items?: string[];
+	showItems?: boolean;
 	languages?: string[];
 }
 
-const more: Service[] = [
+const services: Service[] = [
+	{
+		number: "01",
+		title: "Book Publishing",
+		intro:
+			"We guide authors through the publishing process, helping them transform their manuscripts into professionally produced books.",
+		items: [
+			"Manuscript review and evaluation",
+			"Manuscript development",
+			"Editing and proofreading",
+			"Typesetting and interior layout",
+			"Book cover design",
+			"Book production and printing",
+			"Publishing advisory services",
+		],
+		showItems: true,
+		photo: parentingShiftUnveil,
+		focal: "50% 30%",
+	},
 	{
 		number: "02",
 		title: "Printing Services",
@@ -54,7 +52,6 @@ const more: Service[] = [
 			"Letterheads and business stationery",
 			"Bookmarks and promotional materials",
 		],
-		tone: "red",
 		photo: printingProducts,
 		focal: "50% 50%",
 	},
@@ -70,7 +67,6 @@ const more: Service[] = [
 			"Branding and promotional materials",
 			"Layout and typesetting",
 		],
-		tone: "navy",
 		photo: publishingBooks,
 		focal: "50% 50%",
 	},
@@ -80,7 +76,6 @@ const more: Service[] = [
 		intro:
 			"We provide translation services from English into the languages below. Our goal is to help clients communicate their messages across different language communities.",
 		languages: ["Kiswahili", "Kikuyu", "Dholuo", "Samburu", "Turkana"],
-		tone: "soft",
 		photo: launchSpeaker,
 		focal: "45% 25%",
 	},
@@ -96,7 +91,6 @@ const more: Service[] = [
 			"Book marketing guidance",
 			"Publishing decisions and planning",
 		],
-		tone: "light",
 		photo: launchAuthor,
 		focal: "35% 28%",
 	},
@@ -117,43 +111,10 @@ const genres = [
 <section aria-labelledby="details-title" class="site-section">
 	<h2 class="site-title" id="details-title">What We Do</h2>
 
-	<article class="feature">
-		<div class="feature-media">
-			<Image
-				alt=""
-				src={publishing.photo}
-				format="webp"
-				widths={[480, 768, 960, 1200]}
-				sizes="(min-width: 48rem) 48vw, 94vw"
-				loading="lazy"
-				style={`object-position: ${publishing.focal};`}
-			/>
-		</div>
-		<div class="feature-copy">
-			<p class="tag">{publishing.number}</p>
-			<h3>{publishing.title}</h3>
-			<p class="intro">{publishing.intro}</p>
-			<ul class="feature-items" role="list">
-				{publishing.items.map((item) => <li>{item}</li>)}
-			</ul>
-		</div>
-	</article>
-
-	<div class="more-grid">
+	<div class="service-grid">
 		{
-			more.map((service) => (
-				<article class={`card card--${service.tone}`}>
-					<div class="card-media">
-						<Image
-							alt=""
-							src={service.photo}
-							format="webp"
-							widths={[480, 768, 960]}
-							sizes="(min-width: 48rem) 48vw, 94vw"
-							loading="lazy"
-							style={`object-position: ${service.focal};`}
-						/>
-					</div>
+			services.map((service) => (
+				<article class="service-card">
 					<div class="card-body">
 						<p class="tag">{service.number}</p>
 						<h3>{service.title}</h3>
@@ -165,16 +126,34 @@ const genres = [
 								))}
 							</ul>
 						)}
-						{service.items && (
-							<details class="more">
-								<summary>What’s included</summary>
-								<ul role="list">
+						{service.items &&
+							(service.showItems ? (
+								<ul class="service-items">
 									{service.items.map((item) => (
 										<li>{item}</li>
 									))}
 								</ul>
-							</details>
-						)}
+							) : (
+								<details class="more">
+									<summary>What’s included</summary>
+									<ul class="service-items">
+										{service.items.map((item) => (
+											<li>{item}</li>
+										))}
+									</ul>
+								</details>
+							))}
+					</div>
+					<div class="card-media">
+						<Image
+							alt=""
+							src={service.photo}
+							format="webp"
+							widths={[480, 768, 960, 1200]}
+							sizes="auto, (min-width: 82rem) 39rem, (min-width: 60rem) 48vw, 96vw"
+							loading="lazy"
+							style={`object-position: ${service.focal};`}
+						/>
 					</div>
 				</article>
 			))
@@ -189,168 +168,81 @@ const genres = [
 </section>
 
 <style>
-	/* Colour sets come only from the site's own tokens. */
-	.feature,
-	.card {
-		--bg: var(--color-brand-primary-dark);
-		--ink: var(--color-on-image);
-		--muted: var(--color-brand-primary-soft);
-		--accent: var(--color-brand-primary-soft);
-		--tag-bg: var(--color-on-image);
-		--tag-ink: var(--color-brand-primary-dark);
-		--rule: rgb(255 255 255 / 35%);
-		--edge: transparent;
-		overflow: hidden;
-		color: var(--ink);
-		background: var(--bg);
-		border: 1px solid var(--edge);
-		border-radius: var(--radius-floating-nav);
+	.site-title {
+		text-align: center;
 	}
 
-	.card--red {
-		--bg: var(--color-brand-secondary-dark);
-		--muted: var(--color-on-image);
-		--accent: var(--color-on-image);
-		--tag-ink: var(--color-brand-secondary-dark);
-	}
-
-	.card--navy {
-		--bg: var(--color-image-scrim);
-		--muted: #d6e4ef;
-		--accent: var(--color-brand-primary);
-		--tag-ink: var(--color-image-scrim);
-	}
-
-	.card--soft {
-		--bg: var(--color-brand-primary-soft);
-		--ink: var(--color-brand-primary-dark);
-		--muted: var(--color-ink-muted);
-		--accent: var(--color-brand-secondary);
-		--tag-bg: var(--color-brand-primary-dark);
-		--tag-ink: var(--color-on-image);
-		--rule: rgb(14 116 166 / 25%);
-	}
-
-	.card--light {
-		--bg: var(--color-surface);
-		--ink: var(--color-ink);
-		--muted: var(--color-ink-muted);
-		--accent: var(--color-brand-secondary);
-		--tag-bg: var(--color-brand-primary-soft);
-		--tag-ink: var(--color-brand-primary-dark);
-		--rule: var(--color-border);
-		--edge: var(--color-border);
-	}
-
-	/* Feature: Book Publishing */
-	.feature {
+	.service-grid {
 		display: grid;
-		margin-top: clamp(1.25rem, 3vw, 2.3rem);
+		gap: clamp(0.75rem, 1.5vw, 1.25rem);
+		margin-top: clamp(1.75rem, 4vw, 3.25rem);
 	}
 
-	.feature-media,
-	.card-media {
-		position: relative;
+	.service-card {
+		display: flex;
+		min-width: 0;
+		flex-direction: column;
 		overflow: hidden;
-		background: var(--color-image-scrim);
-	}
-
-	.feature-media {
-		aspect-ratio: 1.5;
-	}
-
-	.card-media {
-		aspect-ratio: 1.8;
-	}
-
-	.feature-media > img,
-	.card-media > img {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-
-	.feature-copy {
-		padding: clamp(1.5rem, 5vw, 4rem);
+		color: var(--color-ink);
+		background: color-mix(
+			in srgb,
+			var(--color-brand-primary-soft) 90%,
+			var(--color-brand-primary)
+		);
+		border-radius: var(--radius-floating-nav);
 	}
 
 	.card-body {
 		display: flex;
 		flex: 1;
 		flex-direction: column;
-		padding: clamp(1.25rem, 3vw, 2rem);
+		align-items: flex-start;
+		padding: clamp(1.25rem, 2.75vw, 2.25rem);
 	}
 
 	.tag {
-		display: inline-flex;
-		align-self: flex-start;
 		min-width: 2.5rem;
-		justify-content: center;
-		margin: 0 0 0.9rem;
-		padding: 0.2rem 0.7rem;
+		margin: 0 0 0.85rem;
+		padding: 0.2rem 0.65rem;
 		font-size: 0.875rem;
 		font-weight: 750;
-		color: var(--tag-ink);
-		background: var(--tag-bg);
+		text-align: center;
+		color: var(--color-brand-primary-dark);
+		background: var(--color-surface);
 		border-radius: 999px;
 	}
 
-	.feature h3,
-	.card h3 {
+	.service-card h3 {
 		margin: 0;
-		font-weight: 520;
-		line-height: 1.06;
+		font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+		font-weight: 550;
+		line-height: 1.08;
 		letter-spacing: -0.035em;
-	}
-
-	.feature h3 {
-		font-size: clamp(2.15rem, 3.9vw, 3.4rem);
-	}
-
-	.card h3 {
-		font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+		text-wrap: balance;
 	}
 
 	.intro {
 		max-width: 46ch;
 		margin: 0.85rem 0 0;
 		line-height: 1.65;
-		color: var(--muted);
+		color: var(--color-ink-muted);
 	}
 
-	/* Bullet lists */
-	.feature-items,
-	.more ul {
+	.service-items {
 		display: grid;
-		gap: 0.45rem 2rem;
-		margin: 1.25rem 0 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.feature-items li,
-	.more li {
-		position: relative;
-		padding-left: 1.1rem;
+		gap: 0.4rem;
+		margin: 1.1rem 0 0;
+		padding-inline-start: 1.15rem;
 		line-height: 1.5;
+		list-style: disc;
 	}
 
-	.feature-items li::before,
-	.more li::before {
-		position: absolute;
-		top: 0.55em;
-		left: 0;
-		width: 0.4rem;
-		height: 0.4rem;
-		content: "";
-		background: var(--accent);
-		border-radius: 50%;
+	.service-items li::marker {
+		color: var(--color-brand-primary-dark);
 	}
 
-	/* Expandable lists on the four smaller cards */
 	.more {
+		width: 100%;
 		margin-top: auto;
 		padding-top: 1rem;
 	}
@@ -364,7 +256,8 @@ const genres = [
 		font-weight: 750;
 		cursor: pointer;
 		list-style: none;
-		border-top: 1px solid var(--rule);
+		border-top: 1px solid
+			color-mix(in srgb, var(--color-brand-primary-dark) 30%, transparent);
 	}
 
 	.more summary::-webkit-details-marker {
@@ -385,99 +278,97 @@ const genres = [
 		transform: translateY(20%) rotate(225deg);
 	}
 
-	.more summary:focus-visible {
-		outline: 2px solid currentColor;
+	.more summary:focus-visible,
+	.details-link:focus-visible {
+		outline: 2px solid var(--color-brand-primary-dark);
 		outline-offset: 3px;
 	}
 
-	.more ul {
+	.more .service-items {
 		margin-top: 0.5rem;
-		padding-bottom: 0.5rem;
 	}
 
-	/* Translation languages as labels */
 	.chips {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem;
-		margin: 1.25rem 0 0;
+		margin: 1.1rem 0 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.chips li {
-		padding: 0.4rem 0.95rem;
+		padding: 0.35rem 0.75rem;
 		font-weight: 650;
 		color: var(--color-brand-primary-dark);
 		background: var(--color-surface);
-		border: 1px solid rgb(14 116 166 / 35%);
 		border-radius: 999px;
 	}
 
-	.more-grid {
-		display: grid;
-		gap: 1rem;
-		margin-top: 1rem;
+	.card-media {
+		height: clamp(10rem, 20vw, 16rem);
+		overflow: hidden;
+		background: var(--color-brand-primary-soft);
 	}
 
-	.card {
-		display: flex;
-		flex-direction: column;
+	.card-media > img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 	}
 
 	.genres {
 		max-width: 70ch;
-		margin: 1.75rem 0 0;
+		margin: 1.75rem auto 0;
 		line-height: 1.65;
+		text-align: center;
 		color: var(--color-ink-muted);
 	}
 
 	.details-link {
-		display: inline-flex;
+		display: flex;
+		width: fit-content;
 		min-height: 2.75rem;
 		align-items: center;
-		margin-top: 0.5rem;
+		margin: 0.5rem auto 0;
 		font-weight: 750;
 		color: var(--color-brand-primary-dark);
 		text-decoration: underline;
 		text-underline-offset: 0.22em;
 	}
 
-	.details-link:focus-visible {
-		outline: 2px solid var(--color-brand-primary-dark);
-		outline-offset: 4px;
-	}
-
-	@media (min-width: 40rem) {
-		.feature-items {
+	@media (min-width: 42rem) {
+		.service-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-	}
 
-	@media (min-width: 48rem) {
-		.feature {
-			grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-		}
-
-		.feature-media {
-			aspect-ratio: auto;
-			min-height: 100%;
-		}
-
-		.more-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+		.service-card:last-child {
+			grid-column: 1 / -1;
 		}
 	}
 
-	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		.feature-media > img,
+	@media (min-width: 60rem) {
+		.service-grid {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
+
+		.service-card {
+			grid-column: span 2;
+		}
+
+		.service-card:nth-last-child(-n + 2) {
+			grid-column: span 3;
+		}
+	}
+
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
 		.card-media > img {
-			transition: transform 700ms var(--ease-nav-settle);
+			transition: transform 240ms var(--ease-nav-settle);
 		}
 
-		.feature:hover .feature-media > img,
-		.card:hover .card-media > img {
-			transform: scale(1.04);
+		.card-media:hover > img {
+			transform: scale(1.025);
 		}
 	}
 </style>
