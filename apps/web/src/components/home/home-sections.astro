@@ -1,15 +1,11 @@
 ---
 import { Image } from "astro:assets";
-import advisoryPhoto from "../../assets/home/advisory.webp";
 import evangel from "../../assets/home/evangel.webp";
-import printingProducts from "../../assets/home/printing-products.webp";
-import publishingBooks from "../../assets/home/publishing-books.webp";
 import rotary from "../../assets/home/rotary.webp";
 import rusinga from "../../assets/home/rusinga-schools.webp";
 import siaya from "../../assets/home/siaya-county-government.webp";
 import excellence from "../../assets/home/the-ultimate-excellence.webp";
 import "../../styles/landing.css";
-import Commitment from "./commitment.astro";
 import Experience from "./experience.astro";
 import LaunchGallery from "./launch-gallery.astro";
 import Process from "./process.astro";
@@ -29,65 +25,6 @@ const clients = [
 ---
 
 <WhoWeAre />
-
-<section class="home-section" aria-labelledby="home-services-title">
-	<h2 class="section-title" id="home-services-title">What We Offer</h2>
-	<div class="service-mosaic">
-		<article class="service-split service-split--publishing">
-			<div class="service-media">
-				<Image
-					alt="Fashioned for Life and Drippings of the Pen book covers"
-					src={publishingBooks}
-					format="webp"
-					widths={[480, 768, 960, 1200]}
-					sizes="(min-width: 82rem) 39rem, (min-width: 48rem) 48vw, 94vw"
-					loading="lazy"
-				/>
-			</div>
-			<div class="service-copy">
-				<h3>Publishing</h3>
-				<p>Prepare your manuscript for readers with editing, proofreading, typesetting and cover design.</p>
-				<a class="service-link" href="/our-services#publishing">Explore publishing <span aria-hidden="true">→</span></a>
-			</div>
-		</article>
-
-		<article class="service-split service-split--printing">
-			<div class="service-media">
-				<Image
-					alt="Printed books, magazines, calendars, bookmarks, and stationery"
-					src={printingProducts}
-					format="webp"
-					widths={[480, 768, 960, 1200]}
-					sizes="(min-width: 82rem) 39rem, (min-width: 48rem) 48vw, 94vw"
-					loading="lazy"
-				/>
-			</div>
-			<div class="service-copy">
-				<h3>Printing</h3>
-				<p>Print books, magazines and everyday materials, including calendars, letterheads and flyers.</p>
-				<a class="service-link" href="/our-services#printing">Explore printing <span aria-hidden="true">→</span></a>
-			</div>
-		</article>
-
-		<article class="service-split service-split--advisory">
-			<div class="service-media">
-				<Image
-					alt=""
-					src={advisoryPhoto}
-					format="webp"
-					widths={[160, 240, 318]}
-					sizes="(min-width: 80rem) 39rem, (min-width: 48rem) 48vw, 94vw"
-					loading="lazy"
-				/>
-			</div>
-			<div class="service-copy">
-				<h3>Advisory</h3>
-				<p>Get advice on developing your manuscript, choosing a title, pricing yourbook and reaching readers.</p>
-				<a class="service-link" href="/our-services#advisory">Explore advisory <span aria-hidden="true">→</span></a>
-			</div>
-		</article>
-	</div>
-</section>
 
 <ServiceDetails />
 
@@ -121,8 +58,6 @@ const clients = [
 	</div>
 </section>
 
-<Commitment />
-
 <style>
 	.home-section {
 		width: min(calc(100% - 2 * var(--spacing-site-gutter)), 78rem);
@@ -136,92 +71,6 @@ const clients = [
 		line-height: 1;
 		letter-spacing: -0.04em;
 		text-wrap: balance;
-	}
-
-	#home-services-title {
-		color: var(--color-brand-primary-dark);
-	}
-
-	.service-mosaic {
-		overflow: hidden;
-		border-radius: var(--radius-floating-nav);
-	}
-
-	.service-split {
-		display: grid;
-	}
-
-	.service-media {
-		width: 100%;
-		position: relative;
-		aspect-ratio: 1.55;
-		overflow: hidden;
-		background: var(--color-surface-alt);
-	}
-
-	.service-media > img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-
-	.service-copy {
-		display: flex;
-		align-items: flex-start;
-		flex-direction: column;
-		justify-content: center;
-		padding: clamp(1.6rem, 5.2vw, 4.65rem);
-	}
-
-	.service-split--publishing .service-copy {
-		color: var(--color-on-image);
-		background: var(--color-brand-primary-dark);
-	}
-
-	.service-split--printing .service-copy {
-		color: var(--color-on-image);
-		background: var(--color-brand-secondary-dark);
-	}
-
-	.service-split--advisory .service-copy {
-		color: var(--color-brand-primary-dark);
-		background: var(--color-brand-primary-soft);
-	}
-
-	.service-copy h3 {
-		margin: 0;
-		font-size: clamp(2.15rem, 3.9vw, 3.6rem);
-		font-weight: 520;
-		line-height: 1.04;
-		letter-spacing: -0.035em;
-	}
-
-	.service-copy p {
-		max-width: 33ch;
-		margin: 0.85rem 0 0;
-		font-size: clamp(0.98rem, 1.5vw, 1.125rem);
-		line-height: 1.65;
-	}
-
-	.service-link {
-		display: inline-flex;
-		min-height: 2.75rem;
-		align-items: center;
-		gap: 0.7rem;
-		margin-top: 0.8rem;
-		font-weight: 750;
-		text-decoration: underline;
-		text-decoration-color: transparent;
-		text-underline-offset: 0.22em;
-	}
-
-	.service-link:hover {
-		text-decoration-color: currentColor;
-	}
-
-	.service-link:focus-visible {
-		outline: 2px solid currentColor;
-		outline-offset: 4px;
 	}
 
 	.client-layout {
@@ -269,15 +118,9 @@ const clients = [
 	}
 
 	@media (min-width: 48rem) {
-		.service-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-		.service-media { aspect-ratio: 1.4; min-height: 100%; }
-		.service-media > img { position: absolute; inset: 0; }
-		.service-split--printing .service-copy { grid-column: 1; grid-row: 1; }
-		.service-split--printing .service-media { grid-column: 2; grid-row: 1; }
 		.client-layout { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.6fr); }
 		.client-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 		.client-grid li { grid-column: span 2; }
 		.client-grid li:nth-last-child(-n + 2) { grid-column: span 3; }
 	}
-
 </style>
