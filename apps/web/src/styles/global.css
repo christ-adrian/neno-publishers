@@ -252,20 +252,49 @@
 }
 
 .hero {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	align-items: center;
-	gap: clamp(1.5rem, 4vw, 3rem);
-	inline-size: min(calc(100% - 2 * var(--spacing-site-gutter)), 78rem);
-	padding-block: clamp(1.5rem, 5vw, 5rem);
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	inline-size: calc(100% - 2 * var(--spacing-site-gutter));
+	min-block-size: clamp(33rem, calc(100svh - 6rem), 51.25rem);
+	padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 4rem);
 	margin-inline: auto;
-	color: var(--color-ink);
+	overflow: hidden;
+	isolation: isolate;
+	color: var(--color-on-image);
+	background: var(--color-ink);
+	border-radius: var(--radius-hero);
+}
+
+.hero-media {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+.hero-media::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+	background: linear-gradient(
+		to top,
+		rgb(0 0 0 / 88%),
+		rgb(0 0 0 / 68%) 45%,
+		rgb(0 0 0 / 8%) 100%
+	);
 }
 
 .hero-image {
 	display: block;
 	inline-size: 100%;
-	block-size: auto;
+	block-size: 100%;
+	object-fit: cover;
+}
+
+.hero-copy {
+	inline-size: min(100%, 35rem);
+	text-shadow: 0 1px 5px rgb(6 27 48 / 60%);
 }
 
 .hero-heading {
@@ -287,7 +316,6 @@
 	font-size: clamp(1rem, 1.5vw, 1.125rem);
 	line-height: 1.55;
 	text-wrap: pretty;
-	color: var(--color-ink-muted);
 }
 
 .hero-actions {
@@ -305,7 +333,8 @@
 	padding: 0.625rem 1rem;
 	font-weight: 650;
 	text-align: center;
-	border: 1px solid var(--color-brand-primary-dark);
+	text-shadow: none;
+	border: 1px solid var(--color-on-image);
 	border-radius: 0.625rem;
 	transition: transform 150ms var(--ease-nav-settle);
 }
@@ -315,40 +344,35 @@
 }
 
 .hero-action:focus-visible {
-	outline: 2px solid var(--color-brand-primary-dark);
+	outline: 2px solid var(--color-on-image);
 	outline-offset: 3px;
 }
 
 .hero-action--primary {
-	color: var(--color-on-image);
-	background: var(--color-brand-primary-dark);
+	color: var(--color-brand-primary-dark);
+	background: var(--color-surface);
 }
 
 .hero-action--secondary {
-	color: var(--color-brand-primary-dark);
+	color: var(--color-on-image);
+	background: rgb(6 27 48 / 30%);
 }
 
 @media (hover: hover) {
 	.hero-action--primary:hover {
-		background: var(--color-image-scrim);
+		background: var(--color-brand-primary-soft);
 	}
 
 	.hero-action--secondary:hover {
-		background: var(--color-brand-primary-soft);
+		background: var(--color-image-scrim);
 	}
 }
 
-@media (min-width: 56rem) {
-	.hero {
-		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-	}
-
-	.hero-media {
-		grid-area: 1 / 2;
-	}
-
-	.hero-copy {
-		grid-area: 1 / 1;
+@media (min-width: 48rem) {
+	.hero-media::after {
+		background:
+			linear-gradient(to top, rgb(0 0 0 / 58%), transparent 64%),
+			linear-gradient(to right, rgb(0 0 0 / 82%), rgb(0 0 0 / 10%) 78%);
 	}
 }
 
