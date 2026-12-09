@@ -1,58 +1,13 @@
----
-import { Image } from "astro:assets";
-import launchAuthor from "../assets/hero/launch-author.jpg";
-import launchGroup from "../assets/hero/launch-group.jpg";
-import launchKeynote from "../assets/hero/launch-keynote.jpg";
-import launchReading from "../assets/hero/launch-reading.jpg";
-import launchShowcaseTriptych from "../assets/hero/launch-showcase-triptych.jpg";
-import launchSpeaker from "../assets/hero/launch-speaker.jpg";
-import myMoneyMattersReading from "../assets/hero/my-money-matters-reading.jpg";
-import parentingShiftAuthors from "../assets/hero/parenting-shift-authors.jpg";
-import parentingShiftShowcase from "../assets/hero/parenting-shift-showcase.jpg";
-import parentingShiftUnveil from "../assets/hero/parenting-shift-unveil.jpg";
-import praiseDeservingKeynote from "../assets/hero/praise-deserving-keynote.jpg";
-import sharingWordOutdoorLaunch from "../assets/hero/sharing-word-outdoor-launch.jpg";
-
-interface HeroSlide {
-	focal: string;
-	src: ImageMetadata;
-}
-
-const heroSlides: HeroSlide[] = [
-	{ focal: "48% 35%", src: launchGroup },
-	{ focal: "36% 22%", src: parentingShiftAuthors },
-	{ focal: "39% 28%", src: launchKeynote },
-	{ focal: "55.6% 22%", src: launchShowcaseTriptych },
-	{ focal: "46% 28%", src: sharingWordOutdoorLaunch },
-	{ focal: "35% 28%", src: launchAuthor },
-	{ focal: "42% 24%", src: parentingShiftShowcase },
-	{ focal: "44% 26%", src: praiseDeservingKeynote },
-	{ focal: "48% 22%", src: launchSpeaker },
-	{ focal: "46% 24%", src: parentingShiftUnveil },
-	{ focal: "50% 24%", src: myMoneyMattersReading },
-	{ focal: "50% 22%", src: launchReading },
-];
----
-
 <section aria-labelledby="hero-heading" class="hero">
 	<div aria-hidden="true" class="hero-media">
-		{heroSlides.map((slide, index) => (
-			<Image
-				alt=""
-				class="hero-image"
-				data-hero-slide
-				decoding={index === 0 ? "sync" : "async"}
-				fetchpriority={index === 0 ? "high" : "low"}
-				format="webp"
-				loading="eager"
-				priority={index === 0}
-				quality={92}
-				sizes="(min-width: 48rem) 96vw, 1600px"
-				src={slide.src}
-				style={`object-position: ${slide.focal};`}
-				widths={[1024, 1280, 1440, 1600, 2198]}
-			/>
-		))}
+		<img
+			alt=""
+			class="hero-image"
+			fetchpriority="high"
+			width="1440"
+			height="500"
+			src="/images/published-books-hero.webp"
+		/>
 	</div>
 	<div class="hero-copy">
 		<h1 class="hero-heading" id="hero-heading">
@@ -73,9 +28,3 @@ const heroSlides: HeroSlide[] = [
 		</div>
 	</div>
 </section>
-
-<script>
-	import { initHeroReel } from "../scripts/hero-reel";
-
-	initHeroReel();
-</script>
