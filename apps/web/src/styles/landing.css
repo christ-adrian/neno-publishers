@@ -21,3 +21,53 @@
 	line-height: 1.7;
 	color: var(--color-ink-muted);
 }
+
+.site-card-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: clamp(0.75rem, 1.5vw, 1.25rem);
+	margin-top: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.site-card {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: clamp(1.25rem, 2.75vw, 2.25rem);
+	color: var(--color-ink);
+	background: color-mix(
+		in srgb,
+		var(--color-brand-primary-soft) 90%,
+		var(--color-brand-primary)
+	);
+	border-radius: var(--radius-floating-nav);
+}
+
+.site-card > h3 {
+	margin: 0;
+	font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+	font-weight: 550;
+	line-height: 1.08;
+	letter-spacing: -0.035em;
+	text-wrap: balance;
+}
+
+.site-card-copy {
+	max-width: 46ch;
+	margin: 0.85rem 0 0;
+	line-height: 1.65;
+	color: var(--color-ink-muted);
+}
+
+@media (min-width: 42rem) {
+	.site-card-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 60rem) {
+	.site-card-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}

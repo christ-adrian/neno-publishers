@@ -87,12 +87,12 @@ const genres = [
 		including {genres.join(", ")}.
 	</p>
 
-	<div class="service-grid">
+	<div class="site-card-grid service-grid">
 		{
 			services.map((service) => (
-				<article class="service-card">
+				<article class="site-card service-card">
 					<h3>{service.title}</h3>
-					<p class="intro">{service.intro}</p>
+					<p class="site-card-copy">{service.intro}</p>
 					{service.languages && (
 						<ul class="chips" role="list">
 							{service.languages.map((language) => (
@@ -126,44 +126,6 @@ const genres = [
 </section>
 
 <style>
-	.service-grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: clamp(0.75rem, 1.5vw, 1.25rem);
-		margin-top: clamp(1.75rem, 4vw, 3.25rem);
-	}
-
-	.service-card {
-		display: flex;
-		min-width: 0;
-		flex-direction: column;
-		align-items: flex-start;
-		padding: clamp(1.25rem, 2.75vw, 2.25rem);
-		color: var(--color-ink);
-		background: color-mix(
-			in srgb,
-			var(--color-brand-primary-soft) 90%,
-			var(--color-brand-primary)
-		);
-		border-radius: var(--radius-floating-nav);
-	}
-
-	.service-card h3 {
-		margin: 0;
-		font-size: clamp(1.75rem, 2.8vw, 2.3rem);
-		font-weight: 550;
-		line-height: 1.08;
-		letter-spacing: -0.035em;
-		text-wrap: balance;
-	}
-
-	.intro {
-		max-width: 46ch;
-		margin: 0.85rem 0 0;
-		line-height: 1.65;
-		color: var(--color-ink-muted);
-	}
-
 	.service-items {
 		display: grid;
 		gap: 0.4rem;
@@ -257,17 +219,5 @@ const genres = [
 		color: var(--color-brand-primary-dark);
 		text-decoration: underline;
 		text-underline-offset: 0.22em;
-	}
-
-	@media (min-width: 42rem) {
-		.service-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-
-	@media (min-width: 60rem) {
-		.service-grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
 	}
 </style>
