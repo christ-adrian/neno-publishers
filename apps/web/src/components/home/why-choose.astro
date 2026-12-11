@@ -27,47 +27,32 @@ const values = [
 ];
 ---
 
-<section aria-labelledby="why-title" class="site-section">
-	<div class="why-panel">
-		<h2 class="why-title" id="why-title">Why Choose Neno Publishers?</h2>
-		<p class="why-lead">
-			Your work deserves more than a service provider. It deserves a publishing
-			partner.
-		</p>
-		<ul class="why-grid" role="list">
-			{
-				values.map((value) => (
-					<li>
-						<h3>{value.name}</h3>
-						<p>{value.text}</p>
-					</li>
-				))
-			}
-		</ul>
-		<p class="why-close">
-			We combine creative thinking, technical expertise and a client-focused
-			approach to make your publishing and printing experience straightforward
-			and rewarding.
-		</p>
-	</div>
+<section aria-labelledby="why-title" class="site-band site-band--coral site-screen">
+	<h2 class="site-title why-title" id="why-title">Why Choose Neno Publishers?</h2>
+	<p class="why-lead">
+		Your work deserves more than a service provider. It deserves a publishing
+		partner.
+	</p>
+	<ul class="why-grid" role="list">
+		{
+			values.map((value) => (
+				<li>
+					<h3>{value.name}</h3>
+					<p>{value.text}</p>
+				</li>
+			))
+		}
+	</ul>
+	<p class="why-close">
+		We combine creative thinking, technical expertise and a client-focused
+		approach to make your publishing and printing experience straightforward
+		and rewarding.
+	</p>
 </section>
 
 <style>
-	.why-panel {
-		padding: clamp(1.5rem, 5.5vw, 4.75rem);
-		color: var(--color-on-image);
-		background: var(--color-brand-primary-dark);
-		border-radius: var(--radius-floating-nav);
-	}
-
 	.why-title {
-		margin: 0;
-		font-size: clamp(2.25rem, 4.7vw, 3.75rem);
-		font-weight: 500;
-		line-height: 1;
-		letter-spacing: -0.04em;
 		text-align: center;
-		text-wrap: balance;
 	}
 
 	.why-lead {
@@ -110,7 +95,6 @@ const values = [
 		margin: 0;
 		padding: clamp(0.9rem, 2vw, 1.5rem);
 		line-height: 1.6;
-		color: var(--color-ink);
 	}
 
 	.why-close {
@@ -118,7 +102,6 @@ const values = [
 		margin: clamp(1.25rem, 3vw, 2rem) auto 0;
 		line-height: 1.7;
 		text-align: center;
-		color: var(--color-brand-primary-soft);
 	}
 
 	@media (min-width: 40rem) {

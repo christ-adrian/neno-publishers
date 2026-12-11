@@ -35,6 +35,11 @@
 	background: var(--color-brand-primary-dark);
 }
 
+.site-band--coral {
+	color: var(--color-brand-primary-ink);
+	background: var(--color-brand-secondary-soft);
+}
+
 .site-band > section ~ section {
 	margin-block-start: clamp(2rem, 5vw, 5rem);
 }
