@@ -7,9 +7,10 @@
 		</p>
 		<div class="who-copy">
 			<p>
-				Neno Publishers Ltd is a Kenyan publishing and printing company
-				committed to helping authors, businesses and institutions communicate
-				their ideas professionally and effectively.
+				<strong class="who-company-name">Neno Publishers Ltd</strong>{" "}
+				is a Kenyan publishing and printing company committed to helping
+				authors, businesses and institutions communicate their ideas
+				professionally and effectively.
 			</p>
 			<p>
 				We bring together publishing expertise, editorial precision, creative
@@ -71,6 +72,16 @@
 	.who-copy p {
 		max-width: 60ch;
 		margin: 0;
+	}
+
+	.who-company-name {
+		font-weight: 750;
+		font-style: italic;
+		color: color-mix(
+			in srgb,
+			var(--color-brand-secondary) 30%,
+			var(--color-brand-secondary-ink)
+		);
 	}
 
 	.who-link {
