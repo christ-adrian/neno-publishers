@@ -31,10 +31,12 @@ const values = [
 	aria-labelledby="why-title"
 	class="site-band site-band--coral site-screen why-section"
 >
-	<h2 class="site-title why-title" id="why-title">Why Choose Neno Publishers?</h2>
+	<h2 class="site-title site-title--underlined why-title" id="why-title">
+		Why Choose Neno Publishers?
+	</h2>
 	<p class="why-lead">
-		Your work deserves more than a service provider. It deserves a publishing
-		partner.
+		Your work deserves more than a service provider. It deserves a{" "}
+		<em>publishing partner.</em>
 	</p>
 	<ul class="why-grid" role="list">
 		{
@@ -73,6 +75,10 @@ const values = [
 		text-wrap: balance;
 	}
 
+	.why-lead em {
+		color: var(--color-brand-secondary-ink);
+	}
+
 	.why-grid {
 		display: grid;
 		gap: clamp(0.75rem, 1.5vw, 1.25rem);
@@ -82,8 +88,19 @@ const values = [
 	}
 
 	.why-grid li {
-		background: var(--color-brand-primary-soft);
+		background: var(--card-sky);
 		border-radius: var(--radius-floating-nav);
+	}
+
+	.why-grid li:nth-child(2),
+	.why-grid li:nth-child(4) {
+		--card-heading: var(--color-brand-secondary-ink);
+		background: var(--card-gold);
+	}
+
+	.why-grid li:nth-child(3),
+	.why-grid li:nth-child(5) {
+		background: var(--card-mint);
 	}
 
 	.why-grid h3 {
@@ -93,9 +110,8 @@ const values = [
 		font-weight: 560;
 		line-height: 1.1;
 		letter-spacing: -0.02em;
-		color: var(--color-brand-primary-dark);
-		border-bottom: 1px solid
-			color-mix(in srgb, var(--color-brand-primary-dark) 25%, transparent);
+		color: var(--card-heading, var(--color-brand-primary-ink));
+		border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 	}
 
 	.why-grid p {

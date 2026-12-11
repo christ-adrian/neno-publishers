@@ -1,4 +1,14 @@
 /* Shared helpers for the landing page sections added from the client profile. */
+:root {
+	--card-sky: color-mix(
+		in srgb,
+		var(--color-brand-primary-soft) 90%,
+		var(--color-brand-primary)
+	);
+	--card-gold: #fff1c4;
+	--card-mint: #bfeae3;
+}
+
 .site-section {
 	width: min(calc(100% - 2 * var(--spacing-site-gutter)), 78rem);
 	margin: clamp(3.6rem, 8vw, 7rem) auto 0;
@@ -121,11 +131,7 @@
 	align-items: flex-start;
 	padding: clamp(1.25rem, 2.75vw, 2.25rem);
 	color: var(--color-ink);
-	background: color-mix(
-		in srgb,
-		var(--color-brand-primary-soft) 90%,
-		var(--color-brand-primary)
-	);
+	background: var(--card-sky);
 	border-radius: var(--radius-floating-nav);
 }
 
