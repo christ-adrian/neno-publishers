@@ -81,13 +81,15 @@ const genres = [
 ---
 
 <section aria-labelledby="details-title" class="site-screen services-section">
-	<h2 class="site-title" id="details-title">What We Do</h2>
-	<div class="site-intro">
-		<p class="site-statement">
-			We work with fiction and non-fiction authors across a range of genres,
-			including {genres.join(", ")}.
-		</p>
-	</div>
+	<header class="services-intro">
+		<h2 class="site-title" id="details-title">What We Do</h2>
+		<div class="site-intro">
+			<p class="site-statement">
+				We work with fiction and non-fiction authors across a range of genres,
+				including {genres.join(", ")}.
+			</p>
+		</div>
+	</header>
 
 	<div class="site-card-grid service-grid">
 		{
@@ -235,5 +237,26 @@ const genres = [
 		color: var(--color-brand-secondary-ink);
 		background: var(--color-brand-secondary-soft);
 		border-radius: 999px;
+	}
+
+	@media (min-width: 60rem) {
+		.services-section {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			column-gap: clamp(1.5rem, 4vw, 3rem);
+			align-items: start;
+		}
+
+		.services-intro .site-intro {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.service-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			margin-block-start: 0;
+		}
+
+		.service-card:last-child {
+			grid-column: 1 / -1;
+		}
 	}
 </style>
