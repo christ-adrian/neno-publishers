@@ -4,8 +4,11 @@
 	--color-brand-primary: #159ad6;
 	/* Use deep cerulean for links and buttons with white labels. */
 	--color-brand-primary-dark: #0e74a6;
+	--color-brand-primary-ink: #185575;
 	--color-brand-primary-soft: #eef8fd;
 	--color-brand-secondary: #e55551;
+	--color-brand-secondary-ink: #873d3e;
+	--color-brand-secondary-soft: #fce5e0;
 	--color-brand-secondary-dark: color-mix(
 		in srgb,
 		var(--color-brand-secondary) 80%,

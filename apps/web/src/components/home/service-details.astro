@@ -80,7 +80,10 @@ const genres = [
 ];
 ---
 
-<section aria-labelledby="details-title" class="site-section">
+<section
+	aria-labelledby="details-title"
+	class="site-section site-section--full-bleed services-section"
+>
 	<h2 class="site-title" id="details-title">What We Do</h2>
 	<p class="genres">
 		We work with fiction and non-fiction authors across a range of genres,
@@ -126,6 +129,28 @@ const genres = [
 </section>
 
 <style>
+	.services-section {
+		--section-background: var(--color-brand-primary-soft);
+		color: var(--color-brand-primary-ink);
+	}
+
+	.site-title,
+	.service-card:first-child h3 {
+		color: var(--color-brand-secondary-ink);
+	}
+
+	.service-card {
+		color: inherit;
+	}
+
+	.service-card:first-child {
+		background: var(--color-brand-secondary-soft);
+	}
+
+	.site-card-copy {
+		color: inherit;
+	}
+
 	.service-items {
 		display: grid;
 		gap: 0.4rem;
@@ -136,7 +161,7 @@ const genres = [
 	}
 
 	.service-items li::marker {
-		color: var(--color-brand-primary-dark);
+		color: var(--color-brand-secondary-ink);
 	}
 
 	.more {
@@ -151,10 +176,10 @@ const genres = [
 		justify-content: space-between;
 		gap: 0.75rem;
 		font-weight: 750;
+		color: var(--color-brand-secondary-ink);
 		cursor: pointer;
 		list-style: none;
-		border-top: 1px solid
-			color-mix(in srgb, var(--color-brand-primary-dark) 30%, transparent);
+		border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
 	}
 
 	.more summary::-webkit-details-marker {
@@ -177,7 +202,7 @@ const genres = [
 
 	.more summary:focus-visible,
 	.details-link:focus-visible {
-		outline: 2px solid var(--color-brand-primary-dark);
+		outline: 2px solid currentColor;
 		outline-offset: 3px;
 	}
 
@@ -197,8 +222,8 @@ const genres = [
 	.chips li {
 		padding: 0.35rem 0.75rem;
 		font-weight: 650;
-		color: var(--color-brand-primary-dark);
-		background: var(--color-surface);
+		color: var(--color-brand-secondary-ink);
+		background: var(--color-brand-secondary-soft);
 		border-radius: 999px;
 	}
 
@@ -206,7 +231,6 @@ const genres = [
 		max-width: 70ch;
 		margin: 1rem 0 0;
 		line-height: 1.65;
-		color: var(--color-ink-muted);
 	}
 
 	.details-link {
@@ -216,7 +240,7 @@ const genres = [
 		align-items: center;
 		margin: 0.5rem auto 0;
 		font-weight: 750;
-		color: var(--color-brand-primary-dark);
+		color: var(--color-brand-secondary-ink);
 		text-decoration: underline;
 		text-underline-offset: 0.22em;
 	}

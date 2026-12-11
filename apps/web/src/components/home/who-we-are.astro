@@ -1,8 +1,12 @@
-<section aria-labelledby="who-title" class="site-section">
+<section
+	aria-labelledby="who-title"
+	class="site-section site-section--full-bleed who-section"
+>
 	<h2 class="site-title" id="who-title">Who We Are</h2>
 	<div class="who-layout">
 		<p class="who-statement">
-			We believe every piece of work has value. Our role is to help you bring that value to life.
+			We believe every piece of work has value. Our role is to help you
+			<span>bring that value to life</span>.
 		</p>
 		<div class="who-copy">
 			<p>
@@ -25,6 +29,15 @@
 </section>
 
 <style>
+	.who-section {
+		--section-background: var(--color-brand-secondary-soft);
+		color: var(--color-brand-primary-ink);
+	}
+
+	.site-title {
+		color: inherit;
+	}
+
 	.who-layout {
 		display: grid;
 		gap: clamp(1.25rem, 4vw, 3rem);
@@ -39,7 +52,10 @@
 		line-height: 1.15;
 		letter-spacing: -0.025em;
 		text-wrap: balance;
-		color: var(--color-ink);
+	}
+
+	.who-statement span {
+		color: var(--color-brand-secondary-ink);
 	}
 
 	.who-copy {
@@ -47,7 +63,6 @@
 		gap: 1rem;
 		font-size: clamp(1rem, 1.5vw, 1.125rem);
 		line-height: 1.7;
-		color: var(--color-ink-muted);
 	}
 
 	.who-copy p {

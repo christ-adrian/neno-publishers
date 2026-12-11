@@ -4,6 +4,11 @@
 	margin: clamp(3.6rem, 8vw, 7rem) auto 0;
 }
 
+.site-section--full-bleed {
+	/* Extend the paint past the content box without adding layout space. */
+	border-image: linear-gradient(var(--section-background) 0 0) fill 0 / 0 / 1.25rem 100vmax;
+}
+
 .site-title {
 	margin: 0;
 	font-size: clamp(2.25rem, 4.7vw, 3.75rem);
