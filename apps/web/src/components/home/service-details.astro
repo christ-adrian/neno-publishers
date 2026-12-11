@@ -154,6 +154,12 @@ const genres = [
 		padding-top: 1rem;
 	}
 
+	.more:not([open])::details-content {
+		/* Keep the list's space so toggling it cannot resize the card. */
+		content-visibility: visible;
+		visibility: hidden;
+	}
+
 	.more summary {
 		display: flex;
 		min-height: 2.75rem;
