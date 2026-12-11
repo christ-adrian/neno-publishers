@@ -2,8 +2,7 @@
 interface Service {
 	title: string;
 	intro: string;
-	items?: string[];
-	showItems?: boolean;
+	items: string[];
 }
 
 const services: Service[] = [
@@ -21,7 +20,6 @@ const services: Service[] = [
 			"Publishing advisory services",
 			"Translation services",
 		],
-		showItems: true,
 	},
 	{
 		title: "Printing Services",
@@ -91,23 +89,14 @@ const genres = [
 				<article class="site-card service-card">
 					<h3>{service.title}</h3>
 					<p class="site-card-copy">{service.intro}</p>
-					{service.items &&
-						(service.showItems ? (
-							<ul class="service-items">
-								{service.items.map((item) => (
-									<li>{item}</li>
-								))}
-							</ul>
-						) : (
-							<details class="more" open>
-								<summary>What’s included</summary>
-								<ul class="service-items">
-									{service.items.map((item) => (
-										<li>{item}</li>
-									))}
-								</ul>
-							</details>
-						))}
+					<details class="more" open>
+						<summary>What’s included</summary>
+						<ul class="service-items">
+							{service.items.map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
+					</details>
 				</article>
 			))
 		}
@@ -150,7 +139,7 @@ const genres = [
 	.service-items {
 		display: grid;
 		gap: 0.4rem;
-		margin: 1.1rem 0 0;
+		margin: 0.5rem 0 0;
 		padding-inline-start: 1.15rem;
 		line-height: 1.5;
 		list-style: disc;
@@ -199,10 +188,6 @@ const genres = [
 	.more summary:focus-visible {
 		outline: 2px solid currentColor;
 		outline-offset: 3px;
-	}
-
-	.more .service-items {
-		margin-top: 0.5rem;
 	}
 
 	@media (min-width: 60rem) {
