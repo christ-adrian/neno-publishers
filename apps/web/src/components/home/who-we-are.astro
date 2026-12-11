@@ -21,6 +21,7 @@
 				or an institution, Neno provides practical, affordable and dependable
 				solutions tailored to your needs.
 			</p>
+			<a class="who-link" href="/about-us">Learn More About Us</a>
 		</div>
 	</div>
 </section>
@@ -65,6 +66,33 @@
 	.who-copy p {
 		max-width: 60ch;
 		margin: 0;
+	}
+
+	.who-link {
+		display: inline-flex;
+		min-block-size: 3rem;
+		align-items: center;
+		justify-self: start;
+		padding-inline: 1rem;
+		font-weight: 700;
+		color: var(--color-image-scrim);
+		background: var(--color-brand-secondary);
+		border-radius: 0.625rem;
+	}
+
+	.who-link:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+	}
+
+	@media (hover: hover) {
+		.who-link:hover {
+			background: color-mix(
+				in srgb,
+				var(--color-brand-secondary) 85%,
+				var(--color-brand-secondary-soft)
+			);
+		}
 	}
 
 	@media (min-width: 48rem) {
