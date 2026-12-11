@@ -1,7 +1,4 @@
 ---
-import { Image } from "astro:assets";
-import launchPhoto from "../../assets/hero/parenting-shift-authors.jpg";
-
 const values = [
 	{
 		name: "Quality",
@@ -34,156 +31,84 @@ const values = [
 	aria-labelledby="why-title"
 	class="site-band site-band--coral site-screen why-section"
 >
-	<header class="why-header">
-		<h2 class="site-title why-title" id="why-title">Why Choose Neno Publishers?</h2>
-		<p class="site-body-copy why-lead">
-			Your work deserves more than a service provider. It deserves a publishing
-			partner.
-		</p>
-	</header>
-
-	<div class="why-layout">
-		<ul class="why-grid" role="list">
-			{
-				values.map((value) => (
-					<li>
-						<h3>{value.name}</h3>
-						<p>{value.text}</p>
-					</li>
-				))
-			}
-		</ul>
-		<div class="why-feature">
-			<Image
-				alt=""
-				class="why-photo"
-				data-why-photo
-				format="webp"
-				loading="lazy"
-				sizes="(max-width: 25rem) 100vw, 25rem"
-				src={launchPhoto}
-				widths={[480, 768, 1024]}
-			/>
-			<p class="why-close">
-				We combine creative thinking, technical expertise and a client-focused
-				approach to make your publishing and printing experience straightforward
-				and rewarding.
-			</p>
-		</div>
-	</div>
+	<h2 class="site-title why-title" id="why-title">Why Choose Neno Publishers?</h2>
+	<p class="why-lead">
+		Your work deserves more than a service provider. It deserves a publishing
+		partner.
+	</p>
+	<ul class="why-grid" role="list">
+		{
+			values.map((value) => (
+				<li>
+					<h3>{value.name}</h3>
+					<p>{value.text}</p>
+				</li>
+			))
+		}
+	</ul>
+	<p class="why-close">
+		We combine creative thinking, technical expertise and a client-focused
+		approach to make your publishing and printing experience straightforward
+		and rewarding.
+	</p>
 </section>
-
-<script>
-	const photo = document.querySelector("[data-why-photo]");
-
-	if (photo && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (entry?.isIntersecting) {
-					photo.setAttribute("data-entered", "");
-					observer.disconnect();
-				}
-			},
-			{ threshold: 0.25 }
-		);
-
-		observer.observe(photo);
-	}
-</script>
 
 <style>
 	.why-section {
 		margin-block-start: 0;
 	}
 
-	.why-header {
-		display: grid;
-		gap: 1.25rem;
-	}
-
 	.why-title {
-		max-inline-size: 15ch;
+		text-align: center;
 	}
 
 	.why-lead {
-		max-inline-size: 34ch;
-		margin: 0;
-		padding-inline-start: 1rem;
-		border-inline-start: 3px solid var(--color-brand-secondary);
-		text-wrap: pretty;
-	}
-
-	.why-layout {
-		display: grid;
-		gap: clamp(1.5rem, 3vw, 3rem);
-		margin-block-start: clamp(2rem, 5vw, 4rem);
+		max-width: 34ch;
+		margin: 1.25rem auto 0;
+		font-family: var(--font-serif);
+		font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+		text-align: center;
+		text-wrap: balance;
 	}
 
 	.why-grid {
 		display: grid;
-		gap: 1rem;
-		margin: 0;
+		gap: clamp(0.75rem, 1.5vw, 1.25rem);
+		margin: clamp(1.75rem, 4vw, 3rem) 0 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.why-grid li {
-		padding: clamp(1rem, 2vw, 1.5rem);
 		background: var(--color-brand-primary-soft);
-		border-radius: 0.75rem;
-		box-shadow: 0 0.5rem 1.5rem rgb(24 85 117 / 7%);
-	}
-
-	.why-grid li:nth-child(even) {
-		background: color-mix(
-			in srgb,
-			var(--color-brand-primary-soft) 88%,
-			var(--color-brand-primary)
-		);
+		border-radius: var(--radius-floating-nav);
 	}
 
 	.why-grid h3 {
 		margin: 0;
-		padding-block-end: 0.65rem;
+		padding: clamp(0.9rem, 2vw, 1.5rem);
 		font-size: clamp(1.35rem, 2.3vw, 2rem);
 		font-weight: 560;
 		line-height: 1.1;
 		letter-spacing: -0.02em;
-		border-block-end: 1px solid
-			color-mix(in srgb, var(--color-brand-primary-ink) 25%, transparent);
+		color: var(--color-brand-primary-dark);
+		border-bottom: 1px solid
+			color-mix(in srgb, var(--color-brand-primary-dark) 25%, transparent);
 	}
 
 	.why-grid p {
-		margin: 0.65rem 0 0;
+		margin: 0;
+		padding: clamp(0.9rem, 2vw, 1.5rem);
 		line-height: 1.6;
 	}
 
-	.why-feature {
-		display: grid;
-		justify-items: center;
-		gap: 1.25rem;
-	}
-
-	.why-photo {
-		display: block;
-		inline-size: min(100%, 25rem);
-		block-size: auto;
-		aspect-ratio: 1;
-		object-fit: cover;
-		object-position: 44% 50%;
-		clip-path: polygon(
-			18% 0, 67% 0, 67% 16%, 83% 16%, 83% 33%, 100% 33%, 100% 67%,
-			88% 67%, 88% 83%, 72% 83%, 72% 100%, 50% 100%, 50% 84%, 33% 84%,
-			33% 100%, 16% 100%, 16% 67%, 0 67%, 0 33%, 18% 33%
-		);
-	}
-
 	.why-close {
-		max-inline-size: 39ch;
-		margin: 0;
+		max-width: 62ch;
+		margin: clamp(1.25rem, 3vw, 2rem) auto 0;
 		line-height: 1.7;
 		text-align: center;
-		text-wrap: pretty;
 	}
 
 	@media (min-width: 40rem) {
@@ -193,62 +118,8 @@ const values = [
 	}
 
 	@media (min-width: 64rem) {
-		.why-header {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-			align-items: end;
-		}
-
-		.why-header::after {
-			grid-column: 2;
-			content: "";
-			border-block-start: 1px dashed
-				color-mix(in srgb, var(--color-brand-primary-ink) 40%, transparent);
-		}
-
-		.why-lead {
-			justify-self: end;
-		}
-
-		.why-layout {
-			--why-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
-			--why-column-gap: clamp(1.5rem, 3vw, 3rem);
-
-			grid-template-columns: var(--why-columns);
-			column-gap: var(--why-column-gap);
-		}
-
 		.why-grid {
-			grid-area: 1 / 1 / 2 / -1;
-			grid-template-columns: var(--why-columns);
-			grid-template-rows: repeat(3, auto);
-			grid-auto-flow: column;
-			column-gap: var(--why-column-gap);
-		}
-
-		.why-grid li {
-			grid-column: 1;
-		}
-
-		.why-grid li:nth-child(n + 4) {
-			grid-column: 3;
-		}
-
-		.why-feature {
-			grid-area: 1 / 2;
-			align-self: center;
-		}
-	}
-
-	@media (prefers-reduced-motion: no-preference) {
-		.why-photo[data-entered] {
-			animation: why-photo-enter 260ms var(--ease-nav-settle) both;
-		}
-
-		@keyframes why-photo-enter {
-			from {
-				opacity: 0.75;
-				transform: scale(0.97);
-			}
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 </style>
