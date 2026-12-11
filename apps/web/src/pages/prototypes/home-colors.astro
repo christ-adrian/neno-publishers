@@ -1,0 +1,10 @@
+---
+import Home from "../index.astro";
+import "../../styles/prototypes/home-colors.css";
+
+if (!import.meta.env.DEV) {
+	return new Response(null, { status: 404 });
+}
+---
+
+<Home />
