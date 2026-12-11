@@ -77,8 +77,8 @@ const genres = [
 		<h2 class="site-title" id="details-title">What We Do</h2>
 		<div class="site-intro">
 			<p class="site-body-copy">
-				We work with fiction and non-fiction authors across a range of genres,
-				including {genres.join(", ")}.
+				We work with <strong>fiction</strong> and <strong>non-fiction</strong>{" "}
+				authors across a range of genres, including {genres.join(", ")}.
 			</p>
 		</div>
 	</header>
@@ -124,6 +124,10 @@ const genres = [
 
 	.site-title {
 		color: #ffc6b7;
+	}
+
+	.site-body-copy strong {
+		font-weight: 750;
 	}
 
 	.service-card:first-child h3 {
