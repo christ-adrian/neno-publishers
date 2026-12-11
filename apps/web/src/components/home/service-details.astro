@@ -7,7 +7,7 @@ interface Service {
 
 const services: Service[] = [
 	{
-		title: "Book Publishing",
+		title: "Publishing",
 		intro:
 			"We guide authors through the publishing process, helping them transform their manuscripts into professionally produced books.",
 		items: [
@@ -22,7 +22,7 @@ const services: Service[] = [
 		],
 	},
 	{
-		title: "Printing Services",
+		title: "Printing",
 		intro:
 			"We provide quality printing solutions for individuals, businesses and institutions.",
 		items: [
@@ -35,7 +35,7 @@ const services: Service[] = [
 		],
 	},
 	{
-		title: "Graphic Design and Creative Services",
+		title: "Branding",
 		intro:
 			"We help clients present their ideas and brands professionally through creative, purposeful design.",
 		items: [
@@ -47,7 +47,7 @@ const services: Service[] = [
 		],
 	},
 	{
-		title: "Publishing and Book Advisory",
+		title: "Advisory",
 		intro:
 			"We offer practical guidance to authors and organisations at different stages of their publishing journey.",
 		items: [
@@ -100,12 +100,24 @@ const genres = [
 				</article>
 			))
 		}
+		<a class="site-coral-link services-contact" href="/contact-us">
+			Need help? Talk To Us
+		</a>
 	</div>
 </section>
 
 <style>
 	.services-section {
+		padding-block-start: calc(
+			var(--site-screen-padding) + clamp(1rem, 6vw, var(--site-header-min-height))
+		);
 		padding-inline: max(var(--spacing-site-gutter), (100% - 78rem) / 2);
+	}
+
+	.services-contact {
+		grid-column: 1 / -1;
+		justify-self: center;
+		margin-block-start: clamp(1rem, 2.5vw, 2rem);
 	}
 
 	.site-title {
