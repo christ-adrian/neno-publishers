@@ -80,10 +80,7 @@ const genres = [
 ];
 ---
 
-<section
-	aria-labelledby="details-title"
-	class="site-section site-section--full-bleed services-section"
->
+<section aria-labelledby="details-title" class="site-screen services-section">
 	<h2 class="site-title" id="details-title">What We Do</h2>
 	<p class="genres">
 		We work with fiction and non-fiction authors across a range of genres,
@@ -130,12 +127,10 @@ const genres = [
 
 <style>
 	.services-section {
-		--section-background: #0b5276;
-		color: #b9e8fb;
+		padding-inline: max(var(--spacing-site-gutter), (100% - 78rem) / 2);
 	}
 
-	.site-title,
-	.details-link {
+	.site-title {
 		color: #ffc6b7;
 	}
 

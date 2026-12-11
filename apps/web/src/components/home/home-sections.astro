@@ -26,9 +26,10 @@ const clients = [
 
 <WhoWeAre />
 
-<ServiceDetails />
-
-<LaunchGallery />
+<div class="services-band">
+	<ServiceDetails />
+	<LaunchGallery />
+</div>
 
 <WhyChoose />
 
@@ -60,6 +61,12 @@ const clients = [
 </section>
 
 <style>
+	.services-band {
+		margin-block-start: clamp(3.6rem, 8vw, 7rem);
+		color: var(--color-brand-primary-soft);
+		background: var(--color-brand-primary-dark);
+	}
+
 	.home-section {
 		width: min(calc(100% - 2 * var(--spacing-site-gutter)), 78rem);
 		margin: clamp(3.6rem, 8vw, 7rem) auto 0;
