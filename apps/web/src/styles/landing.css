@@ -63,6 +63,11 @@
 	text-wrap: balance;
 }
 
+.site-body-copy {
+	font-size: clamp(1rem, 1.5vw, 1.125rem);
+	line-height: 1.7;
+}
+
 .site-card-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
