@@ -138,6 +138,8 @@ const launchPhotos = (records ?? []).flatMap((photo) => {
 <style>
 	.launch-gallery {
 		--gallery-gutter: max(var(--spacing-site-gutter), (100% - 78rem) / 2);
+		align-content: start;
+		padding-block-start: clamp(1.5rem, 3vw, 3rem);
 	}
 
 	launch-gallery {
