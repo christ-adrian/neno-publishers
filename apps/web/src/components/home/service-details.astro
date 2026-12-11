@@ -121,13 +121,17 @@ const genres = [
 			))
 		}
 	</div>
-
-	<a class="details-link" href="/our-services">See all services</a>
 </section>
 
 <style>
 	.services-section {
 		padding-inline: max(var(--spacing-site-gutter), (100% - 78rem) / 2);
+	}
+
+	.site-title,
+	.genres {
+		justify-self: end;
+		text-align: end;
 	}
 
 	.site-title {
@@ -211,8 +215,7 @@ const genres = [
 		transform: translateY(20%) rotate(225deg);
 	}
 
-	.more summary:focus-visible,
-	.details-link:focus-visible {
+	.more summary:focus-visible {
 		outline: 2px solid currentColor;
 		outline-offset: 3px;
 	}
@@ -242,16 +245,5 @@ const genres = [
 		max-width: 70ch;
 		margin: 1rem 0 0;
 		line-height: 1.65;
-	}
-
-	.details-link {
-		display: flex;
-		width: fit-content;
-		min-height: 2.75rem;
-		align-items: center;
-		margin: 0.5rem auto 0;
-		font-weight: 750;
-		text-decoration: underline;
-		text-underline-offset: 0.22em;
 	}
 </style>
