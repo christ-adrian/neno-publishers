@@ -1,7 +1,7 @@
 <section aria-labelledby="who-title" class="site-band site-screen who-section">
 	<h2 class="site-title" id="who-title">Who We Are</h2>
-	<div class="who-layout">
-		<p class="who-statement">
+	<div class="site-intro">
+		<p class="site-statement">
 			We believe every piece of work has value. Our role is to help you{" "}
 			<span>bring that value to life</span>.
 		</p>
@@ -38,23 +38,7 @@
 		text-underline-offset: 0.16em;
 	}
 
-	.who-layout {
-		display: grid;
-		gap: clamp(1.5rem, 5vw, 4.5rem);
-		margin-block-start: clamp(1.5rem, 3.5vw, 2.75rem);
-	}
-
-	.who-statement {
-		margin: 0;
-		font-family: var(--font-serif);
-		font-size: clamp(1.7rem, 3.2vw, 2.6rem);
-		font-weight: 500;
-		line-height: 1.15;
-		letter-spacing: -0.025em;
-		text-wrap: balance;
-	}
-
-	.who-statement span {
+	.site-statement span {
 		color: var(--color-brand-secondary-ink);
 	}
 
@@ -101,13 +85,6 @@
 				var(--color-brand-secondary) 85%,
 				var(--color-brand-secondary-soft)
 			);
-		}
-	}
-
-	@media (min-width: 48rem) {
-		.who-layout {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-			align-items: start;
 		}
 	}
 </style>

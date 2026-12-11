@@ -82,10 +82,12 @@ const genres = [
 
 <section aria-labelledby="details-title" class="site-screen services-section">
 	<h2 class="site-title" id="details-title">What We Do</h2>
-	<p class="genres">
-		We work with fiction and non-fiction authors across a range of genres,
-		including {genres.join(", ")}.
-	</p>
+	<div class="site-intro">
+		<p class="site-statement">
+			We work with fiction and non-fiction authors across a range of genres,
+			including {genres.join(", ")}.
+		</p>
+	</div>
 
 	<div class="site-card-grid service-grid">
 		{
@@ -233,11 +235,5 @@ const genres = [
 		color: var(--color-brand-secondary-ink);
 		background: var(--color-brand-secondary-soft);
 		border-radius: 999px;
-	}
-
-	.genres {
-		max-width: 70ch;
-		margin: 1rem 0 0;
-		line-height: 1.65;
 	}
 </style>

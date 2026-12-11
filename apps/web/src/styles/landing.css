@@ -47,6 +47,22 @@
 	padding-block: clamp(4rem, 8vw, 8rem);
 }
 
+.site-intro {
+	display: grid;
+	gap: clamp(1.5rem, 5vw, 4.5rem);
+	margin-block-start: clamp(1.5rem, 3.5vw, 2.75rem);
+}
+
+.site-statement {
+	margin: 0;
+	font-family: var(--font-serif);
+	font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+	font-weight: 500;
+	line-height: 1.15;
+	letter-spacing: -0.025em;
+	text-wrap: balance;
+}
+
 .site-card-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -90,6 +106,13 @@
 @media (min-width: 42rem) {
 	.site-card-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 48rem) {
+	.site-intro {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
 	}
 }
 
