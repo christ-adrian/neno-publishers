@@ -9,6 +9,7 @@ import { whatsappNumber } from "../lib/contact";
 	target="_blank"
 	title="Chat on WhatsApp"
 >
+	<span aria-hidden="true">Need help? Talk to Us.</span>
 	<svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" width="32" height="32">
 		<path
 			fill-rule="evenodd"
@@ -33,6 +34,29 @@ import { whatsappNumber } from "../lib/contact";
 		border: 2px solid white;
 		border-radius: 50%;
 		box-shadow: 0 4px 16px rgb(6 27 48 / 24%);
+	}
+
+	a span {
+		position: absolute;
+		right: calc(100% + 0.75rem);
+		width: max-content;
+		max-width: calc(100vw - 7rem - env(safe-area-inset-right));
+		padding: 0.75rem 1rem;
+		color: var(--color-brand-primary-ink);
+		background: var(--color-surface);
+		border-radius: 1rem 1rem 0.25rem 1rem;
+		box-shadow: 0 4px 16px rgb(6 27 48 / 18%);
+		font-size: 0.875rem;
+		font-weight: 650;
+		line-height: 1.4;
+		animation: dismiss-help 200ms var(--ease-nav-settle) 4s forwards;
+	}
+
+	@keyframes dismiss-help {
+		to {
+			opacity: 0;
+			visibility: hidden;
+		}
 	}
 
 	a:focus-visible {
