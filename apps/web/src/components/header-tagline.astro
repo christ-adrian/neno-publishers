@@ -1,15 +1,16 @@
 ---
-const tagline = "Neno Publishers, Your Work, Our Priority";
+const publisher = "Neno Publishers";
+const tagline = "Your Work, Our Priority";
 ---
 
 <div class="header-tagline">
-	<p class="header-tagline__static">{tagline}</p>
+	<p class="header-tagline__static"><span class="publisher">{publisher}</span>, {tagline}</p>
 	<div aria-hidden="true" class="header-tagline__viewport">
 		<div class="header-tagline__track">
 			{[0, 1].map(() => (
 				<div class="header-tagline__group">
 					{[0, 1, 2].map(() => (
-						<span>{tagline}</span>
+						<span><span class="publisher">{publisher}</span>, {tagline}</span>
 					))}
 				</div>
 			))}
@@ -29,6 +30,10 @@ const tagline = "Neno Publishers, Your Work, Our Priority";
 		line-height: 1.15;
 		color: var(--color-brand-primary-soft);
 		flex: 1;
+	}
+
+	.publisher {
+		color: var(--color-brand-secondary);
 	}
 
 	.header-tagline__static {
