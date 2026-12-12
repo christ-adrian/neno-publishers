@@ -108,22 +108,7 @@ export const TESTIMONIALS_QUERY =
   quote,
   clientName,
   clientRole,
-  avatar,
-  "relatedBook": relatedBook->{
-    title,
-    summary,
-    "cover": coverImage{
-      asset, crop, hotspot,
-      "dimensions": asset->metadata.dimensions{height, width}
-    }
-  },
-  "companionBook": select(companionBook._ref != relatedBook._ref => companionBook->{
-    title,
-    "cover": coverImage{
-      asset, crop, hotspot,
-      "dimensions": asset->metadata.dimensions{height, width}
-    }
-  })
+  avatar
 }`);
 
 export const LAUNCH_GALLERY_QUERY =

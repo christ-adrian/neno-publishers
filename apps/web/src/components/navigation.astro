@@ -1,11 +1,13 @@
 ---
 import { navigationLinks } from "./site-navigation";
+const links = [{ href: "/", label: "Home" }, ...navigationLinks];
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <ul class="nav-links">
-	{navigationLinks.map(({ href, label }) => (
+	{links.map(({ href, label }) => (
 		<li>
-			<a class="nav-link" href={href}>
+			<a aria-current={pathname === href ? "page" : undefined} class="nav-link" href={href}>
 				{label}
 			</a>
 		</li>

@@ -1,20 +1,16 @@
 ---
-interface Props {
-	placement: "desktop" | "mobile";
-}
-
-const { placement } = Astro.props;
-const tagline = "Neno Publishers, Your Work, Our Priority";
+const publisher = "Neno Publishers";
+const tagline = "Your Work, Our Priority";
 ---
 
-<div class:list={["header-tagline", `header-tagline--${placement}`]}>
-	<p class="header-tagline__static">{tagline}</p>
+<div class="header-tagline">
+	<p class="header-tagline__static"><span class="publisher">{publisher}</span>, {tagline}</p>
 	<div aria-hidden="true" class="header-tagline__viewport">
 		<div class="header-tagline__track">
 			{[0, 1].map(() => (
 				<div class="header-tagline__group">
 					{[0, 1, 2].map(() => (
-						<span>{tagline}</span>
+						<span><span class="publisher">{publisher}</span>, {tagline}</span>
 					))}
 				</div>
 			))}
@@ -32,17 +28,12 @@ const tagline = "Neno Publishers, Your Work, Our Priority";
 		font-style: italic;
 		font-weight: 550;
 		line-height: 1.15;
-		color: var(--color-brand-secondary-dark);
+		color: var(--color-brand-primary-soft);
+		flex: 1;
 	}
 
-	.header-tagline--desktop {
-		display: none;
-		flex: 1 1 8rem;
-	}
-
-	.header-tagline--mobile {
-		min-block-size: 2.75rem;
-		margin-inline: var(--spacing-site-gutter);
+	.publisher {
+		color: #ffede6;
 	}
 
 	.header-tagline__static {
@@ -80,13 +71,11 @@ const tagline = "Neno Publishers, Your Work, Our Priority";
 		white-space: nowrap;
 	}
 
-	@media (width >= 66rem) {
-		.header-tagline--desktop {
-			display: flex;
-		}
-
-		.header-tagline--mobile {
-			display: none;
+	@media (width < 40rem) {
+		.header-tagline {
+			order: 1;
+			flex-basis: 100%;
+			min-block-size: 2.75rem;
 		}
 	}
 

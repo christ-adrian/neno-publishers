@@ -1,4 +1,14 @@
 /* Shared helpers for the landing page sections added from the client profile. */
+:root {
+	--card-sky: color-mix(
+		in srgb,
+		var(--color-brand-primary-soft) 90%,
+		var(--color-brand-primary)
+	);
+	--card-gold: #fff1c4;
+	--card-mint: #bfeae3;
+}
+
 .site-section {
 	width: min(calc(100% - 2 * var(--spacing-site-gutter)), 78rem);
 	margin: clamp(3.6rem, 8vw, 7rem) auto 0;
@@ -12,6 +22,11 @@
 	letter-spacing: -0.04em;
 	text-wrap: balance;
 	color: var(--color-brand-primary-dark);
+}
+
+.site-title--underlined {
+	text-decoration: underline var(--color-brand-secondary) 0.09em;
+	text-underline-offset: 0.16em;
 }
 
 .site-lede {
@@ -30,6 +45,11 @@
 	background: var(--color-brand-primary-dark);
 }
 
+.site-band--coral {
+	color: var(--color-brand-primary-ink);
+	background: var(--color-brand-secondary-soft);
+}
+
 .site-band > section ~ section {
 	margin-block-start: clamp(2rem, 5vw, 5rem);
 }
@@ -37,6 +57,64 @@
 .site-band .site-title,
 .site-band .site-lede {
 	color: inherit;
+}
+
+.site-screen {
+	--site-screen-padding: clamp(4rem, 8vw, 8rem);
+
+	display: grid;
+	min-block-size: calc(100svh + 2 * var(--site-header-min-height));
+	grid-template-columns: minmax(0, 1fr);
+	align-content: center;
+	padding-block: var(--site-screen-padding);
+}
+
+.site-intro {
+	display: grid;
+	gap: clamp(1.5rem, 5vw, 4.5rem);
+	margin-block-start: clamp(1.5rem, 3.5vw, 2.75rem);
+}
+
+.site-statement {
+	margin: 0;
+	font-family: var(--font-serif);
+	font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+	font-weight: 500;
+	line-height: 1.15;
+	letter-spacing: -0.025em;
+	text-wrap: balance;
+}
+
+.site-body-copy {
+	font-size: clamp(1rem, 1.5vw, 1.125rem);
+	line-height: 1.7;
+}
+
+.site-coral-link {
+	display: inline-flex;
+	min-block-size: 3rem;
+	align-items: center;
+	justify-self: start;
+	padding-inline: 1rem;
+	font-weight: 700;
+	color: var(--color-image-scrim);
+	background: var(--color-brand-secondary);
+	border-radius: 0.625rem;
+}
+
+.site-coral-link:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+@media (hover: hover) {
+	.site-coral-link:hover {
+		background: color-mix(
+			in srgb,
+			var(--color-brand-secondary) 85%,
+			var(--color-brand-secondary-soft)
+		);
+	}
 }
 
 .site-card-grid {
@@ -53,11 +131,7 @@
 	align-items: flex-start;
 	padding: clamp(1.25rem, 2.75vw, 2.25rem);
 	color: var(--color-ink);
-	background: color-mix(
-		in srgb,
-		var(--color-brand-primary-soft) 90%,
-		var(--color-brand-primary)
-	);
+	background: var(--card-sky);
 	border-radius: var(--radius-floating-nav);
 }
 
@@ -82,6 +156,13 @@
 @media (min-width: 42rem) {
 	.site-card-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 48rem) {
+	.site-intro {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
 	}
 }
 

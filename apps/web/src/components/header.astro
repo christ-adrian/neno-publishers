@@ -1,23 +1,34 @@
 ---
 import { Image } from "astro:assets";
 import logo from "../assets/neno-logo.png";
+import { emails, phones } from "../lib/contact";
 import HeaderTagline from "./header-tagline.astro";
 import Navigation from "./navigation.astro";
 import { publishLink } from "./site-navigation";
 ---
 
-<header class="site-header" data-site-header>
-	<div class="header-frame">
-		<a class="logo-link" href="/">
-			<Image
-				alt="Neno Publishers home"
-				format="webp"
-				loading="eager"
-				src={logo}
-				width={256}
-			/>
-		</a>
+<header class="site-header">
+	<div class="masthead">
+		<div class="masthead-inner">
+			<a class="logo-link" href="/">
+				<Image alt="Neno Publishers home" format="webp" loading="eager" src={logo} width={320} />
+			</a>
+			<p class="header-services">
+				<span>Branding</span>
+				<span>Printing</span>
+				<span>Advisory</span>
+			</p>
+			<div class="header-contact">
+				<svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26">
+					<path d="M3 14v-2a9 9 0 0 1 18 0v5a4 4 0 0 1-4 4h-4M3 12h4v6H5a2 2 0 0 1-2-2zM21 12h-4v6h4" />
+				</svg>
+				<a href={phones[0].href}>{phones[0].label}</a>
+				<a href={`mailto:${emails[0]}`}>{emails[0]}</a>
+			</div>
+		</div>
+	</div>
 
+	<div class="header-frame">
 		<nav aria-label="Main navigation" class="desktop-nav">
 			<Navigation />
 		</nav>
@@ -29,37 +40,38 @@ import { publishLink } from "./site-navigation";
 			</nav>
 		</details>
 
-		<HeaderTagline placement="desktop" />
+		<HeaderTagline />
 
-		<a class="nav-link nav-link--publish" href={publishLink.href}>
+		<a
+			aria-current={Astro.url.pathname === publishLink.href ? "page" : undefined}
+			class="nav-link nav-link--publish"
+			href={publishLink.href}
+		>
 			{publishLink.label}
 		</a>
 	</div>
 </header>
-<HeaderTagline placement="mobile" />
 
 <script>
 	function initializeHeader() {
-		const header = document.querySelector("[data-site-header]");
+		const header = document.querySelector(".site-header");
+		if (header) {
+			const observer = new ResizeObserver(() => {
+				document.documentElement.style.setProperty(
+					"--site-header-height",
+					`${header.clientHeight}px`
+				);
+			});
+			observer.observe(header);
+		}
+
 		const menu =
 			document.querySelector<HTMLDetailsElement>("[data-mobile-menu]");
 		const trigger = menu?.querySelector("summary");
 
-		if (!(header && menu && trigger)) {
+		if (!(menu && trigger)) {
 			return;
 		}
-
-		const scrollThreshold = header.clientHeight;
-		const updateHeader = () => {
-			header.toggleAttribute(
-				"data-floating",
-				window.scrollY >= scrollThreshold
-			);
-		};
-
-		updateHeader();
-		window.addEventListener("scroll", updateHeader, { passive: true });
-		window.addEventListener("pageshow", updateHeader);
 
 		document.addEventListener("click", (event) => {
 			if (!(menu.open && event.target instanceof Element)) {
@@ -78,7 +90,7 @@ import { publishLink } from "./site-navigation";
 			}
 		});
 
-		const desktop = window.matchMedia("(min-width: 66rem)");
+		const desktop = window.matchMedia("(min-width: 56rem)");
 		desktop.addEventListener("change", () => {
 			if (desktop.matches) {
 				menu.open = false;

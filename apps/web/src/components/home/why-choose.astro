@@ -2,134 +2,187 @@
 const values = [
 	{
 		name: "Quality",
+		icon: "M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM9 9l2 2 4-4M8 15l-1 7 5-3 5 3-1-7",
 		text: "Professional attention to every stage of production.",
 	},
 	{
 		name: "Affordability",
+		icon: "M3 3h9l10 10-9 9L3 12ZM9 7.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z",
 		text: "Solutions designed to offer value for your investment.",
 	},
 	{
 		name: "Reliability",
+		icon: "M12 2l8 3v6q0 7-8 11-8-4-8-11V5ZM8 11l3 3 5-6",
 		text: "Clear processes and dependable service.",
 	},
 	{
 		name: "Timeliness",
+		icon: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2",
 		text: "Respect for agreed timelines and client commitments.",
 	},
 	{
 		name: "Professionalism",
+		icon: "M3 7h18v13H3ZM8 7V4h8v3M3 11q9 4 18 0M12 12v3",
 		text: "A dedicated team that understands your work.",
 	},
 	{
 		name: "Client Priority",
+		icon: "M12 21C9 18 2 13 2 8C2 2 9 1 12 6C15 1 22 2 22 8c0 5-7 10-10 13Z",
 		text: "Your needs guide our approach and delivery.",
 	},
 ];
 ---
 
-<section aria-labelledby="why-title" class="site-section">
-	<div class="why-panel">
-		<h2 class="why-title" id="why-title">Why Choose Neno Publishers?</h2>
-		<p class="why-lead">
-			Your work deserves more than a service provider. It deserves a publishing
-			partner.
-		</p>
+<section
+	aria-labelledby="why-title"
+	class="site-band site-band--coral site-screen why-section"
+>
+	<h2 class="site-title" id="why-title">
+		Why Choose <span>Neno Publishers?</span>
+	</h2>
+	<p class="why-lead">
+		Your work deserves more than a service provider. It deserves a{" "}
+		<em>publishing partner.</em>
+	</p>
+	<div class="why-layout">
 		<ul class="why-grid" role="list">
 			{
 				values.map((value) => (
 					<li>
+						<svg aria-hidden="true" viewBox="0 0 24 24">
+							<path d={value.icon} />
+						</svg>
 						<h3>{value.name}</h3>
 						<p>{value.text}</p>
 					</li>
 				))
 			}
 		</ul>
-		<p class="why-close">
-			We combine creative thinking, technical expertise and a client-focused
-			approach to make your publishing and printing experience straightforward
-			and rewarding.
-		</p>
+		<div class="why-close">
+			<p>
+				We combine creative thinking, technical expertise and a client-focused
+				approach to make your publishing and printing experience straightforward
+				and rewarding.
+			</p>
+			<svg aria-hidden="true" viewBox="0 0 240 120">
+				<path d="M120 110Q80 76 10 87V12Q77 2 120 35Q163 2 230 12V87Q160 76 120 110V35M2 24V98Q70 88 120 110Q170 88 238 98V24" />
+				<path d="M28 32Q65 30 100 48M28 48Q65 46 100 64M28 64Q65 62 88 73M140 48Q175 30 212 32M140 64Q175 46 212 48M140 80Q175 62 212 64" />
+			</svg>
+		</div>
 	</div>
 </section>
 
 <style>
-	.why-panel {
-		padding: clamp(1.5rem, 5.5vw, 4.75rem);
-		color: var(--color-on-image);
-		background: var(--color-brand-primary-dark);
-		border-radius: var(--radius-floating-nav);
+	.why-section {
+		margin-block-start: 0;
 	}
 
-	.why-title {
-		margin: 0;
-		font-size: clamp(2.25rem, 4.7vw, 3.75rem);
-		font-weight: 500;
-		line-height: 1;
-		letter-spacing: -0.04em;
-		text-align: center;
-		text-wrap: balance;
+	.site-title span,
+	.why-lead em {
+		color: var(--color-brand-secondary-ink);
 	}
 
 	.why-lead {
-		max-width: 34ch;
-		margin: 1.25rem auto 0;
-		font-family: var(--font-serif);
-		font-size: clamp(1.4rem, 2.6vw, 2.1rem);
-		line-height: 1.2;
-		letter-spacing: -0.02em;
-		text-align: center;
-		text-wrap: balance;
+		margin: 1rem 0 clamp(1.75rem, 3.5vw, 3rem);
+		font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+		line-height: 1.5;
+		text-wrap: pretty;
 	}
 
+	.why-layout,
 	.why-grid {
 		display: grid;
-		gap: clamp(0.75rem, 1.5vw, 1.25rem);
-		margin: clamp(1.75rem, 4vw, 3rem) 0 0;
-		padding: 0;
-		list-style: none;
+		gap: clamp(0.75rem, 1.25vw, 1.25rem);
 	}
 
-	.why-grid li {
-		background: var(--color-brand-primary-soft);
-		border-radius: var(--radius-floating-nav);
+	.why-grid li,
+	.why-close {
+		padding: clamp(1.125rem, 1.8vw, 1.75rem);
+		border-radius: 1rem;
+	}
+
+	.why-grid li:nth-child(1) { background: var(--card-sky); }
+	.why-grid li:nth-child(2) { background: var(--card-gold); }
+	.why-grid li:nth-child(3) { background: var(--card-mint); }
+	.why-grid li:nth-child(4) { background: #e6defa; }
+	.why-grid li:nth-child(5) { background: #ffd0b2; }
+	.why-grid li:nth-child(6) { background: #e1efbf; }
+
+	.why-layout svg {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.why-grid svg {
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0.625rem;
+		border: 1px solid;
+		border-radius: 50%;
 	}
 
 	.why-grid h3 {
-		margin: 0;
-		padding: clamp(0.9rem, 2vw, 1.5rem);
-		font-size: clamp(1.35rem, 2.3vw, 2rem);
+		margin: 1.5rem 0 0.625rem;
+		font-size: clamp(1.4rem, 2vw, 1.8rem);
 		font-weight: 560;
 		line-height: 1.1;
-		letter-spacing: -0.02em;
-		color: var(--color-brand-primary-dark);
-		border-bottom: 1px solid
-			color-mix(in srgb, var(--color-brand-primary-dark) 25%, transparent);
+		letter-spacing: -0.025em;
+		overflow-wrap: anywhere;
 	}
 
 	.why-grid p {
-		margin: 0;
-		padding: clamp(0.9rem, 2vw, 1.5rem);
-		line-height: 1.6;
-		color: var(--color-ink);
+		line-height: 1.55;
+		text-wrap: pretty;
 	}
 
 	.why-close {
-		max-width: 62ch;
-		margin: clamp(1.25rem, 3vw, 2rem) auto 0;
-		line-height: 1.7;
-		text-align: center;
-		color: var(--color-brand-primary-soft);
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 2rem;
+		background: var(--color-brand-primary-ink);
+		color: var(--color-on-image);
+		font-family: var(--font-serif);
+		font-size: clamp(1.5rem, 2.2vw, 2rem);
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+		text-wrap: pretty;
+	}
+
+	.why-close svg {
+		width: min(100%, 16rem);
+		align-self: center;
+		color: var(--card-gold);
 	}
 
 	@media (min-width: 40rem) {
 		.why-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+		.why-close {
+			flex-direction: row;
+		}
+		.why-close svg {
+			width: 28%;
+			flex-shrink: 0;
+		}
 	}
 
-	@media (min-width: 64rem) {
+	@media (min-width: 62rem) {
+		.why-layout {
+			grid-template-columns: 3fr 1.1fr;
+		}
 		.why-grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.why-close {
+			flex-direction: column;
+		}
+		.why-close svg {
+			width: 100%;
 		}
 	}
 </style>

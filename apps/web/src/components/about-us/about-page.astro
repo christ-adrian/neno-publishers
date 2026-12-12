@@ -3,9 +3,6 @@ import { Image } from "astro:assets";
 import maryPortrait from "../../../../../content/assets/people/mary-maganga.jpg";
 import samuelPortrait from "../../../../../content/assets/people/samuel-n-kanja-team.jpg";
 import wilsonPortrait from "../../../../../content/assets/people/wilson-macharia-team.jpg";
-import beyondTheHorizon from "../../assets/about/beyond-that-horizon.webp";
-import sharingTheWord from "../../assets/about/sharing-the-word.webp";
-import theParentingShift from "../../assets/about/the-parenting-shift.webp";
 import PersonCard from "../person-card.astro";
 import { intro, reasons, story, storyClosing, team, values } from "./content";
 
@@ -17,40 +14,14 @@ const portraits = new Map([
 ---
 
 <main class="about" id="main-content">
-	<section aria-labelledby="about-title" class="about-wrap about-hero">
-		<div class="about-hero-heading">
+	<section aria-labelledby="about-title" class="about-hero">
+		<div class="about-wrap">
+			<svg aria-hidden="true" width="72" height="48" viewBox="0 0 72 48">
+				<path d="M36 41Q23 32 3 35V10M36 41Q49 32 69 35V10" />
+				<path d="M36 38Q25 28 9 29V4Q25 4 36 14Q47 4 63 4V29Q47 28 36 38V14" />
+			</svg>
 			<h1 id="about-title">{intro.title}</h1>
 			<p>{intro.lead}</p>
-		</div>
-		<div class="about-hero-media">
-			<figure class="about-hero-covers">
-				<Image
-					alt="Two guests holding a display cover of Beyond That Horizon"
-					format="webp"
-					priority
-					sizes="(min-width: 82rem) 26rem, (min-width: 42rem) 32vw, 47vw"
-					src={beyondTheHorizon}
-					widths={[320, 480, 600, 900]}
-				/>
-				<Image
-					alt="A guest holding a display cover of The Parenting Shift"
-					format="webp"
-					loading="eager"
-					sizes="(min-width: 82rem) 26rem, (min-width: 42rem) 32vw, 47vw"
-					src={theParentingShift}
-					widths={[320, 480, 605]}
-				/>
-			</figure>
-			<figure class="about-hero-book">
-				<Image
-					alt="A guest holding a display cover of Sharing the Word of God in SCCs"
-					format="webp"
-					loading="eager"
-					sizes="(min-width: 82rem) 26rem, (min-width: 42rem) 32vw, 94vw"
-					src={sharingTheWord}
-					widths={[320, 480, 605]}
-				/>
-			</figure>
 		</div>
 	</section>
 
@@ -141,25 +112,21 @@ const portraits = new Map([
 	}
 
 	.about :where(h1, h2, h3) {
-		font-family: var(--font-sans);
-		font-weight: 800;
+		font-family: var(--font-serif);
+		font-weight: 550;
 		text-wrap: balance;
 	}
 
 	.about h1 {
-		max-inline-size: 12ch;
-		font-size: clamp(2.75rem, 7.4vw, 7.25rem);
-		line-height: 0.97;
-		word-spacing: 0.035em;
-		letter-spacing: -0.052em;
+		font-size: clamp(3rem, 7vw, 6.5rem);
+		line-height: 1.02;
+		letter-spacing: -0.045em;
 	}
 
 	.about h2 {
-		max-inline-size: 18ch;
-		font-size: clamp(2rem, 4.65vw, 4.5rem);
-		line-height: 1.02;
-		word-spacing: 0.035em;
-		letter-spacing: -0.05em;
+		font-size: clamp(2.25rem, 4.7vw, 3.75rem);
+		line-height: 1.05;
+		letter-spacing: -0.04em;
 	}
 
 	.about h3 {
@@ -174,68 +141,37 @@ const portraits = new Map([
 	}
 
 	.about-hero {
-		padding-block-start: clamp(1.625rem, 5vw, 4.75rem);
+		padding-block: clamp(3rem, 7vw, 6rem);
+		background: var(--color-brand-primary-soft);
+		color: var(--color-brand-primary-ink);
+		text-align: center;
 	}
 
-	.about-hero-heading {
-		display: grid;
-		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-		gap: clamp(1.25rem, 3.5vw, 3.5rem);
-		align-items: end;
-		margin-block-end: clamp(1.75rem, 4vw, 3.5rem);
+	.about-hero svg {
+		margin: 0 auto 1.25rem;
+		fill: none;
+		stroke: var(--color-brand-secondary);
+		stroke-width: 2.5;
+		stroke-linejoin: round;
+		stroke-linecap: round;
 	}
 
-	.about-hero-heading,
+	.about-hero p {
+		max-inline-size: 55ch;
+		margin: 1.25rem auto 0;
+		font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+		color: inherit;
+		text-wrap: balance;
+	}
+
 	.about-story,
 	.about-values {
-		color: var(--color-brand-primary-dark);
+		color: var(--color-brand-primary-ink);
 	}
 
-	.about-hero-heading p,
 	.about-story-copy,
-	.about-story-copy p,
-	.about-values-list p {
+	.about-story-copy p {
 		color: var(--about-brand-ink);
-	}
-
-	.about-hero-heading p {
-		max-inline-size: 34ch;
-		padding-block-end: 0.25rem;
-		font-size: clamp(1rem, 1.45vw, 1.1875rem);
-		text-wrap: pretty;
-	}
-
-	.about-hero-media {
-		display: grid;
-		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-		grid-auto-rows: clamp(22rem, 40vw, 32rem);
-		gap: clamp(0.5rem, 1vw, 0.875rem);
-	}
-
-	.about-hero-covers,
-	.about-hero-book {
-		display: grid;
-		grid-template-rows: minmax(0, 1fr);
-		min-inline-size: 0;
-		overflow: hidden;
-		background: var(--color-brand-primary-soft);
-		border-radius: var(--about-radius);
-	}
-
-	.about-hero-covers {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	.about-hero-media img {
-		display: block;
-		inline-size: 100%;
-		block-size: 100%;
-		object-fit: cover;
-		object-position: center 33%;
-	}
-
-	.about-hero-book img {
-		object-position: center 17%;
 	}
 
 	.about-story,
@@ -247,13 +183,14 @@ const portraits = new Map([
 	}
 
 	.about-story {
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 		padding-block: var(--about-space);
 	}
 
 	.about-story-copy {
 		display: grid;
 		gap: 1rem;
-		max-inline-size: 56ch;
+		max-inline-size: 65ch;
 		font-size: clamp(1rem, 1.4vw, 1.1875rem);
 	}
 
@@ -311,26 +248,48 @@ const portraits = new Map([
 	.about-values-list {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1px;
-		overflow: hidden;
-		background: var(--color-border);
-		border: 1px solid var(--color-border);
-		border-radius: var(--about-radius);
+		gap: clamp(0.875rem, 1.5vw, 1.25rem);
 	}
 
 	.about-values-list li {
-		padding: clamp(1.25rem, 3.3vw, 3rem);
-		background: var(--color-brand-primary-soft);
+		padding: clamp(1.5rem, 2.6vw, 2.5rem);
+		border-radius: var(--about-radius);
+		background: #dceff9;
 	}
 
-	.about-values-list li:nth-child(even) {
-		color: var(--color-on-image);
-		background: var(--color-brand-secondary-dark);
+	.about-values-list li:nth-child(2) {
+		background: #fff2cb;
+		color: #784616;
+	}
+
+	.about-values-list li:nth-child(3) {
+		background: #d3f1e9;
+		color: #155951;
+	}
+
+	.about-values-list li:nth-child(4) {
+		background: #ece6fa;
+		color: #554087;
+	}
+
+	.about-values-list li:nth-child(5) {
+		background: #e7f2d5;
+		color: #395921;
+	}
+
+	.about-values-list li:nth-child(6) {
+		background: var(--color-brand-secondary-soft);
+		color: var(--color-brand-secondary-ink);
+	}
+
+	.about-values-list h3 {
+		font-size: clamp(1.5rem, 2.25vw, 2rem);
 	}
 
 	.about-values-list p,
 	.about-reasons-list p {
-		margin-block-start: 0.5rem;
+		color: inherit;
+		margin-block-start: 0.75rem;
 	}
 
 	.about-publishing {
@@ -342,14 +301,6 @@ const portraits = new Map([
 	.about-reasons-list li {
 		padding-block: 1.375rem;
 		border-block-start: 1px solid rgb(255 255 255 / 23%);
-	}
-
-	.about-reasons-list p {
-		color: inherit;
-	}
-
-	.about-values-list li:nth-child(even) p {
-		color: inherit;
 	}
 
 	.about-team {
@@ -371,6 +322,13 @@ const portraits = new Map([
 		--portrait-position: center 12%;
 	}
 
+	@media (width >= 42rem) and (height >= 36rem) {
+		.about-story h2 {
+			position: sticky;
+			top: calc(var(--site-header-height) + 2rem);
+		}
+	}
+
 	@media (width >= 64rem) {
 		.about-reasons-inner {
 			grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
@@ -390,23 +348,9 @@ const portraits = new Map([
 	}
 
 	@media (width < 42rem) {
-		.about-hero-heading,
 		.about-story,
 		.about-reasons-inner {
 			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.about-hero-media {
-			grid-template-columns: minmax(0, 1fr);
-			grid-auto-rows: auto;
-		}
-
-		.about-hero-covers {
-			aspect-ratio: 4 / 3;
-		}
-
-		.about-hero-book {
-			aspect-ratio: 1;
 		}
 
 		.about-values-list,

@@ -26,15 +26,16 @@ const clients = [
 
 <WhoWeAre />
 
-<ServiceDetails />
-
-<LaunchGallery />
+<div class="services-band">
+	<ServiceDetails />
+	<LaunchGallery />
+</div>
 
 <WhyChoose />
 
 <Process />
 
-<div class="site-band">
+<div class="site-band client-band">
 	<Testimonials />
 	<Experience />
 </div>
@@ -60,6 +61,15 @@ const clients = [
 </section>
 
 <style>
+	.client-band {
+		padding-block: clamp(4rem, 8vw, 8rem);
+	}
+
+	.services-band {
+		color: var(--color-brand-primary-soft);
+		background: var(--color-brand-primary-dark);
+	}
+
 	.home-section {
 		width: min(calc(100% - 2 * var(--spacing-site-gutter)), 78rem);
 		margin: clamp(3.6rem, 8vw, 7rem) auto 0;
@@ -85,6 +95,7 @@ const clients = [
 	}
 
 	.client-layout .section-title {
+		color: var(--color-brand-secondary);
 		margin: 0;
 	}
 
