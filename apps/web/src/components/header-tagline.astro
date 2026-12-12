@@ -1,13 +1,8 @@
 ---
-interface Props {
-	placement: "desktop" | "mobile";
-}
-
-const { placement } = Astro.props;
 const tagline = "Neno Publishers, Your Work, Our Priority";
 ---
 
-<div class:list={["header-tagline", `header-tagline--${placement}`]}>
+<div class="header-tagline">
 	<p class="header-tagline__static">{tagline}</p>
 	<div aria-hidden="true" class="header-tagline__viewport">
 		<div class="header-tagline__track">
@@ -20,7 +15,23 @@ const tagline = "Neno Publishers, Your Work, Our Priority";
 			))}
 		</div>
 	</div>
+	<button aria-label="Pause scrolling tagline" aria-pressed="false" type="button" hidden>
+		<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+			<path class="pause" d="M3 2h3v10H3zM8 2h3v10H8z" />
+			<path class="play" d="M3 1l9 6-9 6z" />
+		</svg>
+	</button>
 </div>
+
+<script>
+	const toggle = document.querySelector<HTMLButtonElement>(".header-tagline button");
+	if (toggle) {
+		toggle.hidden = false;
+		toggle.addEventListener("click", () => {
+			toggle.setAttribute("aria-pressed", String(toggle.getAttribute("aria-pressed") !== "true"));
+		});
+	}
+</script>
 
 <style>
 	.header-tagline {
@@ -32,17 +43,30 @@ const tagline = "Neno Publishers, Your Work, Our Priority";
 		font-style: italic;
 		font-weight: 550;
 		line-height: 1.15;
-		color: var(--color-brand-secondary-dark);
+		color: var(--color-brand-primary-soft);
+		flex: 1;
 	}
 
-	.header-tagline--desktop {
+	button {
 		display: none;
-		flex: 1 1 8rem;
+		flex: none;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		cursor: pointer;
 	}
 
-	.header-tagline--mobile {
-		min-block-size: 2.75rem;
-		margin-inline: var(--spacing-site-gutter);
+	button:focus-visible {
+		outline: 2px solid currentColor;
+	}
+
+	button[aria-pressed="false"] .play,
+	button[aria-pressed="true"] .pause {
+		display: none;
+	}
+
+	.header-tagline:has([aria-pressed="true"]) .header-tagline__track {
+		animation-play-state: paused;
 	}
 
 	.header-tagline__static {
@@ -80,17 +104,19 @@ const tagline = "Neno Publishers, Your Work, Our Priority";
 		white-space: nowrap;
 	}
 
-	@media (width >= 66rem) {
-		.header-tagline--desktop {
-			display: flex;
-		}
-
-		.header-tagline--mobile {
-			display: none;
+	@media (width < 40rem) {
+		.header-tagline {
+			order: 1;
+			flex-basis: 100%;
+			min-block-size: 2.75rem;
 		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
+		button:not([hidden]) {
+			display: grid;
+		}
+
 		.header-tagline__static {
 			position: absolute;
 			inline-size: 1px;
