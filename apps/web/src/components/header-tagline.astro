@@ -15,23 +15,7 @@ const tagline = "Neno Publishers, Your Work, Our Priority";
 			))}
 		</div>
 	</div>
-	<button aria-label="Pause scrolling tagline" aria-pressed="false" type="button" hidden>
-		<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
-			<path class="pause" d="M3 2h3v10H3zM8 2h3v10H8z" />
-			<path class="play" d="M3 1l9 6-9 6z" />
-		</svg>
-	</button>
 </div>
-
-<script>
-	const toggle = document.querySelector<HTMLButtonElement>(".header-tagline button");
-	if (toggle) {
-		toggle.hidden = false;
-		toggle.addEventListener("click", () => {
-			toggle.setAttribute("aria-pressed", String(toggle.getAttribute("aria-pressed") !== "true"));
-		});
-	}
-</script>
 
 <style>
 	.header-tagline {
@@ -45,28 +29,6 @@ const tagline = "Neno Publishers, Your Work, Our Priority";
 		line-height: 1.15;
 		color: var(--color-brand-primary-soft);
 		flex: 1;
-	}
-
-	button {
-		display: none;
-		flex: none;
-		place-items: center;
-		width: 2.75rem;
-		height: 2.75rem;
-		cursor: pointer;
-	}
-
-	button:focus-visible {
-		outline: 2px solid currentColor;
-	}
-
-	button[aria-pressed="false"] .play,
-	button[aria-pressed="true"] .pause {
-		display: none;
-	}
-
-	.header-tagline:has([aria-pressed="true"]) .header-tagline__track {
-		animation-play-state: paused;
 	}
 
 	.header-tagline__static {
@@ -113,10 +75,6 @@ const tagline = "Neno Publishers, Your Work, Our Priority";
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		button:not([hidden]) {
-			display: grid;
-		}
-
 		.header-tagline__static {
 			position: absolute;
 			inline-size: 1px;
