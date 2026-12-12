@@ -1,6 +1,8 @@
 ---
 import serviceRecords from "../../../../content/services.json";
+import OfficeMap from "../components/office-map.astro";
 import Layout from "../layouts/Layout.astro";
+import { directions, emails, office, phones } from "../lib/contact";
 
 const requestedSubject = Astro.url.searchParams.get("service");
 const serviceGroups = [
@@ -20,12 +22,6 @@ const selectedSubject =
 	serviceRecords.some(({ slug }) => slug.current === requestedSubject)
 		? requestedSubject
 		: null;
-
-const email = "info@nenopublishers.co.ke";
-const mapSource =
-	"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.924685058209!2d36.8958709!3d-1.2126887!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f3e24020aa02b%3A0xe0954857050ea563!2sBlessed%20House!5e0!3m2!1sen!2ske!4v1795757698885!5m2!1sen!2ske";
-const directions =
-	"https://www.google.com/maps/dir/?api=1&destination=Blessed+House%2C+Thika+Road%2C+Nairobi";
 ---
 
 <Layout
@@ -145,15 +141,7 @@ const directions =
 
 			<section aria-labelledby="contact-details-title" class="contact-details">
 				<div class="contact-map">
-					<iframe
-						allowfullscreen
-						height="450"
-						loading="lazy"
-						referrerpolicy="strict-origin-when-cross-origin"
-						src={mapSource}
-						title="Map to Neno Publishers at Blessed House, Nairobi"
-						width="600"
-					></iframe>
+					<OfficeMap />
 				</div>
 
 				<div class="contact-details-panel">
@@ -161,18 +149,19 @@ const directions =
 					<address class="contact-methods">
 						<div class="contact-method">
 							<h3>Email</h3>
-							<a href={`mailto:${email}`}>{email}</a>
+							<div class="contact-links">
+								{emails.map((email) => <a href={`mailto:${email}`}>{email}</a>)}
+							</div>
 						</div>
 						<div class="contact-method">
 							<h3>Phone</h3>
-							<div class="contact-phones">
-								<a href="tel:+254729368307">0729 368 307</a>
-								<a href="tel:+254748227571">0748 227 571</a>
+							<div class="contact-links">
+								{phones.map(({ href, label }) => <a href={href}>{label}</a>)}
 							</div>
 						</div>
 						<div class="contact-method">
 							<h3>Office</h3>
-							<p>Blessed House, Thika Road, Nairobi</p>
+							<p>{office}</p>
 							<a href={directions}
 								>Get directions <span aria-hidden="true">↗</span></a
 							>
@@ -408,13 +397,6 @@ const directions =
 		outline-offset: 3px;
 	}
 
-	.contact-map iframe {
-		display: block;
-		width: 100%;
-		height: clamp(16rem, 26vw, 21rem);
-		border: 0;
-	}
-
 	.contact-methods {
 		font-style: normal;
 	}
@@ -453,7 +435,7 @@ const directions =
 		transition: text-decoration-color 150ms ease;
 	}
 
-	.contact-phones {
+	.contact-links {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0 1.1rem;
