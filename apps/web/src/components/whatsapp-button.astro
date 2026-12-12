@@ -49,12 +49,24 @@ import { whatsappNumber } from "../lib/contact";
 		font-size: 0.875rem;
 		font-weight: 650;
 		line-height: 1.4;
-		animation: dismiss-help 200ms var(--ease-nav-settle) 4s forwards;
+		animation: help-prompt 30s var(--ease-nav-settle) infinite;
 	}
 
-	@keyframes dismiss-help {
-		to {
+	@keyframes help-prompt {
+		0%, 14.67%, 100% {
 			opacity: 0;
+			visibility: hidden;
+		}
+
+		0.67%, 14% {
+			opacity: 1;
+			visibility: visible;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		a span {
+			animation-iteration-count: 1;
 			visibility: hidden;
 		}
 	}
