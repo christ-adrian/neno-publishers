@@ -197,7 +197,6 @@ const multipleTestimonials = testimonials.length > 1;
 		object-fit: cover;
 		object-position: center 30%;
 		border-radius: 50%;
-		filter: grayscale(1);
 	}
 
 	.initials {
@@ -207,6 +206,14 @@ const multipleTestimonials = testimonials.length > 1;
 
 	.client h3 {
 		position: relative;
+		padding: 0.75rem;
+		color: var(--color-image-scrim);
+		background: color-mix(
+			in srgb,
+			var(--color-brand-secondary) 85%,
+			var(--color-brand-secondary-soft)
+		);
+		border-radius: 0.875rem;
 		font-size: 1.4rem;
 		font-weight: 560;
 		line-height: 1.15;
@@ -224,9 +231,8 @@ const multipleTestimonials = testimonials.length > 1;
 		align-content: center;
 		gap: 1.25rem;
 		padding: clamp(1.5rem, 4vw, 3.5rem);
-		background: radial-gradient(ellipse at 100% 0%, #175a70, transparent 60%),
-			#103e5a;
-		color: var(--color-on-image);
+		background: var(--card-mint);
+		color: var(--color-brand-primary-ink);
 		border-radius: var(--radius-floating-nav);
 		font-size: clamp(1.1rem, 1.85vw, 1.55rem);
 		line-height: 1.55;
@@ -238,7 +244,7 @@ const multipleTestimonials = testimonials.length > 1;
 		content: "“" / "";
 		height: 0.45em;
 		font: 650 6rem/1 var(--font-serif);
-		color: var(--card-gold);
+		color: var(--color-brand-secondary-ink);
 	}
 
 	.testimonial-selectors:not([hidden]) {
@@ -301,8 +307,6 @@ const multipleTestimonials = testimonials.length > 1;
 		.client h3 {
 			grid-row: 2;
 			padding: 1rem;
-			background: var(--color-surface);
-			border-radius: 0.875rem;
 		}
 	}
 
