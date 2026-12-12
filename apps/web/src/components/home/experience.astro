@@ -21,45 +21,25 @@ const clientTypes = [
 	<ul class="experience-list" role="list">
 		{clientTypes.map((type) => <li>{type}</li>)}
 	</ul>
-	<p class="experience-close">
-		Our experience reflects our commitment to serving different clients with
-		professionalism and care.
-	</p>
 </section>
 
 <style>
-	.experience-close {
-		max-width: 60ch;
-		margin: 1.5rem 0 0;
-		line-height: 1.7;
-	}
-
 	.experience-list {
 		display: grid;
 		gap: clamp(0.75rem, 1.25vw, 1rem);
 		margin-top: clamp(1.5rem, 3vw, 2.5rem);
 		list-style: none;
-		counter-reset: client-type;
 	}
 
 	.experience-list li {
 		display: grid;
-		align-content: space-between;
-		counter-increment: client-type;
-		gap: 1.5rem;
+		align-content: end;
 		padding: clamp(1.25rem, 2.2vw, 2rem);
 		border-radius: var(--radius-floating-nav);
 		font: 550 clamp(1.45rem, 2.3vw, 2rem)/1.12 var(--font-serif);
 		letter-spacing: -0.025em;
 		text-wrap: balance;
 		overflow-wrap: anywhere;
-	}
-
-	.experience-list li::before {
-		content: counter(client-type, decimal-leading-zero) / "";
-		font: 650 0.875rem/1 var(--font-sans);
-		font-variant-numeric: tabular-nums;
-		letter-spacing: 0.05em;
 	}
 
 	.experience-list li:nth-child(1) {
