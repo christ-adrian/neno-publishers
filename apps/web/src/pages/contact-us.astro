@@ -127,9 +127,7 @@ const selectedSubject =
 								rows="5"
 							></textarea>
 						</div>
-						<p class="contact-form-status" role="status">
-							This preview logs your enquiry in your browser console.
-						</p>
+						<p class="contact-form-status" role="status"></p>
 						<div class="contact-form-actions">
 							<button disabled type="submit">
 								Submit enquiry <span aria-hidden="true">↗</span>
@@ -341,6 +339,10 @@ const selectedSubject =
 	.contact-page :is(input, select, textarea, a, button):focus-visible {
 		outline: 2px solid var(--color-brand-primary-dark);
 		outline-offset: 3px;
+	}
+
+	.contact-form-status:empty {
+		display: none;
 	}
 
 	.contact-form-status {
