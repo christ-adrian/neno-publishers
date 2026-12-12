@@ -1,0 +1,58 @@
+---
+import { whatsappNumber } from "../lib/contact";
+---
+
+<a
+	aria-label="Chat with Neno Publishers on WhatsApp"
+	href={`https://wa.me/${whatsappNumber}`}
+	rel="noopener noreferrer"
+	target="_blank"
+	title="Chat on WhatsApp"
+>
+	<svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" width="32" height="32">
+		<path
+			fill-rule="evenodd"
+			d="M12 1a11 11 0 1 1-5.3 20.64L1 23.15l1.55-5.56A11 11 0 0 1 12 1Zm0 1.9a9.1 9.1 0 0 0-7.51 14.24l-.9 3.32 3.4-.9A9.1 9.1 0 1 0 12 2.9Z"
+		/>
+		<path d="M8.1 6.7c-.5 0-1.8 1.2-1.8 2.9 0 2.1 2.6 5.4 5.2 6.8 2.3 1.2 3.8 1.5 5.1.6.6-.4 1-1.6.9-2.1-.1-.3-2.6-1.5-2.9-1.5-.4 0-1 1.4-1.5 1.4-.6 0-3.3-1.7-3.9-3.3-.1-.4 1.2-1.2 1.1-1.8L9.2 7c-.2-.4-.7-.3-1.1-.3Z" />
+	</svg>
+</a>
+
+<style>
+	a {
+		position: fixed;
+		z-index: 15;
+		right: calc(var(--spacing-site-gutter) + env(safe-area-inset-right));
+		bottom: calc(var(--spacing-site-gutter) + env(safe-area-inset-bottom));
+		display: grid;
+		place-items: center;
+		width: 3.5rem;
+		height: 3.5rem;
+		color: white;
+		background: #07864b;
+		border: 2px solid white;
+		border-radius: 50%;
+		box-shadow: 0 4px 16px rgb(6 27 48 / 24%);
+	}
+
+	a:focus-visible {
+		outline: 3px solid var(--color-image-scrim);
+		outline-offset: 2px;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		a:hover {
+			background: #056e40;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		a {
+			transition: transform 160ms var(--ease-nav-settle);
+		}
+
+		a:active:not(:focus-visible) {
+			transform: scale(0.97);
+		}
+	}
+</style>

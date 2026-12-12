@@ -6,6 +6,7 @@ import plusJakartaSansLatin from "@fontsource-variable/plus-jakarta-sans/files/p
 import "../styles/global.css";
 import Footer from "../components/footer.astro";
 import Header from "../components/header.astro";
+import WhatsAppButton from "../components/whatsapp-button.astro";
 
 interface Props {
   description?: string;
@@ -101,6 +102,7 @@ const isError = status >= 400;
     <Header />
     <slot />
     <Footer />
+    <WhatsAppButton />
     <script src="../scripts/smooth-scroll.ts"></script>
   </body>
 </html>
