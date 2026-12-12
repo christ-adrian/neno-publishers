@@ -18,8 +18,8 @@ const clientTypes = [
 		publishing, education, business and community development. Our clients
 		have included:
 	</p>
-	<ul class="site-card-grid experience-list" role="list">
-		{clientTypes.map((type) => <li class="site-card site-card-title">{type}</li>)}
+	<ul class="experience-list" role="list">
+		{clientTypes.map((type) => <li>{type}</li>)}
 	</ul>
 	<p class="experience-close">
 		Our experience reflects our commitment to serving different clients with
@@ -35,7 +35,102 @@ const clientTypes = [
 	}
 
 	.experience-list {
-		padding: 0;
+		display: grid;
+		gap: clamp(0.75rem, 1.25vw, 1rem);
+		margin-top: clamp(1.5rem, 3vw, 2.5rem);
 		list-style: none;
+		counter-reset: client-type;
+	}
+
+	.experience-list li {
+		display: grid;
+		align-content: space-between;
+		counter-increment: client-type;
+		gap: 1.5rem;
+		padding: clamp(1.25rem, 2.2vw, 2rem);
+		border-radius: var(--radius-floating-nav);
+		font: 550 clamp(1.45rem, 2.3vw, 2rem)/1.12 var(--font-serif);
+		letter-spacing: -0.025em;
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+	}
+
+	.experience-list li::before {
+		content: counter(client-type, decimal-leading-zero) / "";
+		font: 650 0.875rem/1 var(--font-sans);
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0.05em;
+	}
+
+	.experience-list li:nth-child(1) {
+		background: var(--card-sky);
+		color: var(--color-brand-primary-ink);
+	}
+
+	.experience-list li:nth-child(2) {
+		background: var(--card-gold);
+		color: #784616;
+	}
+
+	.experience-list li:nth-child(3) {
+		background: var(--card-mint);
+		color: #155951;
+	}
+
+	.experience-list li:nth-child(4) {
+		background: #e9e2fa;
+		color: #554087;
+	}
+
+	.experience-list li:nth-child(5) {
+		background: var(--color-brand-secondary-soft);
+		color: var(--color-brand-secondary-ink);
+	}
+
+	.experience-list li:nth-child(6) {
+		background: #e1efbf;
+		color: #395921;
+	}
+
+	.experience-list li:nth-child(7) {
+		background: #ffd0b2;
+		color: #7c3921;
+	}
+
+	.experience-list li:nth-child(8) {
+		background: #103e5a;
+		color: var(--color-on-image);
+	}
+
+	@media (min-width: 40rem) {
+		.experience-list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: 60rem) {
+		.experience-list {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+
+		.experience-list li {
+			grid-column: span 4;
+		}
+
+		.experience-list li:nth-child(1),
+		.experience-list li:nth-child(8) {
+			grid-column: span 5;
+			font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+		}
+
+		.experience-list li:nth-child(2),
+		.experience-list li:nth-child(7) {
+			grid-column: span 3;
+		}
+
+		.experience-list li:nth-child(4),
+		.experience-list li:nth-child(5) {
+			grid-column: span 6;
+		}
 	}
 </style>

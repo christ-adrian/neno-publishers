@@ -3,23 +3,14 @@ import { TESTIMONIALS_QUERY } from "../../lib/queries";
 import {
 	getSanityClient,
 	type SanityImage,
-	type SanityImageWithDimensions,
 	sanityImageUrl,
 } from "../../lib/sanity";
-
-interface TestimonialBook {
-	cover: SanityImageWithDimensions | null;
-	summary?: string | null;
-	title: string;
-}
 
 interface Testimonial {
 	avatar: SanityImage | null;
 	clientName: string;
 	clientRole: string | null;
-	companionBook: TestimonialBook | null;
 	quote: string;
-	relatedBook: TestimonialBook | null;
 }
 
 let records: Testimonial[] = [];
@@ -28,28 +19,24 @@ try {
 } catch {
 	// Keep the homepage available when Sanity is unavailable.
 }
-const testimonials = records.map(
-	({ avatar, clientName, clientRole, companionBook, quote, relatedBook }) => ({
-		book: relatedBook,
-		covers: [relatedBook, companionBook].flatMap((book) => {
-			const src = sanityImageUrl(book?.cover ?? null, 640);
-			return book && src
-				? [{ dimensions: book.cover?.dimensions, src, title: book.title }]
-				: [];
-		}),
-		name: clientName,
-		portrait: sanityImageUrl(avatar, 96),
-		quote,
-		role: clientRole,
-	})
-);
+const testimonials = records.map(({ avatar, clientName, clientRole, quote }) => ({
+	name: clientName,
+	initials: clientName
+		.trim()
+		.split(/\s+/)
+		.slice(0, 2)
+		.map((part) => part.charAt(0))
+		.join(""),
+	portrait: sanityImageUrl(avatar, 800),
+	quote,
+	role: clientRole,
+}));
 const multipleTestimonials = testimonials.length > 1;
 ---
 
 {testimonials.length > 0 && (
 	<section
 		aria-labelledby="home-testimonials-title"
-		class:list={[!multipleTestimonials && "testimonials--single"]}
 		id="testimonials"
 	>
 		<home-testimonials>
@@ -64,7 +51,7 @@ const multipleTestimonials = testimonials.length > 1;
 							type="button"
 						>
 							<svg aria-hidden="true" viewBox="0 0 24 24">
-								<path d="m14 6-6 6 6 6" />
+								<path d="M21 12H3m7-7-7 7 7 7" />
 							</svg>
 						</button>
 						<button
@@ -74,7 +61,7 @@ const multipleTestimonials = testimonials.length > 1;
 							type="button"
 						>
 							<svg aria-hidden="true" viewBox="0 0 24 24">
-								<path d="m10 6 6 6-6 6" />
+								<path d="M3 12h18m-7-7 7 7-7 7" />
 							</svg>
 						</button>
 					</div>
@@ -82,84 +69,38 @@ const multipleTestimonials = testimonials.length > 1;
 			</header>
 
 			<div class="testimonial-slides" id="home-testimonial-slides">
-				{testimonials.map(({ covers, name, portrait, quote, role }, index) => (
+				{testimonials.map(({ initials, name, portrait, quote, role }, index) => (
 					<article
 						aria-hidden={index === 0 ? undefined : "true"}
 						class="testimonial-slide"
 						data-testimonial-slide
 					>
-						<figure class="testimonial-quote">
-							<span aria-hidden="true" class="testimonial-mark">
-								“
-							</span>
-							<blockquote>{quote}</blockquote>
-							<figcaption>
-								{portrait && (
-									<img
-										alt=""
-										height="90"
-										loading="lazy"
-										src={portrait}
-										width="90"
-									/>
-								)}
-								<span>
-									{name}
-									{role && <span class="testimonial-role">{role}</span>}
-								</span>
-							</figcaption>
-						</figure>
-						{covers.map(({ dimensions, src, title }, coverIndex) => (
-							<div
-								class:list={[
-									"testimonial-book",
-									coverIndex === 1 && "testimonial-book--companion",
-								]}
-							>
-								<img
-									alt={`Cover of ${title}`}
-									decoding="async"
-									height={dimensions?.height ?? 480}
-									loading="lazy"
-									src={src}
-									width={dimensions?.width ?? 320}
-								/>
-							</div>
-						))}
+						<div class="client">
+							{portrait ? (
+								<img alt="" loading="lazy" src={portrait} width="800" height="960" />
+							) : (
+								<span aria-hidden="true" class="initials">{initials}</span>
+							)}
+							<h3>
+								{name}
+								{role && <span>{role}</span>}
+							</h3>
+						</div>
+						<blockquote>{quote}</blockquote>
 					</article>
 				))}
 			</div>
 
 			{multipleTestimonials && (
 				<div class="testimonial-selectors" data-testimonial-selectors hidden>
-					{testimonials.map(({ book, name, portrait }, index) => (
+					{testimonials.map(({ name }, index) => (
 						<button
 							aria-controls="home-testimonial-slides"
 							aria-current={index === 0 ? "true" : undefined}
 							data-testimonial-index={index}
+							aria-label={`Show testimonial from ${name}`}
 							type="button"
-						>
-							{book?.summary && (
-								<span class="testimonial-summary">{book.summary}</span>
-							)}
-							<span class="testimonial-attribution">
-								{portrait && (
-									<img
-										alt=""
-										height="72"
-										loading="lazy"
-										src={portrait}
-										width="72"
-									/>
-								)}
-								<span>
-									<strong>{name}</strong>
-									{book?.title && (
-										<span class="testimonial-book-title">{book.title}</span>
-									)}
-								</span>
-							</span>
-						</button>
+						/>
 					))}
 				</div>
 			)}
@@ -227,162 +168,106 @@ const multipleTestimonials = testimonials.length > 1;
 	.testimonial-slide {
 		display: grid;
 		grid-area: 1 / 1;
-		grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-		gap: clamp(0.65rem, 1.5vw, 1.25rem);
-		align-items: start;
-	}
-
-	.testimonial-slide:not(:has(.testimonial-book--companion)) {
 		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+		gap: 1rem;
 	}
 
 	.testimonial-slide[aria-hidden="true"] {
 		visibility: hidden;
 	}
 
-	.testimonial-quote {
+	.client {
+		position: relative;
 		display: grid;
-		grid-column: 1 / -1;
-		gap: 0.8rem;
-		padding: clamp(1rem, 2.5vw, 2rem);
-		margin: 0;
-		color: var(--color-on-image);
-		background: var(--color-image-scrim);
-		border-radius: var(--radius-floating-nav);
-	}
-
-	.testimonial-mark {
-		height: 1.5rem;
-		font-family: var(--font-serif);
-		font-size: 3.6rem;
-		line-height: 0.95;
-		color: color-mix(
-			in srgb,
-			var(--color-brand-secondary) 62%,
-			var(--color-surface)
-		);
-	}
-
-	.testimonial-quote blockquote {
-		font-size: clamp(1rem, 1.6vw, 1.3rem);
-		font-weight: 550;
-		line-height: 1.48;
-		letter-spacing: -0.02em;
-	}
-
-	.testimonial-quote figcaption {
-		display: flex;
-		gap: 0.7rem;
 		align-items: center;
-		margin-block-start: 0.35rem;
-		font-size: 0.94rem;
-		font-weight: 720;
-	}
-
-	.testimonial-role {
-		display: block;
-		font-size: 0.8125rem;
-		font-weight: 500;
-	}
-
-	.testimonial-quote img,
-	.testimonial-selectors img {
-		object-fit: cover;
-		border-radius: 50%;
-	}
-
-	.testimonial-quote img {
-		width: 2.8rem;
-		height: 2.8rem;
-	}
-
-	.testimonial-book {
-		display: grid;
-		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-		place-items: center;
-		height: clamp(10rem, 49vw, 20rem);
-		padding: clamp(0.7rem, 2vw, 1.6rem);
-		background: color-mix(
-			in srgb,
-			var(--color-brand-secondary) 10%,
-			var(--color-surface)
-		);
+		grid-template-columns: 4.5rem 1fr;
+		gap: 1rem;
+		padding: 0.875rem;
+		background: var(--card-mint);
+		color: var(--color-brand-primary-ink);
 		border-radius: var(--radius-floating-nav);
+		overflow: hidden;
 	}
 
-	.testimonial-book--companion {
-		height: clamp(8.5rem, 37vw, 15rem);
-		background: color-mix(
-			in srgb,
-			var(--color-brand-primary) 18%,
-			var(--color-surface)
-		);
-	}
-
-	.testimonial-book img {
-		width: auto;
-		max-width: 100%;
+	.client img {
+		width: 100%;
+		aspect-ratio: 1;
 		height: auto;
-		min-height: 0;
-		max-height: 100%;
-		box-shadow: 0 0.6rem 1.2rem rgb(6 27 48 / 18%);
+		object-fit: cover;
+		object-position: center 30%;
+		border-radius: 50%;
+		filter: grayscale(1);
+	}
+
+	.initials {
+		font: italic 500 2.5rem/1 var(--font-serif);
+		text-align: center;
+	}
+
+	.client h3 {
+		position: relative;
+		font-size: 1.4rem;
+		font-weight: 560;
+		line-height: 1.15;
+		overflow-wrap: anywhere;
+	}
+
+	.client h3 span {
+		display: block;
+		margin-top: 0.3rem;
+		font: 500 0.875rem/1.4 var(--font-sans);
+	}
+
+	blockquote {
+		display: grid;
+		align-content: center;
+		gap: 1.25rem;
+		padding: clamp(1.5rem, 4vw, 3.5rem);
+		background: radial-gradient(ellipse at 100% 0%, #175a70, transparent 60%),
+			#103e5a;
+		color: var(--color-on-image);
+		border-radius: var(--radius-floating-nav);
+		font-size: clamp(1.1rem, 1.85vw, 1.55rem);
+		line-height: 1.55;
+		letter-spacing: -0.015em;
+		text-wrap: pretty;
+	}
+
+	blockquote::before {
+		content: "“" / "";
+		height: 0.45em;
+		font: 650 6rem/1 var(--font-serif);
+		color: var(--card-gold);
 	}
 
 	.testimonial-selectors:not([hidden]) {
-		display: grid;
-		gap: 0.65rem;
-		margin-block-start: clamp(0.75rem, 2vw, 1.4rem);
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		margin-top: 0.5rem;
 	}
 
 	.testimonial-selectors button {
 		display: grid;
-		gap: 1rem;
-		align-content: space-between;
-		min-width: 0;
-		padding: clamp(0.9rem, 2vw, 1.65rem);
-		text-align: start;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
 		cursor: pointer;
-		color: var(--color-brand-primary-dark);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-floating-nav);
+		border-radius: 50%;
 	}
 
-	.testimonial-selectors button[aria-current="true"] {
-		background: color-mix(
-			in srgb,
-			var(--color-brand-primary) 9%,
-			var(--color-surface)
-		);
-		border-color: currentColor;
+	.testimonial-selectors button::before {
+		content: "";
+		width: 0.625rem;
+		height: 0.625rem;
+		border: 1px solid currentColor;
+		border-radius: 50%;
 	}
 
-	.testimonial-summary {
-		font-size: 0.875rem;
-		line-height: 1.5;
-	}
-
-	.testimonial-attribution {
-		display: flex;
-		gap: 0.65rem;
-		align-items: center;
-	}
-
-	.testimonial-selectors img {
-		flex: none;
-		width: 2.25rem;
-		height: 2.25rem;
-	}
-
-	.testimonial-selectors strong,
-	.testimonial-book-title {
-		display: block;
-		font-size: 0.875rem;
-		line-height: 1.35;
-	}
-
-	.testimonial-book-title {
-		margin-block-start: 0.2rem;
+	.testimonial-selectors [aria-current]::before {
+		background: var(--card-gold);
+		border-color: var(--card-gold);
 	}
 
 	button:focus-visible {
@@ -390,106 +275,50 @@ const multipleTestimonials = testimonials.length > 1;
 		outline-offset: 3px;
 	}
 
-	@media (min-width: 44rem) {
-		.testimonial-selectors:not([hidden]) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-	}
-
-	@media (min-width: 60rem) {
-		home-testimonials {
-			--testimonial-gap: clamp(1.25rem, 2.35vw, 2.15rem);
-			display: grid;
-			grid-template-columns: minmax(0, 0.81fr) repeat(3, minmax(0, 1fr));
-			gap: var(--testimonial-gap);
-		}
-
-		.testimonials-header {
-			flex-direction: column;
-			grid-area: 2 / 1;
-			align-items: flex-start;
-			align-self: end;
-			margin: 0;
-		}
-
-		.testimonials-header h2 {
-			font-size: clamp(1.8rem, 3vw, 2.7rem);
-			text-wrap: initial;
-		}
-
-		.testimonial-slides {
-			grid-area: 1 / 1 / 2 / -1;
-		}
-
+	@media (min-width: 48rem) {
 		.testimonial-slide {
-			grid-template-columns: minmax(0, 2.26fr) minmax(0, 3.32fr) minmax(0, 1fr);
-			gap: var(--testimonial-gap);
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-rows: 1fr;
+			min-height: clamp(21rem, 33vw, 28rem);
 		}
 
-		.testimonials--single .testimonials-header {
-			grid-area: 1 / 1 / 2 / -1;
+		.client {
+			grid-template-columns: 1fr;
+			grid-template-rows: 1fr auto;
 		}
 
-		.testimonials--single .testimonial-slides {
-			grid-area: 2 / 1 / 3 / -1;
+		.client img {
+			position: absolute;
+			inset: 0;
+			height: 100%;
+			border-radius: 0;
 		}
 
-		.testimonial-slide:has(.testimonial-book):not(
-			:has(.testimonial-book--companion)
-		) {
-			grid-template-columns: minmax(0, 2.26fr) minmax(0, 3.32fr);
+		.initials {
+			font-size: clamp(5rem, 10vw, 9rem);
 		}
 
-		.testimonial-quote {
-			grid-column: auto;
-			gap: 0.6rem;
-			min-height: clamp(15rem, 21vw, 19rem);
-			padding: clamp(1rem, 1.75vw, 2rem);
-		}
-
-		.testimonial-quote blockquote {
-			font-size: clamp(1rem, 1.45vw, 1.24rem);
-			line-height: 1.35;
-		}
-
-		.testimonial-quote figcaption {
-			margin-block-start: 0;
-		}
-
-		.testimonial-book {
-			height: auto;
-			aspect-ratio: 3 / 2;
-		}
-
-		.testimonial-book--companion {
-			aspect-ratio: 2 / 3;
-			padding: clamp(0.6rem, 1vw, 1rem);
-		}
-
-		.testimonial-selectors:not([hidden]) {
-			grid-area: 2 / 2 / 3 / -1;
-			gap: var(--testimonial-gap);
-			margin: 0;
+		.client h3 {
+			grid-row: 2;
+			padding: 1rem;
+			background: var(--color-surface);
+			border-radius: 0.875rem;
 		}
 	}
 
 	@media (hover: hover) and (pointer: fine) {
-		.testimonial-controls button:hover {
-			color: var(--color-on-image);
-			background: var(--color-image-scrim);
-		}
-
-		.testimonial-selectors button:hover {
-			border-color: currentColor;
+		.testimonial-controls button:hover,
+		.testimonial-selectors button:hover::before {
+			background: var(--card-gold);
 		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
 		button {
-			transition: transform 150ms var(--ease-nav-settle);
+			transition: transform 160ms var(--ease-nav-settle);
 		}
 
-		button:active {
+		button:active:not(:focus-visible) {
 			transform: scale(0.97);
 		}
 	}
