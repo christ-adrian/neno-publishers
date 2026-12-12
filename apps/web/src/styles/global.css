@@ -66,7 +66,8 @@
 
 :root {
 	--site-header-min-height: 3.75rem;
-	scroll-padding-block-start: calc(var(--site-header-min-height) + 1rem);
+	--site-header-height: calc(var(--site-header-min-height) + 6rem);
+	scroll-padding-block-start: calc(var(--site-header-height) + 1rem);
 }
 
 .masthead {
@@ -261,7 +262,7 @@
 	inset-inline-start: 0;
 	color: var(--color-brand-primary-ink);
 	inline-size: min(18rem, 100%);
-	max-block-size: min(22rem, 65dvh);
+	max-block-size: min(22rem, 100dvh - var(--site-header-height) - 1rem);
 	padding: 0.5rem;
 	overflow: auto;
 	background: var(--color-surface);
@@ -308,7 +309,7 @@
 	}
 
 	.mobile-panel {
-		max-block-size: calc(100dvh - var(--site-header-min-height) - 1rem);
+		max-block-size: calc(100dvh - var(--site-header-height) - 1rem);
 	}
 }
 
