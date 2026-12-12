@@ -1,18 +1,20 @@
+---
+import { Image } from "astro:assets";
+import leadership from "../../../../content/assets/books/adaptive-leadership.jpg";
+import philosophy from "../../../../content/assets/books/authentic-leadership.jpg";
+import values from "../../../../content/assets/books/my-values-my-identity.jpg";
+import ngerekano from "../../../../content/assets/books/ngerekano-cia-muturire.jpg";
+import thriving from "../../../../content/assets/books/secrets-of-thriving-in-hard-times.jpg";
+import roots from "../../../../content/assets/books/the-african-roots-on-trial.jpg";
+import petals from "../../../../content/assets/books/the-little-petals-of-life.jpg";
+
+const covers = [leadership, roots, values, petals, thriving, ngerekano, philosophy];
+---
+
 <section aria-labelledby="hero-heading" class="hero">
-	<div aria-hidden="true" class="hero-media">
-		<img
-			alt=""
-			class="hero-image"
-			fetchpriority="high"
-			width="1440"
-			height="960"
-			src="/images/published-books-hero.webp"
-		/>
-	</div>
 	<div class="hero-copy">
 		<h1 class="hero-heading" id="hero-heading">
-			<span>Publish your book</span>
-			<span>with Us</span>
+			Publish your book <em>with Us</em>
 		</h1>
 		<p class="hero-description">
 			Transforming your manuscript into a masterpiece with Kenya’s premier
@@ -26,5 +28,17 @@
 				Need help? Talk to us
 			</a>
 		</div>
+	</div>
+	<div class="hero-books" aria-hidden="true">
+		{covers.map((cover) => (
+			<Image
+				alt=""
+				src={cover}
+				format="webp"
+				loading="eager"
+				widths={[160, 240, 360, 480]}
+				sizes="(max-width: 40rem) 24vw, (min-width: 100rem) 14rem, 14vw"
+			/>
+		))}
 	</div>
 </section>
