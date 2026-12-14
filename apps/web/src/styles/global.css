@@ -107,14 +107,20 @@
 	letter-spacing: -0.025em;
 }
 
-.header-services span + span::before {
+.header-services span:nth-child(1) { color: #0084c4; }
+.header-services span:nth-child(2) { color: #df3733; }
+.header-services span:nth-child(3) { color: #00854b; }
+.header-services span:nth-child(4) { color: #cb6200; }
+.header-services span:nth-child(5) { color: #9234ce; }
+
+.header-services span::before {
 	display: inline-block;
 	width: 0.22em;
 	height: 0.22em;
 	margin: 0 0.4em 0.18em 0;
 	content: "";
 	border-radius: 50%;
-	background: var(--color-brand-secondary);
+	background: currentColor;
 }
 
 .header-contact {

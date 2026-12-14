@@ -120,3 +120,11 @@ export const LAUNCH_GALLERY_QUERY =
   hotspot,
   "dimensions": asset->metadata.dimensions{height, width}
 }`);
+
+export const CLIENT_LOGOS_QUERY =
+	defineQuery(`*[_id == "clientLogos" && _type == "clientLogos"][0].logos[defined(asset._ref) && defined(alt)]{
+  alt,
+  asset,
+  crop,
+  hotspot
+}`);

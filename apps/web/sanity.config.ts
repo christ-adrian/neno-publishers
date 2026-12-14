@@ -21,7 +21,7 @@ export default defineConfig({
 				: actions,
 		newDocumentOptions: (options) =>
 			options.filter(({ templateId }) => templateId !== "manuscriptSubmission"),
-		singletons: ["launchGallery", "submissionSettings"],
+		singletons: ["clientLogos", "launchGallery", "submissionSettings"],
 	},
 	name: "neno-publishers",
 	plugins: [

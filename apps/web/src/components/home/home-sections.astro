@@ -1,10 +1,6 @@
 ---
-import { Image } from "astro:assets";
-import evangel from "../../assets/home/evangel.webp";
-import rotary from "../../assets/home/rotary.webp";
-import rusinga from "../../assets/home/rusinga-schools.webp";
-import siaya from "../../assets/home/siaya-county-government.webp";
-import excellence from "../../assets/home/the-ultimate-excellence.webp";
+import { CLIENT_LOGOS_QUERY } from "../../lib/queries";
+import { getSanityClient, type SanityImage, sanityImageUrl } from "../../lib/sanity";
 import "../../styles/landing.css";
 import Experience from "./experience.astro";
 import LaunchGallery from "./launch-gallery.astro";
@@ -14,14 +10,17 @@ import Testimonials from "./testimonials.astro";
 import WhoWeAre from "./who-we-are.astro";
 import WhyChoose from "./why-choose.astro";
 
-// Original logos from Neno Publishers’ client showcase.
-const clients = [
-	{ name: "Evangel", logo: evangel },
-	{ name: "Siaya County Government", logo: siaya },
-	{ name: "The Ultimate Excellence", logo: excellence },
-	{ name: "Rusinga Schools", logo: rusinga },
-	{ name: "Rotary", logo: rotary },
-];
+let logos: SanityImage[] | null = null;
+try {
+	logos = await getSanityClient().fetch<SanityImage[] | null>(CLIENT_LOGOS_QUERY);
+} catch {
+	// Keep the homepage available when Sanity is unavailable.
+}
+
+const clients = (logos ?? []).flatMap((logo) => {
+	const src = sanityImageUrl(logo, 512);
+	return src && logo.alt ? [{ name: logo.alt, src }] : [];
+});
 ---
 
 <WhoWeAre />
@@ -40,25 +39,20 @@ const clients = [
 	<Experience />
 </div>
 
-<section class="home-section home-section--clients" aria-labelledby="home-clients-title">
-	<div class="client-layout">
-		<h2 class="section-title" id="home-clients-title">Some of Our Clients</h2>
-		<ul class="client-grid" role="list">
-			{clients.map(({ name, logo }) => (
-				<li>
-					<Image
-						alt={name}
-						src={logo}
-						widths={[256, 512]}
-						sizes="(min-width: 64rem) 170px, (min-width: 40rem) 25vw, 38vw"
-						format="webp"
-						loading="lazy"
-					/>
-				</li>
-			))}
-		</ul>
-	</div>
-</section>
+{clients.length > 0 && (
+	<section class="home-section home-section--clients" aria-labelledby="home-clients-title">
+		<div class="client-layout">
+			<h2 class="section-title" id="home-clients-title">Some of Our Clients</h2>
+			<ul class="client-grid" role="list">
+				{clients.map(({ name, src }) => (
+					<li>
+						<img alt={name} src={src} loading="lazy" width="180" height="104" />
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+)}
 
 <style>
 	.client-band {
@@ -104,14 +98,15 @@ const clients = [
 	}
 
 	.client-grid {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		display: flex;
+		flex-wrap: wrap;
 		gap: 1px;
 		background: var(--color-border);
 	}
 
 	.client-grid li {
 		display: grid;
+		flex: 1 0 calc(50% - 1px);
 		min-width: 0;
 		min-height: clamp(5.1rem, 11vw, 8.2rem);
 		place-items: center;
@@ -122,17 +117,12 @@ const clients = [
 	.client-grid img {
 		display: block;
 		width: min(100%, 11.25rem);
-		height: auto;
-	}
-
-	.client-grid li:last-child {
-		grid-column: 1 / -1;
+		height: clamp(4rem, 9vw, 6.5rem);
+		object-fit: contain;
 	}
 
 	@media (min-width: 48rem) {
 		.client-layout { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.6fr); }
-		.client-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-		.client-grid li { grid-column: span 2; }
-		.client-grid li:nth-last-child(-n + 2) { grid-column: span 3; }
+		.client-grid li { flex-basis: calc(33.333% - 1px); }
 	}
 </style>

@@ -1,5 +1,6 @@
 import { authorType } from "./authorType";
 import { bookType } from "./bookType";
+import { clientLogosType } from "./clientLogosType";
 import { launchGalleryType } from "./launchGalleryType";
 import { manuscriptSubmissionType } from "./manuscriptSubmissionType";
 import { serviceType } from "./serviceType";
@@ -14,6 +15,7 @@ export const schemaTypes = [
 	teamMemberType,
 	testimonialType,
 	launchGalleryType,
+	clientLogosType,
 	submissionSettingsType,
 	manuscriptSubmissionType,
 ];
