@@ -81,28 +81,3 @@ export const reasons: readonly { title: string; description: string }[] = [
 			"Our services focus on efficient results that help you save time and money.",
 	},
 ];
-
-export const team: readonly {
-	name: string;
-	role: string;
-	image?: string;
-}[] = [
-	{
-		name: "Mary Maganga",
-		role: "Operations Manager",
-		image:
-			"https://nenopublishers.co.ke/wp-content/uploads/2021/02/Mary-Maganga-team.jpg",
-	},
-	{
-		name: "Samuel N Kanja",
-		role: "Accounts and Relationship Manager",
-		image:
-			"https://nenopublishers.co.ke/wp-content/uploads/2021/02/Samuel-Kanja-team.jpg",
-	},
-	{
-		name: "Wilson Macharia",
-		role: "Editorial Manager",
-		image:
-			"https://nenopublishers.co.ke/wp-content/uploads/2021/02/Wilson-Macharia.jpg",
-	},
-];
